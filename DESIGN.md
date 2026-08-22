@@ -86,6 +86,11 @@ Each row is a Tailwind text utility defined in `@theme`.
 | `text-caption` | Inter 400 | 12px | 1.5 |
 | `text-eyebrow` | Inter 500 | 11px, uppercase, 0.15em tracking | 1.4 |
 | `text-metric` | Inter 500, tabular | 26px | 1.2 |
+| `text-metric-lg` | Inter 500, tabular | 40px | 1.1 |
+
+`text-metric-lg` is an addition to the original scale, for the single headline
+reading on a panel (the building health index). Everything else stays on the
+scale above.
 
 Mobile minimums: 16px body, 14px secondary, 12px absolute floor for captions.
 Inputs at 16px also stop iOS Safari zooming on focus.

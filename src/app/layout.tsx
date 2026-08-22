@@ -16,9 +16,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Structura — structural health monitoring",
+  title: "Structura · building health monitoring",
   description:
-    "Vibration, tilt and strain sensors read continuously and turned into plain-language risk reports for the people who manage the building.",
+    "Sensors and cameras watch the structure, the drainage and the power of a building, and turn what they read into a health index, an early warning and a job for someone to do.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

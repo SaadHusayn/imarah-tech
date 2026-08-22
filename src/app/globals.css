@@ -78,6 +78,8 @@
   --text-eyebrow--line-height: 1.4;
   --text-metric: 26px;
   --text-metric--line-height: 1.2;
+  --text-metric-lg: 40px;
+  --text-metric-lg--line-height: 1.1;
 }
 
 @layer base {

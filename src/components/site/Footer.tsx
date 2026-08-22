@@ -3,8 +3,12 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 
 const PROJECT_LINKS = [
-  { href: "#system", label: "System" },
+  { href: "#system", label: "How it works" },
+  { href: "#sensors", label: "Sensors" },
+  { href: "#ar", label: "AR view" },
   { href: "#dashboard", label: "Dashboard" },
+  { href: "#app", label: "The app" },
+  { href: "#vision", label: "The long view" },
   { href: "#roadmap", label: "Roadmap" },
 ];
 
@@ -14,7 +18,13 @@ export function Footer() {
       <Container className="flex flex-wrap justify-between gap-6">
         <div>
           <h3 className="mb-2 text-[22px] leading-tight text-bone">Structura</h3>
-          <p>Final year project · Department of Computer Science</p>
+          <p className="max-w-[34ch]">
+            Structural health monitoring and building management, from the
+            sensor on the wall to the app in your hand.
+          </p>
+          <p className="mt-1.5">
+            Final year project · FAST NUCES
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-12">
@@ -38,10 +48,12 @@ export function Footer() {
               Contact
             </h4>
             <ul className="space-y-1.5">
-              <li>Supervisor: TBC</li>
+              <li>Supervisor: Dr Farrukh Shahid</li>
               <li>
                 <a href="mailto:team@structura.example" className="text-ice">
-                  team@structura.example
+                  23K-0927
+                  23K-0705
+                  23I-0124
                 </a>
               </li>
             </ul>

@@ -5,22 +5,22 @@ import { PHASES, ROADMAP_UPDATED, type Tier } from "@/data/home";
 const TIER_CHIP: Record<Tier, string> = {
   committed: "bg-slate text-bone",
   planned: "bg-ice text-[#123A4D]",
-  stretch: "border border-line text-muted",
+  optional: "border border-line text-muted",
 };
 
 /** The pip on the rail says how firm the phase is, alongside its tier chip. */
 const TIER_PIP: Record<Tier, string> = {
   committed: "bg-slate",
   planned: "border-2 border-blue bg-paper",
-  stretch: "border-2 border-dashed border-bronze bg-paper",
+  optional: "border-2 border-dashed border-bronze bg-paper",
 };
 
-const TIERS: Tier[] = ["committed", "planned", "stretch"];
+const TIERS: Tier[] = ["committed", "planned", "optional"];
 
 const TIER_LABEL: Record<Tier, string> = {
   committed: "Committed",
   planned: "Planned",
-  stretch: "Stretch",
+  optional: "Optional",
 };
 
 export function Roadmap() {
@@ -31,10 +31,10 @@ export function Roadmap() {
           eyebrow="Roadmap"
           title="Grouped by confidence, not just by date."
         >
-          A year is not long enough to build all of this well. Rather than
-          promise everything by June, scope is split into what we have committed
-          to, what we plan to reach, and what we will attempt if the first three
-          phases land on time.
+          A single year is not long enough to build all of this well. Rather
+          than promise the whole vision by June, the scope is split into what we
+          have committed to, what we plan to reach, and what we will attempt if
+          the first three phases land on time.
         </SectionHeading>
 
         <ul className="mb-6.5 flex flex-wrap gap-2">
@@ -62,7 +62,7 @@ export function Roadmap() {
 
               <article
                 className={`mb-3.5 rounded-[10px] border p-5 ${
-                  tier === "stretch"
+                  tier === "optional"
                     ? "border-dashed border-bronze bg-[#FBF9F4]"
                     : "border-line bg-paper"
                 }`}
@@ -76,7 +76,7 @@ export function Roadmap() {
                 <p className="mt-1.5 text-secondary text-muted">{description}</p>
                 <span
                   className={`mt-3 inline-block rounded-xl px-3 py-1 text-caption ${
-                    tier === "stretch"
+                    tier === "optional"
                       ? "bg-bronze-wash text-bronze-text"
                       : "bg-[#E3EFF5] text-[#17495E]"
                   }`}
