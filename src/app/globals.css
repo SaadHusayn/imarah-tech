@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Structura design tokens — see DESIGN.md
+   ------------------------------------------------------------------ */
+:root {
+  --slate: #1b3a4b;
+  --blue: #2f7a9b;
+  --blue-text: #1f5d78;
+  --ice: #bbd8e5;
+  --bone: #f5f2ec;
+  --paper: #ffffff;
+  --bronze: #a87c4f;
+  --bronze-text: #6b4e2c;
+  --bronze-wash: #e7ddcc;
+  --ink: #1c2429;
+  --muted: #5a6670;
+  --line: #dfd9ce;
+  --line-soft: #ede7dc;
+
+  --stable: #2e9e5b;
+  --watch: #d99a16;
+  --elevated: #db6a2c;
+  --critical: #c43d3d;
+  --offline: #8a9198;
+
+  --display: var(--font-news-cycle), Georgia, sans-serif;
+  --ui: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  /* page gutter */
+  --gut: clamp(20px, 5vw, 64px);
+}
+
+@theme inline {
+  --color-slate: var(--slate);
+  --color-blue: var(--blue);
+  --color-blue-text: var(--blue-text);
+  --color-ice: var(--ice);
+  --color-bone: var(--bone);
+  --color-paper: var(--paper);
+  --color-bronze: var(--bronze);
+  --color-bronze-text: var(--bronze-text);
+  --color-bronze-wash: var(--bronze-wash);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+
+  --color-stable: var(--stable);
+  --color-watch: var(--watch);
+  --color-elevated: var(--elevated);
+  --color-critical: var(--critical);
+  --color-offline: var(--offline);
+
+  --font-display: var(--display);
+  --font-ui: var(--ui);
+
+  /* Type scale — section 4 of the spec */
+  --text-hero: clamp(38px, 6.6vw, 66px);
+  --text-hero--line-height: 1.06;
+  --text-section: clamp(26px, 4vw, 38px);
+  --text-section--line-height: 1.15;
+  --text-card: 19px;
+  --text-card--line-height: 1.25;
+  --text-card-lg: 20px;
+  --text-card-lg--line-height: 1.25;
+  --text-lede: clamp(16px, 1.6vw, 18px);
+  --text-lede--line-height: 1.65;
+  --text-body: 16px;
+  --text-body--line-height: 1.65;
+  --text-secondary: 14px;
+  --text-secondary--line-height: 1.6;
+  --text-secondary-sm: 13px;
+  --text-secondary-sm--line-height: 1.6;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.5;
+  --text-eyebrow: 11px;
+  --text-eyebrow--line-height: 1.4;
+  --text-metric: 26px;
+  --text-metric--line-height: 1.2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--ui);
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+
+  a {
+    color: var(--blue-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Every live reading, ID and timestamp keeps its digits a fixed width. */
+  .reading,
+  .sensor-id,
+  time,
+  td.numeric {
+    font-family: var(--ui);
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+}
+
+@layer components {
+  /* Faint survey grid behind the hero, faded out towards the fold. */
+  .hero-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(27 58 75 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(27 58 75 / 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+}
+
+/* Elevation drawing — sensor ping and the trace that draws itself in. */
+@keyframes structura-ping {
+  0% {
+    r: 5;
+    opacity: 0.85;
+  }
+  70% {
+    r: 15;
+    opacity: 0;
+  }
+  100% {
+    r: 15;
+    opacity: 0;
+  }
+}
+
+@keyframes structura-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.elev-pulse {
+  animation: structura-ping 2.6s ease-out infinite;
+}
+
+.elev-trace {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: structura-trace 2.6s ease-out 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elev-pulse {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .elev-trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
