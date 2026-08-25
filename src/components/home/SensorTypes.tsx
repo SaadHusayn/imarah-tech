@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { HardwareTable } from "@/components/home/HardwareTable";
 import { SENSOR_TYPES } from "@/data/home";
 
 /** Phase 1 is what we are building now, so it gets the action colour. */
@@ -47,6 +48,8 @@ export function SensorTypes() {
             </article>
           ))}
         </div>
+
+        <HardwareTable />
       </Container>
     </section>
   );

@@ -16,9 +16,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Structura · building health monitoring",
+  title: "Structura · AIoT structural health monitoring",
   description:
-    "Sensors and cameras watch the structure, the drainage and the power of a building, and turn what they read into a health index, an early warning and a job for someone to do.",
+    "A final year project at FAST NUCES Karachi. Low-cost ESP32, camera and LiDAR nodes read a building continuously, a cloud risk engine turns the readings into one health index and five plain states, and an augmented reality view pins every reading to the spot it came from.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

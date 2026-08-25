@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SignalChain } from "@/components/home/SignalChain";
-import { PIPELINE_STEPS } from "@/data/home";
+import { MODULES } from "@/data/home";
 
 export function Pipeline() {
   return (
@@ -9,7 +9,7 @@ export function Pipeline() {
       <Container>
         <SectionHeading
           eyebrow="How it works"
-          title="From a sensor on a wall to a job on someone's phone."
+          title="Six modules, from a sensor on a wall to a job on someone's phone."
         >
           Nothing in the chain is exotic. Cheap boards take the readings, one
           small computer in the building collects them, and the work of turning
@@ -18,8 +18,8 @@ export function Pipeline() {
 
         <SignalChain />
 
-        <ol className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {PIPELINE_STEPS.map(({ step, title, hardware, description }) => (
+        <ol className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {MODULES.map(({ step, title, hardware, description }) => (
             <li
               key={step}
               className="rounded-[10px] border border-line bg-paper p-5"

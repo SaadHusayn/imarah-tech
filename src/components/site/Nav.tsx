@@ -10,7 +10,7 @@ export function Nav() {
       <Container className="flex h-15 items-center justify-between gap-4">
         <Wordmark className="text-bone" />
 
-        <nav aria-label="Main" className="hidden gap-6.5 md:flex">
+        <nav aria-label="Main" className="hidden gap-5 lg:flex">
           {NAV_LINKS.map(({ href, label }) => (
             <Link
               key={href}
