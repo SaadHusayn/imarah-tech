@@ -16,7 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Structura · AIoT structural health monitoring",
+  metadataBase: new URL("https://imarah.tech"),
+  title: "imarah.tech · AIoT structural health monitoring",
   description:
     "A final year project at FAST NUCES Karachi. Low-cost ESP32, camera and LiDAR nodes read a building continuously, a cloud risk engine turns the readings into one health index and five plain states, and an augmented reality view pins every reading to the spot it came from.",
 };

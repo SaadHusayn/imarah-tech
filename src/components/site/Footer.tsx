@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
+import { Wordmark } from "@/components/site/Wordmark";
 import { PROJECT, SUPERVISOR } from "@/data/home";
 
 const PROJECT_LINKS = [
@@ -21,7 +22,7 @@ export function Footer() {
     <footer className="bg-slate pt-11 pb-9 text-secondary text-[#C6D4DC]">
       <Container className="flex flex-wrap justify-between gap-6">
         <div>
-          <h3 className="mb-2 text-[22px] leading-tight text-bone">Structura</h3>
+          <Wordmark className="mb-2 text-[22px] text-bone" />
           <p className="max-w-[38ch]">{PROJECT.tagline}.</p>
           <p className="mt-1.5 max-w-[38ch]">
             Final year project · Department of Computer Science ·{" "}
@@ -52,8 +53,8 @@ export function Footer() {
             <ul className="space-y-1.5">
               <li>{SUPERVISOR.role}: {SUPERVISOR.name}</li>
               <li>
-                <a href="mailto:team@structura.example" className="text-ice">
-                  team@structura.example
+                <a href={PROJECT.site} className="text-ice">
+                  imarah.tech
                 </a>
               </li>
             </ul>

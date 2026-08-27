@@ -1,4 +1,4 @@
-# Structura — design specification
+# imarah.tech — design specification
 
 Tokens live in `src/app/globals.css`: the raw values as CSS custom properties on
 `:root`, mapped into Tailwind through `@theme inline` so every utility

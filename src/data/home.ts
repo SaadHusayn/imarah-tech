@@ -8,6 +8,8 @@ import type { Status } from "@/lib/status";
  */
 
 export const PROJECT = {
+  name: "imarah.tech",
+  site: "https://imarah.tech",
   title:
     "AIoT-Based Autonomous Structural Health Monitoring and Integrated Building Management Platform Using Low-Cost Sensor Fusion and Augmented Reality",
   tagline: "From the sensor on the wall to the app in your hand",
