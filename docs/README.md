@@ -6,9 +6,9 @@ Living documentation for the pre-coding and implementation phases.
 
 1. **Discovery** — read proposal, capture facts, raise questions. ✅
 2. **Decisions** — answer questions, record decisions (ADRs). ✅
-3. **Requirements** — SRS-lite: actors, use cases, functional / non-functional requirements. ← *next*
-4. **Design** — architecture, data model (ERD), API contract, UI flows.
-5. **Planning** — phases, milestones, task breakdown, Definition of Done.
+3. **Requirements** — SRS-lite: actors, use cases, functional / non-functional requirements. 🟡 draft
+4. **Design** — architecture, data model (ERD), API contract. 🟡 draft
+5. **Planning** — phases, milestones, task breakdown, Definition of Done. 🟡 draft ← *review*
 6. **Implementation** — only after phases 1–5 are signed off.
 7. **Deployment & evaluation.**
 
@@ -20,10 +20,9 @@ Living documentation for the pre-coding and implementation phases.
 | [01-open-questions.md](01-open-questions.md) | Questions for the team, with recommendations | All answered |
 | [cv-integration.md](cv-integration.md) | How CV attendance + safety gear plug into Module 2 (for meeting w/ Hadi) | Draft |
 | [cv-spec-for-ayaan.md](cv-spec-for-ayaan.md) | CV service spec + API contract handed to Ayaan | Draft v1.0 |
-| `02-requirements.md` | Actors, use cases, FR / NFR | Not started |
-| `03-architecture.md` | System architecture, tech stack | Not started |
-| `04-data-model.md` | ERD, tables, constraints | Not started |
-| `05-api-contract.md` | REST endpoints, CV integration contract | Not started |
-| `06-plan.md` | Phases, milestones, tasks | Not started |
+| [02-requirements.md](02-requirements.md) | Actors, permissions, FR / NFR, business rules | Draft v0.1 (open points P1–P6) |
+| [03-architecture.md](03-architecture.md) | Containers, repo layout, auth, tenancy, jobs, deploy | Draft v0.1 |
+| [04-data-model.md](04-data-model.md) | ERD, tables, constraints | Draft v0.1 |
+| [05-api-contract.md](05-api-contract.md) | REST endpoint catalogue + conventions | Draft v0.1 |
 | [decisions/](decisions/) | Decision log + ADRs | Active |
-| `phases/` | One md per implementation phase | Not started |
+| [phases/](phases/README.md) | Phase plan (0–7) with tasks + Definition of Done | Draft v0.1 — awaiting sign-off |
