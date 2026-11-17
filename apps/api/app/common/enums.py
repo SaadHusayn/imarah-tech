@@ -34,6 +34,94 @@ class NotificationType(StrEnum):
     CAMERA_OFFLINE = "camera_offline"
 
 
+class ProjectStatus(StrEnum):
+    PLANNING = "planning"
+    ACTIVE = "active"
+    ON_HOLD = "on_hold"
+    COMPLETED = "completed"
+
+
+class PpeItem(StrEnum):
+    HELMET = "helmet"
+    VEST = "vest"
+    BOOTS = "boots"
+    GLOVES = "gloves"
+    MASK = "mask"
+    HARNESS = "harness"
+
+
+class MilestoneStatus(StrEnum):
+    NOT_STARTED = "not_started"
+    IN_PROGRESS = "in_progress"
+    DONE = "done"
+
+
+class TaskStatus(StrEnum):
+    NOT_STARTED = "not_started"
+    IN_PROGRESS = "in_progress"
+    BLOCKED = "blocked"
+    DONE = "done"
+
+
+class ContractorType(StrEnum):
+    INDIVIDUAL = "individual"
+    FIRM = "firm"
+
+
+class ActiveStatus(StrEnum):
+    ACTIVE = "active"
+    INACTIVE = "inactive"
+
+
+class ContractStatus(StrEnum):
+    DRAFT = "draft"
+    ACTIVE = "active"
+    COMPLETED = "completed"
+    CANCELLED = "cancelled"
+
+
+class PaymentMethod(StrEnum):
+    CASH = "cash"
+    BANK = "bank"
+    CHEQUE = "cheque"
+    JAZZCASH = "jazzcash"
+    EASYPAISA = "easypaisa"
+
+
+class Trade(StrEnum):
+    MASON = "mason"
+    CARPENTER = "carpenter"
+    ELECTRICIAN = "electrician"
+    PLUMBER = "plumber"
+    STEEL_FIXER = "steel_fixer"
+    LABOURER = "labourer"
+    HELPER = "helper"
+    OTHER = "other"
+
+
+class SkillLevel(StrEnum):
+    SKILLED = "skilled"
+    SEMI_SKILLED = "semi_skilled"
+    UNSKILLED = "unskilled"
+
+
+class WorkerStatus(StrEnum):
+    ACTIVE = "active"
+    INACTIVE = "inactive"
+    LEFT = "left"
+
+
+class PaymentAccountType(StrEnum):
+    BANK = "bank"
+    JAZZCASH = "jazzcash"
+    EASYPAISA = "easypaisa"
+
+
+class WageType(StrEnum):
+    DAILY = "daily"
+    MONTHLY = "monthly"
+
+
 def check_in(column: str, enum: type[StrEnum]) -> str:
     """SQL CHECK expression restricting a text column to an enum's values."""
     values = ", ".join(f"'{m.value}'" for m in enum)

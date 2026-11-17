@@ -45,3 +45,40 @@ def test_files_are_isolated(client: TestClient) -> None:
     file_id = up.json()["logo_file_id"]
     assert client.get(f"{API}/files/{file_id}/url", headers=a.headers).status_code == 200
     assert client.get(f"{API}/files/{file_id}/url", headers=b.headers).status_code == 404
+
+
+def test_phase1_resources_are_isolated(client: TestClient) -> None:
+    from tests.helpers import create_contract, create_contractor, create_project, create_worker
+
+    a = signup(client, company="Org A")
+    b = signup(client, company="Org B")
+    p = create_project(client, a)
+    c = create_contractor(client, a)
+    k = create_contract(client, a, c["id"], p["id"])
+    w = create_worker(client, a)
+
+    for url in (
+        f"{API}/projects/{p['id']}",
+        f"{API}/projects/{p['id']}/milestones",
+        f"{API}/contractors/{c['id']}",
+        f"{API}/contracts/{k['id']}",
+        f"{API}/workers/{w['id']}",
+        f"{API}/workers/{w['id']}/assignments",
+    ):
+        assert client.get(url, headers=b.headers).status_code == 404, url
+    for url in (f"{API}/projects", f"{API}/contractors", f"{API}/contracts", f"{API}/workers"):
+        assert client.get(url, headers=b.headers).json()["total"] == 0, url
+    # B cannot attach A's contractor to its own project, nor assign A's worker
+    pb = create_project(client, b)
+    r = client.post(
+        f"{API}/contracts",
+        headers=b.headers,
+        json={"contractor_id": c["id"], "project_id": pb["id"], "title": "x", "agreed_amount": "1"},
+    )
+    assert r.status_code == 404
+    r = client.post(
+        f"{API}/workers/{w['id']}/assignments",
+        headers=b.headers,
+        json={"project_id": pb["id"], "start_date": "2026-02-01"},
+    )
+    assert r.status_code == 404

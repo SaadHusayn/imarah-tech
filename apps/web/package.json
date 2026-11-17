@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "gen:api": "cd ../api && .venv/bin/python -m scripts.export_openapi ../web/openapi.json && cd ../web && openapi-typescript openapi.json -o src/lib/api/schema.d.ts"
+    "gen:api": "cd ../api && .venv/bin/python -m scripts.export_openapi ../web/openapi.json && cd ../web && openapi-typescript openapi.json --default-non-nullable false -o src/lib/api/schema.d.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

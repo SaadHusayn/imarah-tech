@@ -3,17 +3,37 @@
 from app.common.audit import AuditLog
 from app.common.models import Base
 from app.modules.auth.models import RefreshToken
+from app.modules.contractors.models import Contract, Contractor, ContractorPayment
 from app.modules.files.models import StoredFile
 from app.modules.notifications.models import Notification
 from app.modules.orgs.models import Organization
+from app.modules.projects.models import (
+    Milestone,
+    Project,
+    ProjectMember,
+    ProjectPpeRequirement,
+    Task,
+)
 from app.modules.users.models import User
+from app.modules.workforce.models import Worker, WorkerAssignment, WorkerWageRate
 
 __all__ = [
     "AuditLog",
     "Base",
+    "Contract",
+    "Contractor",
+    "ContractorPayment",
+    "Milestone",
     "Notification",
     "Organization",
+    "Project",
+    "ProjectMember",
+    "ProjectPpeRequirement",
     "RefreshToken",
     "StoredFile",
+    "Task",
     "User",
+    "Worker",
+    "WorkerAssignment",
+    "WorkerWageRate",
 ]
