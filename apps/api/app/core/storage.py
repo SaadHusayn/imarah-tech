@@ -1,4 +1,4 @@
-"""S3-compatible object storage (MinIO locally, Supabase Storage hosted).
+"""S3-compatible object storage (RustFS locally, Supabase Storage hosted).
 
 Bucket is private; clients get short-lived presigned URLs (docs/03-architecture.md §4.6).
 """
@@ -33,7 +33,7 @@ class S3Storage:
         }
         self._client = boto3.client("s3", endpoint_url=s.s3_endpoint_url, **common)
         # Presigned URLs must use the host the *browser* can reach (e.g. localhost:9000
-        # while the API talks to minio:9000 inside docker).
+        # while the API talks to storage:9000 inside docker).
         public = s.s3_public_endpoint_url or s.s3_endpoint_url
         self._presign_client = boto3.client("s3", endpoint_url=public, **common)
 

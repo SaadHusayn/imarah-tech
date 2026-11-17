@@ -1,3 +1,7 @@
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -6,10 +10,25 @@ from app.core.config import get_settings
 from app.core.db import engine
 from app.core.errors import register_error_handlers
 from app.core.logging import RequestContextMiddleware, SecurityHeadersMiddleware, configure_logging
+from app.core.storage import S3Storage
 from app.modules.auth.router import router as auth_router
 from app.modules.files.router import router as files_router
 from app.modules.orgs.router import router as orgs_router
 from app.modules.users.router import router as users_router
+
+log = logging.getLogger("imarah")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    if settings.environment == "local":
+        # Hosted buckets are provisioned once by hand; locally create it on first run.
+        try:
+            S3Storage().ensure_bucket()
+        except Exception:
+            log.warning("object storage not reachable; uploads will fail until it is up")
+    yield
 
 
 def create_app() -> FastAPI:
@@ -23,6 +42,7 @@ def create_app() -> FastAPI:
         openapi_url=f"{settings.api_prefix}/openapi.json",
         docs_url="/docs",
         redoc_url=None,
+        lifespan=lifespan,
     )
 
     app.add_middleware(SecurityHeadersMiddleware)

@@ -1,4 +1,4 @@
-# Local developer shortcuts. Requires Docker (for Postgres + MinIO), Python ≥3.12, Node ≥22.
+# Local developer shortcuts. Requires Docker (for Postgres + S3 storage), Python ≥3.12, Node ≥22.
 API := apps/api
 WEB := apps/web
 PY  := $(API)/.venv/bin/python
@@ -8,8 +8,8 @@ PY  := $(API)/.venv/bin/python
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-12s %s\n",$$1,$$2}'
 
-infra: ## Start Postgres + MinIO
-	docker compose up -d postgres minio minio-init
+infra: ## Start Postgres + S3 storage (RustFS)
+	docker compose up -d postgres storage
 
 infra-down: ## Stop infra containers
 	docker compose down

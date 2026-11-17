@@ -5,8 +5,10 @@
 
 import sys
 
+from email_validator import EmailNotValidError, validate_email
 from sqlalchemy import select
 
+import app.db_models  # noqa: F401  (register every mapper before using the ORM standalone)
 from app.common.enums import Role
 from app.core.config import get_settings
 from app.core.db import SessionLocal
@@ -18,6 +20,12 @@ def main() -> int:
     s = get_settings()
     if not s.superadmin_email or not s.superadmin_password:
         print("Set SUPERADMIN_EMAIL and SUPERADMIN_PASSWORD", file=sys.stderr)
+        return 1
+    try:
+        # Same validation as the login endpoint, so the account can actually sign in.
+        validate_email(s.superadmin_email, check_deliverability=False)
+    except EmailNotValidError as exc:
+        print(f"SUPERADMIN_EMAIL is not a valid login email: {exc}", file=sys.stderr)
         return 1
     with SessionLocal() as db:
         user = db.scalar(select(User).where(User.email == s.superadmin_email))

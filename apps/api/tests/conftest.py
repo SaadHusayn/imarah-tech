@@ -15,7 +15,7 @@ TEST_DATABASE_URL = os.environ.get(
 # Must be set before the app (and its engine) is imported.
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ["ENVIRONMENT"] = "test"
-os.environ.setdefault("JWT_SECRET", "test-secret")
+os.environ.setdefault("JWT_SECRET", "test-secret-at-least-32-bytes-long!!")
 
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402

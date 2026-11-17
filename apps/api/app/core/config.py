@@ -31,13 +31,13 @@ class Settings(BaseSettings):
     # CV device API keys
     api_key_pepper: str = _INSECURE_DEFAULT
 
-    # Object storage (S3-compatible: MinIO locally, Supabase Storage hosted)
+    # Object storage (S3-compatible: RustFS locally, Supabase Storage hosted)
     s3_endpoint_url: str | None = "http://localhost:9000"
     s3_public_endpoint_url: str | None = None  # endpoint browsers use for presigned URLs
     s3_region: str = "us-east-1"
     s3_bucket: str = "imarah"
-    s3_access_key: str = "minioadmin"
-    s3_secret_key: str = "minioadmin"
+    s3_access_key: str = "imarahdev"
+    s3_secret_key: str = "imarahdev-secret"
     presigned_url_ttl_seconds: int = 300
 
     # Uploads
@@ -79,6 +79,8 @@ class Settings(BaseSettings):
         ]
         if insecure:
             raise RuntimeError(f"Insecure default secrets in production: {', '.join(insecure)}")
+        if len(self.jwt_secret.encode()) < 32:
+            raise RuntimeError("JWT_SECRET must be at least 32 bytes (HS256)")
         if not self.cookie_secure:
             raise RuntimeError("COOKIE_SECURE must be true in production")
 
