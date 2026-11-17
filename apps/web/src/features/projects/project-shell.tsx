@@ -35,7 +35,9 @@ export function ProjectShell({ projectId, children }: { projectId: string; child
     { href: `${base}/attendance`, label: "Attendance", show: true },
     { href: `${base}/workers`, label: "Workers", show: true },
     { href: `${base}/payroll`, label: "Payroll", show: role !== "viewer" },
+    { href: `${base}/materials`, label: "Materials", show: true },
     { href: `${base}/plan`, label: "Plan", show: true },
+    { href: `${base}/insurance`, label: "Insurance", show: true },
     { href: `${base}/contracts`, label: "Contracts", show: role !== "viewer" },
     { href: `${base}/settings`, label: "Settings", show: role === "org_admin" || role === "site_manager" },
   ].filter((t) => t.show);

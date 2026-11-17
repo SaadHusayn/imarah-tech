@@ -35,7 +35,8 @@ class RunTotals(BaseModel):
     paid_lines: int = 0
     payable_lines: int = 0
     unmarked_days: Decimal = Field(
-        Decimal("0"), description="Working days with no saved attendance (paid as zero)"
+        Decimal("0"),
+        description="Working days with no saved attendance that were paid as zero (daily wage)",
     )
 
 

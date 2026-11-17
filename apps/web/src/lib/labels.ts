@@ -85,7 +85,58 @@ export function entries<T extends Record<string, string>>(m: T): [keyof T & stri
 /** Badge variant for a status value. */
 export function statusVariant(status: string): "default" | "secondary" | "outline" | "destructive" {
   if (["active", "in_progress"].includes(status)) return "default";
-  if (["done", "completed"].includes(status)) return "secondary";
-  if (["cancelled", "blocked", "left"].includes(status)) return "destructive";
+  if (["done", "completed", "upcoming"].includes(status)) return "secondary";
+  if (["cancelled", "blocked", "left", "expired", "expiring_soon"].includes(status)) return "destructive";
   return "outline";
 }
+
+export const MATERIAL_CATEGORY = {
+  cement: "Cement",
+  steel: "Steel",
+  sand: "Sand",
+  bricks: "Bricks",
+  aggregate: "Aggregate",
+  wood: "Wood",
+  electrical: "Electrical",
+  plumbing: "Plumbing",
+  paint: "Paint",
+  other: "Other",
+} as const;
+
+export const MATERIAL_UNIT = {
+  bag: "bag",
+  ton: "ton",
+  kg: "kg",
+  cft: "cft",
+  nos: "nos",
+  m: "m",
+  sqft: "sq ft",
+  litre: "litre",
+} as const;
+
+export const TXN_TYPE = {
+  received: "Received",
+  consumed: "Used",
+  returned: "Returned",
+  transfer_out: "Transferred out",
+  transfer_in: "Transferred in",
+  adjusted: "Adjusted",
+} as const;
+
+export const POLICY_TYPE = {
+  accident: "Accident",
+  life: "Life",
+  health: "Health",
+  group_life: "Group life",
+  car: "Contractor's all risk (CAR)",
+  third_party: "Third-party liability",
+  social_security: "Social security / EOBI",
+  other: "Other",
+} as const;
+
+export const POLICY_STATUS = {
+  upcoming: "Not started",
+  active: "Active",
+  expiring_soon: "Expiring soon",
+  expired: "Expired",
+} as const;

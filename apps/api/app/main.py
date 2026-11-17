@@ -15,6 +15,8 @@ from app.modules.attendance.router import router as attendance_router
 from app.modules.auth.router import router as auth_router
 from app.modules.contractors.router import router as contractors_router
 from app.modules.files.router import router as files_router
+from app.modules.insurance.router import router as insurance_router
+from app.modules.materials.router import router as materials_router
 from app.modules.orgs.router import router as orgs_router
 from app.modules.payroll.router import router as payroll_router
 from app.modules.projects.router import router as projects_router
@@ -73,6 +75,8 @@ def create_app() -> FastAPI:
         workforce_router,
         attendance_router,
         payroll_router,
+        materials_router,
+        insurance_router,
     ):
         app.include_router(router, prefix=settings.api_prefix)
 

@@ -1,4 +1,4 @@
-import { Building, Building2, HardHat, Handshake, LayoutDashboard, Users, type LucideIcon } from "lucide-react";
+import { Boxes, Building, Building2, HardHat, Handshake, LayoutDashboard, ShieldCheck, Users, type LucideIcon } from "lucide-react";
 
 import type { Role } from "@/lib/auth/store";
 
@@ -19,6 +19,8 @@ export const NAV: NavSection[] = [
       { href: "/projects", label: "Projects", icon: Building },
       { href: "/workers", label: "Workers", icon: HardHat },
       { href: "/contractors", label: "Contractors", icon: Handshake, roles: ["org_admin", "site_manager", "contractor"] },
+      { href: "/materials", label: "Materials", icon: Boxes },
+      { href: "/insurance", label: "Insurance", icon: ShieldCheck },
     ],
   },
   {

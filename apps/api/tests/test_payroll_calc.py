@@ -93,6 +93,17 @@ def test_unmarked_working_day_counted_but_day_off_not() -> None:
     assert line.days_unmarked == 1 and line.base_amount == 0
 
 
+def test_monthly_unmarked_working_day_is_paid() -> None:
+    salary = Rate("monthly", D("72000"))  # Feb 2026: 3000/day
+    sun = date(2026, 2, 1)
+    line = calc_line(
+        [DayInput(date(2026, 2, 2), None, rate=salary), DayInput(sun, None, rate=salary)], RULES
+    )
+    assert line.base_amount == D("3000.00")  # working day paid, Sunday not
+    assert line.days_unmarked == 1
+    assert line.breakdown()["days"][1]["note"] == "not marked: salary paid"  # type: ignore[index]
+
+
 def test_no_wage_rate_pays_zero_with_note() -> None:
     line = calc_line([DayInput(date(2026, 11, 16), "present", rate=None)], RULES)
     assert line.base_amount == 0
