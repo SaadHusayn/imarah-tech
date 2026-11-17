@@ -6,6 +6,14 @@ from app.modules.attendance.models import AttendanceRecord
 from app.modules.auth.models import RefreshToken
 from app.modules.contractors.models import Contract, Contractor, ContractorPayment
 from app.modules.files.models import StoredFile
+from app.modules.insurance.models import InsurancePolicy, InsurancePolicyWorker
+from app.modules.materials.models import (
+    Material,
+    MaterialTransaction,
+    ProjectMaterialPlan,
+    ProjectMaterialStock,
+    Supplier,
+)
 from app.modules.notifications.models import Notification
 from app.modules.orgs.models import Organization
 from app.modules.payroll.models import PayrollLine, PayrollLineItem, PayrollRun, WorkerAdvance
@@ -26,6 +34,10 @@ __all__ = [
     "Contract",
     "Contractor",
     "ContractorPayment",
+    "InsurancePolicy",
+    "InsurancePolicyWorker",
+    "Material",
+    "MaterialTransaction",
     "Milestone",
     "Notification",
     "Organization",
@@ -33,10 +45,13 @@ __all__ = [
     "PayrollLineItem",
     "PayrollRun",
     "Project",
+    "ProjectMaterialPlan",
+    "ProjectMaterialStock",
     "ProjectMember",
     "ProjectPpeRequirement",
     "RefreshToken",
     "StoredFile",
+    "Supplier",
     "Task",
     "User",
     "Worker",

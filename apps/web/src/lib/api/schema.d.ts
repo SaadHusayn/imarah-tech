@@ -832,6 +832,239 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/materials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Materials */
+        get: operations["list_materials_api_v1_materials_get"];
+        put?: never;
+        /** Create Material */
+        post: operations["create_material_api_v1_materials_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/materials/{material_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Archive Material */
+        delete: operations["archive_material_api_v1_materials__material_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Material */
+        patch: operations["update_material_api_v1_materials__material_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Suppliers */
+        get: operations["list_suppliers_api_v1_suppliers_get"];
+        put?: never;
+        /** Create Supplier */
+        post: operations["create_supplier_api_v1_suppliers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suppliers/{supplier_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Archive Supplier */
+        delete: operations["archive_supplier_api_v1_suppliers__supplier_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Supplier */
+        patch: operations["update_supplier_api_v1_suppliers__supplier_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock */
+        get: operations["stock_api_v1_projects__project_id__stock_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/material-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Plans */
+        put: operations["set_plans_api_v1_projects__project_id__material_plans_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/material-transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Transactions */
+        get: operations["list_transactions_api_v1_projects__project_id__material_transactions_get"];
+        put?: never;
+        /**
+         * Create Transaction
+         * @description Returns one row, or two for a transfer (out + in).
+         */
+        post: operations["create_transaction_api_v1_projects__project_id__material_transactions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/material-transactions/{txn_id}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Photo */
+        post: operations["upload_photo_api_v1_material_transactions__txn_id__photo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/insurance-policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Policies */
+        get: operations["list_policies_api_v1_insurance_policies_get"];
+        put?: never;
+        /** Create Policy */
+        post: operations["create_policy_api_v1_insurance_policies_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/insurance-policies/{policy_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Policy */
+        get: operations["get_policy_api_v1_insurance_policies__policy_id__get"];
+        put?: never;
+        post?: never;
+        /** Archive Policy */
+        delete: operations["archive_policy_api_v1_insurance_policies__policy_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Policy */
+        patch: operations["update_policy_api_v1_insurance_policies__policy_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/insurance-policies/{policy_id}/document": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Document */
+        post: operations["upload_document_api_v1_insurance_policies__policy_id__document_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/insurance-policies/{policy_id}/workers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Covered Workers */
+        get: operations["covered_workers_api_v1_insurance_policies__policy_id__workers_get"];
+        /** Set Covered Workers */
+        put: operations["set_covered_workers_api_v1_insurance_policies__policy_id__workers_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/uninsured-workers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Uninsured */
+        get: operations["uninsured_api_v1_projects__project_id__uninsured_workers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -982,8 +1215,18 @@ export interface components {
          * @enum {string}
          */
         AttendanceStatus: "present" | "absent" | "half_day" | "leave";
+        /** Body_upload_document_api_v1_insurance_policies__policy_id__document_post */
+        Body_upload_document_api_v1_insurance_policies__policy_id__document_post: {
+            /** File */
+            file: string;
+        };
         /** Body_upload_logo_api_v1_org_logo_post */
         Body_upload_logo_api_v1_org_logo_post: {
+            /** File */
+            file: string;
+        };
+        /** Body_upload_photo_api_v1_material_transactions__txn_id__photo_post */
+        Body_upload_photo_api_v1_material_transactions__txn_id__photo_post: {
             /** File */
             file: string;
         };
@@ -1188,6 +1431,11 @@ export interface components {
             name?: string | null;
             status?: components["schemas"]["ActiveStatus"] | null;
         };
+        /** CoveredWorkersUpdate */
+        CoveredWorkersUpdate: {
+            /** Worker Ids */
+            worker_ids: string[];
+        };
         /**
          * CvSettings
          * @description Defaults pushed to CV devices via /integrations/cv/config (cv-spec §6.2).
@@ -1243,6 +1491,11 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /**
+         * InsuranceScope
+         * @enum {string}
+         */
+        InsuranceScope: "worker" | "project";
         /** ItemCreate */
         ItemCreate: {
             /**
@@ -1349,6 +1602,59 @@ export interface components {
             method: components["schemas"]["PaymentMethod"];
             /** Reference */
             reference?: string | null;
+        };
+        /**
+         * MaterialCategory
+         * @enum {string}
+         */
+        MaterialCategory: "cement" | "steel" | "sand" | "bricks" | "aggregate" | "wood" | "electrical" | "plumbing" | "paint" | "other";
+        /** MaterialCreate */
+        MaterialCreate: {
+            /** Name */
+            name: string;
+            category: components["schemas"]["MaterialCategory"];
+            unit: components["schemas"]["MaterialUnit"];
+            /** Default Unit Price */
+            default_unit_price?: number | string | null;
+            /** Reorder Level */
+            reorder_level?: number | string | null;
+        };
+        /** MaterialOut */
+        MaterialOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            category: components["schemas"]["MaterialCategory"];
+            unit: components["schemas"]["MaterialUnit"];
+            /** Default Unit Price */
+            default_unit_price: string | null;
+            /** Reorder Level */
+            reorder_level: string | null;
+        };
+        /**
+         * MaterialTxnType
+         * @enum {string}
+         */
+        MaterialTxnType: "received" | "consumed" | "returned" | "transfer_out" | "transfer_in" | "adjusted";
+        /**
+         * MaterialUnit
+         * @enum {string}
+         */
+        MaterialUnit: "bag" | "ton" | "kg" | "cft" | "nos" | "m" | "sqft" | "litre";
+        /** MaterialUpdate */
+        MaterialUpdate: {
+            /** Name */
+            name?: string | null;
+            category?: components["schemas"]["MaterialCategory"] | null;
+            unit?: components["schemas"]["MaterialUnit"] | null;
+            /** Default Unit Price */
+            default_unit_price?: number | string | null;
+            /** Reorder Level */
+            reorder_level?: number | string | null;
         };
         /** MeOut */
         MeOut: {
@@ -1621,10 +1927,43 @@ export interface components {
             /** Page Size */
             page_size: number;
         };
+        /** Page[PolicyOut] */
+        Page_PolicyOut_: {
+            /** Items */
+            items: components["schemas"]["PolicyOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
         /** Page[ProjectOut] */
         Page_ProjectOut_: {
             /** Items */
             items: components["schemas"]["ProjectOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** Page[SupplierOut] */
+        Page_SupplierOut_: {
+            /** Items */
+            items: components["schemas"]["SupplierOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** Page[TxnOut] */
+        Page_TxnOut_: {
+            /** Items */
+            items: components["schemas"]["TxnOut"][];
             /** Total */
             total: number;
             /** Page */
@@ -1732,6 +2071,134 @@ export interface components {
          * @enum {string}
          */
         PayrollStatus: "draft" | "review" | "finalized" | "paid";
+        /** PlanItem */
+        PlanItem: {
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Planned Qty */
+            planned_qty?: number | string | null;
+            /** Reorder Level */
+            reorder_level?: number | string | null;
+        };
+        /** PlansUpdate */
+        PlansUpdate: {
+            /** Items */
+            items: components["schemas"]["PlanItem"][];
+        };
+        /** PolicyCreate */
+        PolicyCreate: {
+            scope: components["schemas"]["InsuranceScope"];
+            /** Worker Id */
+            worker_id?: string | null;
+            /** Project Id */
+            project_id?: string | null;
+            policy_type: components["schemas"]["PolicyType"];
+            /** Provider */
+            provider: string;
+            /** Policy Number */
+            policy_number: string;
+            /** Coverage Amount */
+            coverage_amount?: number | string | null;
+            /** Premium Amount */
+            premium_amount?: number | string | null;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /**
+             * End Date
+             * Format: date
+             */
+            end_date: string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** PolicyOut */
+        PolicyOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            scope: components["schemas"]["InsuranceScope"];
+            /** Worker Id */
+            worker_id: string | null;
+            /** Worker Name */
+            worker_name: string | null;
+            /** Project Id */
+            project_id: string | null;
+            /** Project Code */
+            project_code: string | null;
+            /** Project Name */
+            project_name: string | null;
+            policy_type: components["schemas"]["PolicyType"];
+            /** Provider */
+            provider: string;
+            /** Policy Number */
+            policy_number: string;
+            /** Coverage Amount */
+            coverage_amount: string | null;
+            /** Premium Amount */
+            premium_amount: string | null;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /**
+             * End Date
+             * Format: date
+             */
+            end_date: string;
+            status: components["schemas"]["PolicyStatus"];
+            /** Days To Expiry */
+            days_to_expiry: number;
+            /** Document File Id */
+            document_file_id: string | null;
+            /** Notes */
+            notes: string | null;
+            /** Covered Worker Count */
+            covered_worker_count: number;
+            /** Can Edit */
+            can_edit: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * PolicyStatus
+         * @enum {string}
+         */
+        PolicyStatus: "upcoming" | "active" | "expiring_soon" | "expired";
+        /**
+         * PolicyType
+         * @enum {string}
+         */
+        PolicyType: "accident" | "life" | "health" | "group_life" | "car" | "third_party" | "social_security" | "other";
+        /** PolicyUpdate */
+        PolicyUpdate: {
+            policy_type?: components["schemas"]["PolicyType"] | null;
+            /** Provider */
+            provider?: string | null;
+            /** Policy Number */
+            policy_number?: string | null;
+            /** Coverage Amount */
+            coverage_amount?: number | string | null;
+            /** Premium Amount */
+            premium_amount?: number | string | null;
+            /** Start Date */
+            start_date?: string | null;
+            /** End Date */
+            end_date?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
         /**
          * PpeItem
          * @enum {string}
@@ -2191,6 +2658,109 @@ export interface components {
          * @enum {string}
          */
         SkillLevel: "skilled" | "semi_skilled" | "unskilled";
+        /** StockRow */
+        StockRow: {
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Name */
+            name: string;
+            category: components["schemas"]["MaterialCategory"];
+            unit: components["schemas"]["MaterialUnit"];
+            /** Balance */
+            balance: string;
+            /** Received Qty */
+            received_qty: string;
+            /** Consumed Qty */
+            consumed_qty: string;
+            /** Planned Qty */
+            planned_qty: string | null;
+            /**
+             * Used Pct Of Plan
+             * @description consumed ÷ planned × 100
+             */
+            used_pct_of_plan: string | null;
+            /** Over Plan */
+            over_plan: boolean;
+            /** Reorder Level */
+            reorder_level: string | null;
+            /** Low Stock */
+            low_stock: boolean;
+            /** Cost To Date */
+            cost_to_date: string;
+            /** Avg Unit Cost */
+            avg_unit_cost: string | null;
+        };
+        /** StockView */
+        StockView: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Budget */
+            budget: string;
+            /** Material Cost */
+            material_cost: string;
+            /** Cost Pct Of Budget */
+            cost_pct_of_budget: string | null;
+            /** Low Stock Count */
+            low_stock_count: number;
+            /** Rows */
+            rows: components["schemas"]["StockRow"][];
+        };
+        /** SupplierCreate */
+        SupplierCreate: {
+            /** Contact Person */
+            contact_person?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Address */
+            address?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Name */
+            name: string;
+        };
+        /** SupplierOut */
+        SupplierOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Contact Person */
+            contact_person: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Email */
+            email: string | null;
+            /** Address */
+            address: string | null;
+            /** Notes */
+            notes: string | null;
+        };
+        /** SupplierUpdate */
+        SupplierUpdate: {
+            /** Contact Person */
+            contact_person?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Address */
+            address?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Name */
+            name?: string | null;
+        };
         /** TaskCreate */
         TaskCreate: {
             /**
@@ -2313,6 +2883,113 @@ export interface components {
          * @enum {string}
          */
         Trade: "mason" | "carpenter" | "electrician" | "plumber" | "steel_fixer" | "labourer" | "helper" | "other";
+        /**
+         * TxnCreate
+         * @description One stock movement. Required fields depend on type (validated below).
+         */
+        TxnCreate: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "received" | "consumed" | "returned" | "transfer" | "adjusted";
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Quantity */
+            quantity: number | string;
+            /**
+             * Txn Date
+             * Format: date
+             */
+            txn_date: string;
+            /** Unit Price */
+            unit_price?: number | string | null;
+            /** Supplier Id */
+            supplier_id?: string | null;
+            /** Challan No */
+            challan_no?: string | null;
+            /** Task Id */
+            task_id?: string | null;
+            /**
+             * To Project Id
+             * @description transfer only
+             */
+            to_project_id?: string | null;
+            /**
+             * Direction
+             * @description adjusted only
+             */
+            direction?: ("increase" | "decrease") | null;
+            /** Reason */
+            reason?: string | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** TxnOut */
+        TxnOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Material Name */
+            material_name: string;
+            unit: components["schemas"]["MaterialUnit"];
+            type: components["schemas"]["MaterialTxnType"];
+            /** Quantity */
+            quantity: string;
+            /** Signed Quantity */
+            signed_quantity: string;
+            /** Unit Price */
+            unit_price: string | null;
+            /** Total Cost */
+            total_cost: string | null;
+            /**
+             * Txn Date
+             * Format: date
+             */
+            txn_date: string;
+            /** Supplier Id */
+            supplier_id: string | null;
+            /** Supplier Name */
+            supplier_name: string | null;
+            /** Challan No */
+            challan_no: string | null;
+            /** Task Id */
+            task_id: string | null;
+            /** Task Name */
+            task_name: string | null;
+            /** Counterpart Project Id */
+            counterpart_project_id: string | null;
+            /** Counterpart Project Code */
+            counterpart_project_code: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Note */
+            note: string | null;
+            /** Photo File Id */
+            photo_file_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string | null;
+        };
         /** UserCreate */
         UserCreate: {
             /**
@@ -2443,6 +3120,19 @@ export interface components {
          * @enum {string}
          */
         WageType: "daily" | "monthly";
+        /** WorkerBrief */
+        WorkerBrief: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Full Name */
+            full_name: string;
+            trade: components["schemas"]["Trade"];
+            /** Contractor Name */
+            contractor_name: string | null;
+        };
         /** WorkerCreate */
         WorkerCreate: {
             /** Father Name */
@@ -5028,6 +5718,734 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdvanceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_materials_api_v1_materials_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_material_api_v1_materials_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaterialCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_material_api_v1_materials__material_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                material_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_material_api_v1_materials__material_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                material_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaterialUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_suppliers_api_v1_suppliers_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_SupplierOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_supplier_api_v1_suppliers_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_supplier_api_v1_suppliers__supplier_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplier_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_supplier_api_v1_suppliers__supplier_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplier_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stock_api_v1_projects__project_id__stock_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_plans_api_v1_projects__project_id__material_plans_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlansUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_transactions_api_v1_projects__project_id__material_transactions_get: {
+        parameters: {
+            query?: {
+                material_id?: string | null;
+                type?: components["schemas"]["MaterialTxnType"] | null;
+                from?: string | null;
+                to?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_TxnOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_transaction_api_v1_projects__project_id__material_transactions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TxnCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TxnOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_photo_api_v1_material_transactions__txn_id__photo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                txn_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_photo_api_v1_material_transactions__txn_id__photo_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TxnOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_policies_api_v1_insurance_policies_get: {
+        parameters: {
+            query?: {
+                scope?: components["schemas"]["InsuranceScope"] | null;
+                project_id?: string | null;
+                worker_id?: string | null;
+                status?: components["schemas"]["PolicyStatus"] | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_PolicyOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_policy_api_v1_insurance_policies_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PolicyCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_policy_api_v1_insurance_policies__policy_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                policy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_policy_api_v1_insurance_policies__policy_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                policy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_policy_api_v1_insurance_policies__policy_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                policy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PolicyUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_document_api_v1_insurance_policies__policy_id__document_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                policy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_document_api_v1_insurance_policies__policy_id__document_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    covered_workers_api_v1_insurance_policies__policy_id__workers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                policy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkerBrief"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_covered_workers_api_v1_insurance_policies__policy_id__workers_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                policy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CoveredWorkersUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkerBrief"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    uninsured_api_v1_projects__project_id__uninsured_workers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkerBrief"][];
                 };
             };
             /** @description Validation Error */

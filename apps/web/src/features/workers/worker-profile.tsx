@@ -23,6 +23,7 @@ import {
   useWageRates,
   useWorker,
 } from "@/features/workers/api";
+import { WorkerInsuranceCard } from "@/features/insurance/project-insurance";
 import { AdvancesCard } from "@/features/payroll/advances-card";
 import { WorkerAvatar } from "@/features/workers/worker-avatar";
 import { AssignDialog, WageDialog } from "@/features/workers/worker-dialogs";
@@ -304,10 +305,12 @@ export function WorkerProfile({ workerId }: { workerId: string }) {
         ) : null}
       </div>
 
-      {full &&
-      ((full.contractor_id && role === "contractor") || (!full.contractor_id && (role === "org_admin" || role === "site_manager"))) ? (
+      {full ? (
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          <AdvancesCard worker={full} />
+          {(full.contractor_id && role === "contractor") || (!full.contractor_id && (role === "org_admin" || role === "site_manager")) ? (
+            <AdvancesCard worker={full} />
+          ) : null}
+          <WorkerInsuranceCard workerId={full.id} canAdd={role !== "viewer"} />
         </div>
       ) : null}
 

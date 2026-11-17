@@ -159,6 +159,62 @@ class LineItemType(StrEnum):
     ADVANCE_RECOVERY = "advance_recovery"
 
 
+class MaterialCategory(StrEnum):
+    CEMENT = "cement"
+    STEEL = "steel"
+    SAND = "sand"
+    BRICKS = "bricks"
+    AGGREGATE = "aggregate"
+    WOOD = "wood"
+    ELECTRICAL = "electrical"
+    PLUMBING = "plumbing"
+    PAINT = "paint"
+    OTHER = "other"
+
+
+class MaterialUnit(StrEnum):
+    BAG = "bag"
+    TON = "ton"
+    KG = "kg"
+    CFT = "cft"
+    NOS = "nos"
+    M = "m"
+    SQFT = "sqft"
+    LITRE = "litre"
+
+
+class MaterialTxnType(StrEnum):
+    RECEIVED = "received"
+    CONSUMED = "consumed"
+    RETURNED = "returned"
+    TRANSFER_OUT = "transfer_out"
+    TRANSFER_IN = "transfer_in"
+    ADJUSTED = "adjusted"
+
+
+class InsuranceScope(StrEnum):
+    WORKER = "worker"
+    PROJECT = "project"
+
+
+class PolicyType(StrEnum):
+    ACCIDENT = "accident"
+    LIFE = "life"
+    HEALTH = "health"
+    GROUP_LIFE = "group_life"
+    CAR = "car"
+    THIRD_PARTY = "third_party"
+    SOCIAL_SECURITY = "social_security"
+    OTHER = "other"
+
+
+class PolicyStatus(StrEnum):
+    UPCOMING = "upcoming"
+    ACTIVE = "active"
+    EXPIRING_SOON = "expiring_soon"
+    EXPIRED = "expired"
+
+
 def check_in(column: str, enum: type[StrEnum]) -> str:
     """SQL CHECK expression restricting a text column to an enum's values."""
     values = ", ".join(f"'{m.value}'" for m in enum)
