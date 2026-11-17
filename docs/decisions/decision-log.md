@@ -38,6 +38,8 @@ Short running log. Big architectural choices also get a full ADR file (`ADR-NNN-
 | D-032 | 2026-11-17 | Module 2 stack is the standard; Module 1 will be migrated to match when integrated. | Q20/Q22 |
 | D-033 | 2026-11-17 | Monorepo `imarah-tech/` created with git (`main`); docs moved into it. Proposal PDF kept outside repo (contains personal data). | Q28 |
 | D-034 | 2026-11-17 | After questions complete: create `docs/phases/` with one `.md` per implementation phase to guide coding. | Q30 |
+| D-035 | 2026-11-17 | Open points P1–P7 accepted as recommended (user started Phase 0 on the drafted plan): OA+SM create contracts, OA-only contractor payments; Viewer hides personal/financial data; contractor-only payroll for own workers; leave unpaid (daily) / paid (monthly); work week Mon–Sat; weekly period starts Monday; OA-only project creation. | 02-requirements §9 |
+| D-036 | 2026-11-17 | Tooling deviation from ADR-001: **npm** (not pnpm) and **venv + pip** (not uv) — both already installed, avoids global installs. Local Python 3.14, Docker image Python 3.12; `requires-python >= 3.12`. | Phase 0 |
 
 ## Pending
 

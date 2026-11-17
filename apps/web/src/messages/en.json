@@ -1,0 +1,52 @@
+{
+  "app": {
+    "name": "Imarah.Tech",
+    "tagline": "Construction site management"
+  },
+  "roles": {
+    "super_admin": "Platform admin",
+    "org_admin": "Admin",
+    "site_manager": "Site manager",
+    "contractor": "Contractor",
+    "viewer": "Viewer"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "organization": "Organization",
+    "users": "Users"
+  },
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "signup": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "companyName": "Company name",
+    "noAccount": "New company?",
+    "haveAccount": "Already registered?",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "mustChange": "Your password was set by an administrator. Choose a new one to continue.",
+    "passwordRules": "At least 8 characters, with a letter and a digit."
+  },
+  "common": {
+    "save": "Save changes",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "create": "Create",
+    "edit": "Edit",
+    "search": "Search",
+    "loading": "Loading…",
+    "offline": "You're offline. Changes can't be saved until you reconnect.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "active": "Active",
+    "inactive": "Inactive",
+    "actions": "Actions",
+    "noResults": "Nothing here yet."
+  }
+}

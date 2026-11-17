@@ -1,0 +1,13 @@
+{
+  "events": [
+    {
+      "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+      "project_id": "8b0e1c1e-2d6f-4d3a-9a51-5f6f7a0b1c2d",
+      "camera_id": "station-01",
+      "worker_id": "a1b2c3d4-0000-4000-8000-000000000001",
+      "id_confidence": 0.93,
+      "liveness": "passed",
+      "seen_at": "2026-11-18T08:02:11+05:00"
+    }
+  ]
+}

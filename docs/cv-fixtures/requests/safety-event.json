@@ -1,0 +1,17 @@
+{
+  "event_id": "9b2f6c1a-3c4d-4e5f-8a9b-0c1d2e3f4a5b",
+  "project_id": "8b0e1c1e-2d6f-4d3a-9a51-5f6f7a0b1c2d",
+  "camera_id": "site-01",
+  "track_id": "site-01:1734",
+  "detected_at": "2026-11-18T10:42:05+05:00",
+  "violation_duration_seconds": 7.5,
+  "violations": ["no_helmet"],
+  "ppe": {
+    "helmet": { "present": false, "confidence": 0.94 },
+    "vest": { "present": true, "confidence": 0.88 }
+  },
+  "person_bbox": { "x": 412, "y": 160, "w": 118, "h": 290, "frame_w": 1280, "frame_h": 720 },
+  "worker_id": null,
+  "id_confidence": null,
+  "face_px": null
+}

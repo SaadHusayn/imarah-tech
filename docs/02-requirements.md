@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 — open points in §9 |
+| **Status** | v0.2 — open points P1–P7 resolved as recommended (D-035) |
 | **Sources** | Proposal (`00-project-context.md`), answered questions (`01-open-questions.md`), decisions D-001…D-034 |
 | **Priority key** | **M** = Must (demo), **S** = Should (if time), **C** = Could (later) |
 

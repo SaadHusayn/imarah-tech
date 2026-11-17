@@ -1,0 +1,42 @@
+{
+  "device": { "device_id": "c3a1d6e2-0b7f-4b8e-9a3c-1f2e3d4c5b6a", "name": "Gulshan Tower — Laptop 1" },
+  "project": {
+    "project_id": "8b0e1c1e-2d6f-4d3a-9a51-5f6f7a0b1c2d",
+    "name": "Gulshan Tower",
+    "timezone": "Asia/Karachi",
+    "required_ppe": ["helmet", "vest"],
+    "settings": {
+      "match_threshold": "0.80",
+      "confirm_seconds": 5,
+      "cooldown_minutes": 10,
+      "min_face_px": 40,
+      "attendance_throttle_seconds": 60
+    }
+  },
+  "workers": [
+    {
+      "worker_id": "a1b2c3d4-0000-4000-8000-000000000001",
+      "full_name": "Ali Khan", "trade": "mason", "contractor_name": "Rashid Builders",
+      "status": "active", "assigned_to_project": true, "biometric_consent": true,
+      "photo_updated_at": "2026-11-10T12:30:00+05:00", "updated_at": "2026-11-10T12:30:00+05:00"
+    },
+    {
+      "worker_id": "a1b2c3d4-0000-4000-8000-000000000002",
+      "full_name": "Imran Shah", "trade": "electrician", "contractor_name": "Rashid Builders",
+      "status": "active", "assigned_to_project": true, "biometric_consent": true,
+      "photo_updated_at": "2026-11-11T09:00:00+05:00", "updated_at": "2026-11-11T09:00:00+05:00"
+    },
+    {
+      "worker_id": "a1b2c3d4-0000-4000-8000-000000000003",
+      "full_name": "Bilal Ahmed", "trade": "helper", "contractor_name": null,
+      "status": "active", "assigned_to_project": true, "biometric_consent": false,
+      "photo_updated_at": null, "updated_at": "2026-11-12T10:00:00+05:00"
+    },
+    {
+      "worker_id": "a1b2c3d4-0000-4000-8000-000000000004",
+      "full_name": "Usman Tariq", "trade": "labourer", "contractor_name": "Rashid Builders",
+      "status": "inactive", "assigned_to_project": false, "biometric_consent": true,
+      "photo_updated_at": null, "updated_at": "2026-11-13T08:00:00+05:00"
+    }
+  ]
+}
