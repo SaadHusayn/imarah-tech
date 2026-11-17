@@ -215,6 +215,67 @@ class PolicyStatus(StrEnum):
     EXPIRED = "expired"
 
 
+class Weather(StrEnum):
+    CLEAR = "clear"
+    HOT = "hot"
+    CLOUDY = "cloudy"
+    RAIN = "rain"
+    DUST_STORM = "dust_storm"
+    COLD = "cold"
+    OTHER = "other"
+
+
+class DprStatus(StrEnum):
+    DRAFT = "draft"
+    SUBMITTED = "submitted"
+
+
+class IssueCategory(StrEnum):
+    MATERIAL_SHORTAGE = "material_shortage"
+    LABOUR_SHORTAGE = "labour_shortage"
+    WEATHER = "weather"
+    DESIGN_CHANGE = "design_change"
+    EQUIPMENT = "equipment"
+    SAFETY = "safety"
+    OTHER = "other"
+
+
+class ViolationType(StrEnum):
+    NO_HELMET = "no_helmet"
+    NO_VEST = "no_vest"
+    NO_BOOTS = "no_boots"
+    NO_GLOVES = "no_gloves"
+    NO_MASK = "no_mask"
+    NO_HARNESS = "no_harness"
+
+
+class ViolationStatus(StrEnum):
+    OPEN = "open"
+    ACKNOWLEDGED = "acknowledged"
+    RESOLVED = "resolved"
+    DISMISSED = "dismissed"
+
+
+class IncidentType(StrEnum):
+    NEAR_MISS = "near_miss"
+    INJURY = "injury"
+    PROPERTY_DAMAGE = "property_damage"
+    FATALITY = "fatality"
+
+
+class Severity(StrEnum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+class IncidentStatus(StrEnum):
+    OPEN = "open"
+    INVESTIGATING = "investigating"
+    CLOSED = "closed"
+
+
 def check_in(column: str, enum: type[StrEnum]) -> str:
     """SQL CHECK expression restricting a text column to an enum's values."""
     values = ", ".join(f"'{m.value}'" for m in enum)
