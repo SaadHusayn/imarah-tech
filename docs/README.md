@@ -25,5 +25,5 @@ Living documentation for the pre-coding and implementation phases.
 | [04-data-model.md](04-data-model.md) | ERD, tables, constraints | Draft v0.1 |
 | [05-api-contract.md](05-api-contract.md) | REST endpoint catalogue + conventions | Draft v0.1 |
 | [decisions/](decisions/) | Decision log + ADRs | Active |
-| [phases/](phases/README.md) | Phase plan (0–7) with tasks + Definition of Done | Phase 0 ✅ · Phase 1 ✅ · Phase 2 next |
+| [phases/](phases/README.md) | Phase plan (0–7) with tasks + Definition of Done | Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 next |
 | [cv-fixtures/](cv-fixtures/README.md) | Mock CV backend usage, fixtures, example requests | Ready for Ayaan |

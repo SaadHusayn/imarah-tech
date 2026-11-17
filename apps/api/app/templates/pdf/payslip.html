@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Payslip — {{ line.worker_name }}{% endblock %}
+{% block heading %}Payslip{% endblock %}
+{% block content %}
+<div class="grid">
+  <div>
+    <table class="kv">
+      <tr><td>Worker</td><td><strong>{{ line.worker_name }}</strong></td></tr>
+      <tr><td>CNIC</td><td>{{ worker.cnic }}</td></tr>
+      <tr><td>Trade</td><td>{{ trade_label }}</td></tr>
+      <tr><td>Employer</td><td>{{ employer }}</td></tr>
+    </table>
+  </div>
+  <div>
+    <table class="kv">
+      <tr><td>Project</td><td>{{ run.project_code }} · {{ run.project_name }}</td></tr>
+      <tr><td>Pay period</td><td>{{ run.period_start|date }} – {{ run.period_end|date }}</td></tr>
+      <tr><td>Wage</td><td>{{ "Daily wage" if line.wage_type == "daily" else "Monthly salary" }}</td></tr>
+      <tr><td>Status</td><td><span class="badge">{{ "Paid " ~ (line.paid_on|date) if line.paid_on else run.status|title }}</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>Attendance</h2>
+<table>
+  <tr><th class="num">Present</th><th class="num">Half days</th><th class="num">Absent</th><th class="num">Leave</th><th class="num">Not marked</th><th class="num">Overtime hrs</th></tr>
+  <tr>
+    <td class="num">{{ line.days_present|int }}</td><td class="num">{{ line.days_half|int }}</td>
+    <td class="num">{{ line.days_absent|int }}</td><td class="num">{{ line.days_leave|int }}</td>
+    <td class="num">{{ line.days_unmarked|int }}</td><td class="num">{{ line.overtime_hours }}</td>
+  </tr>
+</table>
+
+<h2>Earnings &amp; deductions</h2>
+<table>
+  <tr><th>Item</th><th>Note</th><th class="num">Amount</th></tr>
+  <tr><td>Basic pay</td><td class="muted">from attendance</td><td class="num">{{ line.base_amount|money }}</td></tr>
+  {% if line.overtime_amount|float > 0 %}<tr><td>Overtime</td><td class="muted">{{ line.overtime_hours }} hrs</td><td class="num">{{ line.overtime_amount|money }}</td></tr>{% endif %}
+  {% for it in line.items %}
+  <tr>
+    <td>{{ {"bonus": "Bonus", "allowance": "Allowance", "deduction": "Deduction", "advance_recovery": "Advance recovery"}[it.type] }}</td>
+    <td class="muted">{{ it.note or "" }}</td>
+    <td class="num">{% if it.type in ("deduction", "advance_recovery") %}− {% endif %}{{ it.amount|money }}</td>
+  </tr>
+  {% endfor %}
+  <tr class="total"><td colspan="2">Net pay</td><td class="num">{{ line.net_amount|money }}</td></tr>
+</table>
+{% if line.paid_on %}
+<p class="muted">Paid on {{ line.paid_on|date }} by {{ method_label }}{% if line.payment_reference %} · Ref {{ line.payment_reference }}{% endif %}.</p>
+{% endif %}
+
+<h2>Daily breakdown</h2>
+<table>
+  <tr><th>Date</th><th>Status</th><th class="num">Day rate</th><th class="num">Pay</th><th class="num">OT hrs</th><th class="num">OT pay</th></tr>
+  {% for d in line.breakdown.days %}
+  <tr>
+    <td>{{ d.date|date }}</td><td>{{ (d.status or ("day off" if d.day_off else "not marked"))|replace("_", " ") }}</td>
+    <td class="num">{{ d.day_rate|money }}</td><td class="num">{{ d.base|money }}</td>
+    <td class="num">{{ d.overtime_hours }}</td><td class="num">{{ d.overtime|money }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="sign"><div>Received by (worker)</div><div>Authorised by</div></div>
+<p class="muted" style="margin-top:10pt">Record only — Imarah.Tech does not transfer money.</p>
+{% endblock %}
