@@ -122,6 +122,43 @@ class WageType(StrEnum):
     MONTHLY = "monthly"
 
 
+class AttendanceStatus(StrEnum):
+    PRESENT = "present"
+    ABSENT = "absent"
+    HALF_DAY = "half_day"
+    LEAVE = "leave"
+
+
+class AttendanceSource(StrEnum):
+    MANUAL = "manual"
+    CV = "cv"
+
+
+class AttendanceFlag(StrEnum):
+    LOW_CONFIDENCE = "low_confidence"
+    SINGLE_SIGHTING = "single_sighting"
+    LIVENESS_FAILED = "liveness_failed"
+
+
+class PayrollScope(StrEnum):
+    DIRECT = "direct"
+    CONTRACTOR = "contractor"
+
+
+class PayrollStatus(StrEnum):
+    DRAFT = "draft"
+    REVIEW = "review"
+    FINALIZED = "finalized"
+    PAID = "paid"
+
+
+class LineItemType(StrEnum):
+    BONUS = "bonus"
+    ALLOWANCE = "allowance"
+    DEDUCTION = "deduction"
+    ADVANCE_RECOVERY = "advance_recovery"
+
+
 def check_in(column: str, enum: type[StrEnum]) -> str:
     """SQL CHECK expression restricting a text column to an enum's values."""
     values = ", ".join(f"'{m.value}'" for m in enum)

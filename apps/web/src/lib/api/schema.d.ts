@@ -607,6 +607,231 @@ export interface paths {
         patch: operations["end_assignment_api_v1_assignments__assignment_id__patch"];
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/attendance/{day}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Sheet */
+        get: operations["get_sheet_api_v1_projects__project_id__attendance__day__get"];
+        /** Save Sheet */
+        put: operations["save_sheet_api_v1_projects__project_id__attendance__day__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Range */
+        get: operations["list_range_api_v1_projects__project_id__attendance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/payroll-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Runs */
+        get: operations["list_runs_api_v1_projects__project_id__payroll_runs_get"];
+        put?: never;
+        /** Create Run */
+        post: operations["create_run_api_v1_projects__project_id__payroll_runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Run */
+        get: operations["get_run_api_v1_payroll_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Run */
+        delete: operations["delete_run_api_v1_payroll_runs__run_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-runs/{run_id}/regenerate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Regenerate */
+        post: operations["regenerate_api_v1_payroll_runs__run_id__regenerate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-runs/{run_id}/submit-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Review */
+        post: operations["submit_review_api_v1_payroll_runs__run_id__submit_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-runs/{run_id}/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finalize */
+        post: operations["finalize_api_v1_payroll_runs__run_id__finalize_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-lines/{line_id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Item */
+        post: operations["add_item_api_v1_payroll_lines__line_id__items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-line-items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_payroll_line_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-lines/{line_id}/mark-paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark Paid */
+        post: operations["mark_paid_api_v1_payroll_lines__line_id__mark_paid_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-lines/{line_id}/payslip.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payslip */
+        get: operations["payslip_api_v1_payroll_lines__line_id__payslip_pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll-runs/{run_id}/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Csv */
+        get: operations["export_csv_api_v1_payroll_runs__run_id__export_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workers/{worker_id}/advances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Advances */
+        get: operations["list_advances_api_v1_workers__worker_id__advances_get"];
+        put?: never;
+        /** Create Advance */
+        post: operations["create_advance_api_v1_workers__worker_id__advances_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -616,6 +841,59 @@ export interface components {
          * @enum {string}
          */
         ActiveStatus: "active" | "inactive";
+        /** AdvanceCreate */
+        AdvanceCreate: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Given On
+             * Format: date
+             */
+            given_on: string;
+            /** Amount */
+            amount: number | string;
+            /** Note */
+            note?: string | null;
+        };
+        /** AdvanceOut */
+        AdvanceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Given On
+             * Format: date
+             */
+            given_on: string;
+            /** Amount */
+            amount: string;
+            /** Recovered Amount */
+            recovered_amount: string;
+            /** Remaining */
+            remaining: string;
+            /** Note */
+            note: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** AssignmentCreate */
         AssignmentCreate: {
             /**
@@ -694,6 +972,16 @@ export interface components {
             /** End Date */
             end_date: string | null;
         };
+        /**
+         * AttendanceSource
+         * @enum {string}
+         */
+        AttendanceSource: "manual" | "cv";
+        /**
+         * AttendanceStatus
+         * @enum {string}
+         */
+        AttendanceStatus: "present" | "absent" | "half_day" | "leave";
         /** Body_upload_logo_api_v1_org_logo_post */
         Body_upload_logo_api_v1_org_logo_post: {
             /** File */
@@ -955,6 +1243,92 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** ItemCreate */
+        ItemCreate: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "bonus" | "allowance" | "deduction";
+            /** Amount */
+            amount: number | string;
+            /** Note */
+            note?: string | null;
+        };
+        /** ItemOut */
+        ItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            type: components["schemas"]["LineItemType"];
+            /** Amount */
+            amount: string;
+            /** Auto */
+            auto: boolean;
+            /** Advance Id */
+            advance_id: string | null;
+            /** Note */
+            note: string | null;
+        };
+        /**
+         * LineItemType
+         * @enum {string}
+         */
+        LineItemType: "bonus" | "allowance" | "deduction" | "advance_recovery";
+        /** LineOut */
+        LineOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Worker Name */
+            worker_name: string;
+            trade: components["schemas"]["Trade"];
+            wage_type: components["schemas"]["WageType"];
+            /** Days Present */
+            days_present: string;
+            /** Days Half */
+            days_half: string;
+            /** Days Absent */
+            days_absent: string;
+            /** Days Leave */
+            days_leave: string;
+            /** Days Unmarked */
+            days_unmarked: string;
+            /** Overtime Hours */
+            overtime_hours: string;
+            /** Base Amount */
+            base_amount: string;
+            /** Overtime Amount */
+            overtime_amount: string;
+            /** Additions Amount */
+            additions_amount: string;
+            /** Deductions Amount */
+            deductions_amount: string;
+            /** Advance Recovery Amount */
+            advance_recovery_amount: string;
+            /** Net Amount */
+            net_amount: string;
+            /** Paid On */
+            paid_on: string | null;
+            payment_method: components["schemas"]["PaymentMethod"] | null;
+            /** Payment Reference */
+            payment_reference: string | null;
+            /** Items */
+            items: components["schemas"]["ItemOut"][];
+            /** Breakdown */
+            breakdown: {
+                [key: string]: unknown;
+            };
+        };
         /** LoginIn */
         LoginIn: {
             /**
@@ -964,6 +1338,17 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** MarkPaid */
+        MarkPaid: {
+            /**
+             * Paid On
+             * Format: date
+             */
+            paid_on: string;
+            method: components["schemas"]["PaymentMethod"];
+            /** Reference */
+            reference?: string | null;
         };
         /** MeOut */
         MeOut: {
@@ -1338,6 +1723,16 @@ export interface components {
             created_by: string | null;
         };
         /**
+         * PayrollScope
+         * @enum {string}
+         */
+        PayrollScope: "direct" | "contractor";
+        /**
+         * PayrollStatus
+         * @enum {string}
+         */
+        PayrollStatus: "draft" | "review" | "finalized" | "paid";
+        /**
          * PpeItem
          * @enum {string}
          */
@@ -1478,11 +1873,305 @@ export interface components {
             /** Actual End Date */
             actual_end_date?: string | null;
         };
+        /** RangeRecord */
+        RangeRecord: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Work Date
+             * Format: date
+             */
+            work_date: string;
+            record: components["schemas"]["RecordOut"];
+            /** Locked */
+            locked: boolean;
+        };
+        /**
+         * RecordIn
+         * @description One worker's attendance for the day. Times are local (org timezone) HH:MM.
+         */
+        RecordIn: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            status: components["schemas"]["AttendanceStatus"];
+            /** Check In */
+            check_in?: string | null;
+            /** Check Out */
+            check_out?: string | null;
+            /**
+             * Overtime Hours
+             * @default 0
+             */
+            overtime_hours?: number | string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** RecordOut */
+        RecordOut: {
+            status: components["schemas"]["AttendanceStatus"];
+            /** Check In */
+            check_in: string | null;
+            /** Check Out */
+            check_out: string | null;
+            /** Overtime Hours */
+            overtime_hours: string;
+            source: components["schemas"]["AttendanceSource"];
+            /** Cv Confidence */
+            cv_confidence: string | null;
+            /** Flags */
+            flags: string[];
+            /** Notes */
+            notes: string | null;
+        };
         /**
          * Role
          * @enum {string}
          */
         Role: "super_admin" | "org_admin" | "site_manager" | "contractor" | "viewer";
+        /** RunCreate */
+        RunCreate: {
+            /**
+             * Period Date
+             * Format: date
+             * @description Any date inside the pay period; snapped to the org's period
+             */
+            period_date: string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** RunDetail */
+        RunDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Code */
+            project_code: string;
+            /** Project Name */
+            project_name: string;
+            scope: components["schemas"]["PayrollScope"];
+            /** Contractor Id */
+            contractor_id: string | null;
+            /** Contractor Name */
+            contractor_name: string | null;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            status: components["schemas"]["PayrollStatus"];
+            totals: components["schemas"]["RunTotals"];
+            /** Generated At */
+            generated_at: string | null;
+            /** Finalized At */
+            finalized_at: string | null;
+            /** Notes */
+            notes: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Can Edit
+             * @description Caller may change this run (items, regenerate, status)
+             */
+            can_edit: boolean;
+            /** Lines */
+            lines: components["schemas"]["LineOut"][];
+        };
+        /** RunOut */
+        RunOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Code */
+            project_code: string;
+            /** Project Name */
+            project_name: string;
+            scope: components["schemas"]["PayrollScope"];
+            /** Contractor Id */
+            contractor_id: string | null;
+            /** Contractor Name */
+            contractor_name: string | null;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            status: components["schemas"]["PayrollStatus"];
+            totals: components["schemas"]["RunTotals"];
+            /** Generated At */
+            generated_at: string | null;
+            /** Finalized At */
+            finalized_at: string | null;
+            /** Notes */
+            notes: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Can Edit
+             * @description Caller may change this run (items, regenerate, status)
+             */
+            can_edit: boolean;
+        };
+        /** RunTotals */
+        RunTotals: {
+            /**
+             * Workers
+             * @default 0
+             */
+            workers?: number;
+            /**
+             * Base
+             * @default 0
+             */
+            base?: string;
+            /**
+             * Overtime
+             * @default 0
+             */
+            overtime?: string;
+            /**
+             * Additions
+             * @default 0
+             */
+            additions?: string;
+            /**
+             * Deductions
+             * @default 0
+             */
+            deductions?: string;
+            /**
+             * Advance Recovery
+             * @default 0
+             */
+            advance_recovery?: string;
+            /**
+             * Net
+             * @default 0
+             */
+            net?: string;
+            /**
+             * Paid Lines
+             * @default 0
+             */
+            paid_lines?: number;
+            /**
+             * Payable Lines
+             * @default 0
+             */
+            payable_lines?: number;
+            /**
+             * Unmarked Days
+             * @description Working days with no saved attendance (paid as zero)
+             * @default 0
+             */
+            unmarked_days?: string;
+        };
+        /** Sheet */
+        Sheet: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Editable
+             * @description Whether the caller may save this sheet
+             */
+            editable: boolean;
+            /** Is Future */
+            is_future: boolean;
+            /** Default Check In */
+            default_check_in: string;
+            /** Default Check Out */
+            default_check_out: string;
+            /** Rows */
+            rows: components["schemas"]["SheetRow"][];
+            summary: components["schemas"]["SheetSummary"];
+        };
+        /** SheetRow */
+        SheetRow: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Full Name */
+            full_name: string;
+            trade: components["schemas"]["Trade"];
+            /** Contractor Id */
+            contractor_id: string | null;
+            /** Contractor Name */
+            contractor_name: string | null;
+            /** Photo Thumb Url */
+            photo_thumb_url: string | null;
+            record: components["schemas"]["RecordOut"] | null;
+            /** Locked */
+            locked: boolean;
+        };
+        /** SheetSave */
+        SheetSave: {
+            /** Records */
+            records: components["schemas"]["RecordIn"][];
+        };
+        /** SheetSummary */
+        SheetSummary: {
+            /** Assigned */
+            assigned: number;
+            /** Present */
+            present: number;
+            /** Half Day */
+            half_day: number;
+            /** Absent */
+            absent: number;
+            /** Leave */
+            leave: number;
+            /** Unmarked */
+            unmarked: number;
+            /** Overtime Hours */
+            overtime_hours: string;
+        };
         /** SignupIn */
         SignupIn: {
             /** Full Name */
@@ -3790,6 +4479,555 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AssignmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_sheet_api_v1_projects__project_id__attendance__day__get: {
+        parameters: {
+            query?: {
+                contractor_id?: string | null;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sheet"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_sheet_api_v1_projects__project_id__attendance__day__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SheetSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sheet"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_range_api_v1_projects__project_id__attendance_get: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                worker_id?: string | null;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RangeRecord"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_runs_api_v1_projects__project_id__payroll_runs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_run_api_v1_projects__project_id__payroll_runs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_run_api_v1_payroll_runs__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_run_api_v1_payroll_runs__run_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    regenerate_api_v1_payroll_runs__run_id__regenerate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_review_api_v1_payroll_runs__run_id__submit_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finalize_api_v1_payroll_runs__run_id__finalize_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_item_api_v1_payroll_lines__line_id__items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                line_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_payroll_line_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_paid_api_v1_payroll_lines__line_id__mark_paid_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                line_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarkPaid"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    payslip_api_v1_payroll_lines__line_id__payslip_pdf_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                line_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_csv_api_v1_payroll_runs__run_id__export_csv_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_advances_api_v1_workers__worker_id__advances_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                worker_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvanceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_advance_api_v1_workers__worker_id__advances_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                worker_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdvanceCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvanceOut"];
                 };
             };
             /** @description Validation Error */
