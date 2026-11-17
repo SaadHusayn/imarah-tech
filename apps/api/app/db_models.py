@@ -17,6 +17,13 @@ from app.modules.materials.models import (
 from app.modules.notifications.models import Notification
 from app.modules.orgs.models import Organization
 from app.modules.payroll.models import PayrollLine, PayrollLineItem, PayrollRun, WorkerAdvance
+from app.modules.progress.models import (
+    DailyReport,
+    DprIssue,
+    DprPhoto,
+    ProgressUpdate,
+    ProgressUpdatePhoto,
+)
 from app.modules.projects.models import (
     Milestone,
     Project,
@@ -24,6 +31,7 @@ from app.modules.projects.models import (
     ProjectPpeRequirement,
     Task,
 )
+from app.modules.safety.models import IncidentPhoto, IncidentWorker, SafetyIncident, SafetyViolation
 from app.modules.users.models import User
 from app.modules.workforce.models import Worker, WorkerAssignment, WorkerWageRate
 
@@ -34,6 +42,11 @@ __all__ = [
     "Contract",
     "Contractor",
     "ContractorPayment",
+    "DailyReport",
+    "DprIssue",
+    "DprPhoto",
+    "IncidentPhoto",
+    "IncidentWorker",
     "InsurancePolicy",
     "InsurancePolicyWorker",
     "Material",
@@ -44,12 +57,16 @@ __all__ = [
     "PayrollLine",
     "PayrollLineItem",
     "PayrollRun",
+    "ProgressUpdate",
+    "ProgressUpdatePhoto",
     "Project",
     "ProjectMaterialPlan",
     "ProjectMaterialStock",
     "ProjectMember",
     "ProjectPpeRequirement",
     "RefreshToken",
+    "SafetyIncident",
+    "SafetyViolation",
     "StoredFile",
     "Supplier",
     "Task",
