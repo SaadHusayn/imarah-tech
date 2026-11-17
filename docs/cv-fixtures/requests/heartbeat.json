@@ -1,0 +1,11 @@
+{
+  "sent_at": "2026-11-18T08:01:00+05:00",
+  "service_version": "0.1.0",
+  "cameras": [
+    { "camera_id": "station-01", "role": "attendance", "status": "online", "fps": 3.0 },
+    { "camera_id": "site-01", "role": "safety", "status": "online", "fps": 2.0 }
+  ],
+  "gallery": { "project_id": "8b0e1c1e-2d6f-4d3a-9a51-5f6f7a0b1c2d", "enrolled": 2, "last_sync": "2026-11-18T07:55:00+05:00" },
+  "enrollment_failures": [],
+  "outbox_pending": 0
+}

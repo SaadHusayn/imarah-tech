@@ -44,10 +44,10 @@
 | | Local | Hosted |
 |---|---|---|
 | Database | PostgreSQL 16 (Docker) | **Supabase** (used as plain Postgres; **not** Supabase Auth) |
-| Object storage | MinIO (Docker, S3 API) | **Supabase Storage** (S3-compatible) — same vendor as DB; code uses S3 API so R2/MinIO swappable |
+| Object storage | RustFS (Docker, S3 API) — MinIO images no longer published (D-039) | **Supabase Storage** (S3-compatible) — same vendor as DB; code uses S3 API so R2/MinIO swappable |
 
 ### Deployment
-- Local: Docker Compose (postgres, minio, api, web).
+- Local: Docker Compose (postgres, storage [RustFS], api, web).
 - Hosted: frontend **Vercel**; backend **Render** free (Docker) — alternatives Oracle Always-Free VM / AWS free credits; DB + storage **Supabase**.
 - Free-tier limits (sleep, pause on inactivity, quotas) re-verified at deploy time.
 

@@ -1,0 +1,61 @@
+name: imarah
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: imarah
+      POSTGRES_PASSWORD: imarah
+      POSTGRES_DB: imarah
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U imarah -d imarah"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # S3-compatible object storage for local dev (MinIO no longer publishes Docker images).
+  storage:
+    image: rustfs/rustfs:1.0.6
+    environment:
+      RUSTFS_ACCESS_KEY: imarahdev
+      RUSTFS_SECRET_KEY: imarahdev-secret
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # web console
+    volumes:
+      - storagedata:/data
+
+  api:
+    build: ./apps/api
+    profiles: ["full"]
+    env_file: ./apps/api/.env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://imarah:imarah@postgres:5432/imarah
+      S3_ENDPOINT_URL: http://storage:9000
+      S3_PUBLIC_ENDPOINT_URL: http://localhost:9000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage:
+        condition: service_started
+
+  web:
+    build: ./apps/web
+    profiles: ["full"]
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  storagedata:

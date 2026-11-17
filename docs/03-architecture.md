@@ -36,7 +36,7 @@
                          X-API-Key                  │ SQL          ▼
                                                 ┌───▼──────────┐ ┌──────────────────┐
                                                 │ PostgreSQL   │ │ Object storage   │
-                                                │ (Supabase)   │ │ (Supabase / MinIO)│
+                                                │ (Supabase)   │ │ (Supabase/RustFS)│
                                                 └──────────────┘ └──────────────────┘
 ```
 
@@ -105,7 +105,7 @@ imarah-tech/
 │       └── tests/
 ├── services/cv/                       # Ayaan (own README)
 ├── docs/
-├── docker-compose.yml                 # postgres, minio, api, web
+├── docker-compose.yml                 # postgres, storage (RustFS), api, web
 ├── .github/workflows/ci.yml
 └── .env.example
 ```
@@ -225,8 +225,8 @@ Jinja2 HTML templates + shared print CSS (org logo, header/footer, page numbers)
 
 | Env | web | api | db | storage |
 |---|---|---|---|---|
-| **local** | `pnpm dev` or compose (:3000) | uvicorn reload or compose (:8000) | Postgres container (:5432) | MinIO container (:9000) |
-| **test** (CI) | build + lint + vitest | pytest | Postgres service container | MinIO / moto |
+| **local** | `npm run dev` or compose (:3000) | uvicorn reload or compose (:8000) | Postgres container (:5432) | RustFS container (:9000) |
+| **test** (CI) | build + lint + vitest | pytest | Postgres service container | in-memory storage fake |
 | **hosted** | Vercel | Render (Docker) | Supabase Postgres (pooler URL for app, direct URL for migrations) | Supabase Storage (S3) |
 
 **api env vars:** `DATABASE_URL`, `DATABASE_URL_DIRECT`, `JWT_SECRET`, `JWT_ACCESS_TTL`, `JWT_REFRESH_TTL`, `API_KEY_PEPPER`, `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `CORS_ORIGINS`, `COOKIE_SECURE`, `JOBS_ENABLED`, `INTERNAL_JOBS_SECRET`, `LOG_LEVEL`, `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` (seed only).

@@ -27,10 +27,6 @@ pnpm-debug.log*
 coverage/
 playwright-report/
 test-results/
-# PWA generated service worker
-public/sw.js
-public/sw.js.map
-public/swe-worker-*.js
 
 # ---- Python ----
 __pycache__/
