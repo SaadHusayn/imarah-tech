@@ -1,3 +1,5 @@
+import uuid
+
 from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.orm import Session
 
@@ -16,6 +18,7 @@ from app.modules.auth.schemas import (
     TokenOut,
 )
 from app.modules.orgs.service import get_org, to_summary
+from app.modules.projects.access import project_ids_for
 from app.modules.users.models import User
 
 router = APIRouter(tags=["auth"])
@@ -52,6 +55,21 @@ def _clear_refresh_cookie(response: Response) -> None:
     )
 
 
+def _project_ids(db: Session, user: User) -> set[uuid.UUID]:
+    if user.organization_id is None or user.role == Role.ORG_ADMIN.value:
+        return set()  # org admin: all projects (see MeOut.project_ids)
+    current = CurrentUser(
+        id=user.id,
+        organization_id=user.organization_id,
+        role=Role(user.role),
+        email=user.email,
+        full_name=user.full_name,
+        contractor_id=user.contractor_id,
+        must_change_password=user.must_change_password,
+    )
+    return project_ids_for(db, current) or set()
+
+
 def build_me(db: Session, storage: Storage, user: User) -> MeOut:
     org = (
         to_summary(db, storage, get_org(db, user.organization_id)) if user.organization_id else None
@@ -66,7 +84,7 @@ def build_me(db: Session, storage: Storage, user: User) -> MeOut:
         contractor_id=user.contractor_id,
         preferences=Preferences.model_validate(user.preferences or {}),
         organization=org,
-        project_ids=[],  # filled in by the projects module (Phase 1)
+        project_ids=sorted(_project_ids(db, user)),
     )
 
 

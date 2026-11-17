@@ -1,5 +1,7 @@
 import uuid
+from datetime import date, datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from fastapi import UploadFile
 from pydantic import ValidationError
@@ -103,3 +105,9 @@ def set_logo(
     db.commit()
     db.refresh(org)
     return org
+
+
+def org_today(db: Session, org_id: uuid.UUID) -> date:
+    """Calendar 'today' in the organization's timezone (dates are org-local, D-028)."""
+    org = get_org(db, org_id)
+    return datetime.now(ZoneInfo(org.timezone)).date()

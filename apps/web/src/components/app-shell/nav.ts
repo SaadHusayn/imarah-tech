@@ -1,4 +1,4 @@
-import { Building2, LayoutDashboard, Users, type LucideIcon } from "lucide-react";
+import { Building, Building2, HardHat, Handshake, LayoutDashboard, Users, type LucideIcon } from "lucide-react";
 
 import type { Role } from "@/lib/auth/store";
 
@@ -14,7 +14,12 @@ export type NavSection = { title?: string; items: NavItem[] };
 /** Role-aware navigation. Sections grow as phases land (projects, workers, …). */
 export const NAV: NavSection[] = [
   {
-    items: [{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }],
+    items: [
+      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/projects", label: "Projects", icon: Building },
+      { href: "/workers", label: "Workers", icon: HardHat },
+      { href: "/contractors", label: "Contractors", icon: Handshake, roles: ["org_admin", "site_manager", "contractor"] },
+    ],
   },
   {
     title: "Settings",

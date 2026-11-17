@@ -12,9 +12,12 @@ from app.core.errors import register_error_handlers
 from app.core.logging import RequestContextMiddleware, SecurityHeadersMiddleware, configure_logging
 from app.core.storage import S3Storage
 from app.modules.auth.router import router as auth_router
+from app.modules.contractors.router import router as contractors_router
 from app.modules.files.router import router as files_router
 from app.modules.orgs.router import router as orgs_router
+from app.modules.projects.router import router as projects_router
 from app.modules.users.router import router as users_router
+from app.modules.workforce.router import router as workforce_router
 
 log = logging.getLogger("imarah")
 
@@ -58,7 +61,15 @@ def create_app() -> FastAPI:
 
     register_error_handlers(app)
 
-    for router in (auth_router, orgs_router, users_router, files_router):
+    for router in (
+        auth_router,
+        orgs_router,
+        users_router,
+        files_router,
+        projects_router,
+        contractors_router,
+        workforce_router,
+    ):
         app.include_router(router, prefix=settings.api_prefix)
 
     @app.get("/healthz", tags=["ops"], include_in_schema=False)

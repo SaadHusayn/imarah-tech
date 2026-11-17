@@ -34,8 +34,12 @@ class User(UUIDPk, Audited, Archivable, Base):
     full_name: Mapped[str] = mapped_column(Text, nullable=False)
     phone: Mapped[str | None] = mapped_column(Text, nullable=True)
     role: Mapped[str] = mapped_column(Text, nullable=False)
-    # FK to contractors added in the Phase 1 migration (table does not exist yet).
-    contractor_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
+    contractor_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("contractors.id", ondelete="RESTRICT"),
+        nullable=True,
+        unique=True,  # one login per contractor record
+    )
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     must_change_password: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("true")
