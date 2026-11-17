@@ -78,15 +78,42 @@ export const ACCOUNT_TYPE = {
   easypaisa: "Easypaisa",
 } as const;
 
-export function entries<T extends Record<string, string>>(m: T): [keyof T & string, string][] {
+export function entries<T extends Record<string, string>>(
+  m: T,
+): [keyof T & string, string][] {
   return Object.entries(m) as [keyof T & string, string][];
 }
 
 /** Badge variant for a status value. */
-export function statusVariant(status: string): "default" | "secondary" | "outline" | "destructive" {
-  if (["active", "in_progress"].includes(status)) return "default";
-  if (["done", "completed", "upcoming"].includes(status)) return "secondary";
-  if (["cancelled", "blocked", "left", "expired", "expiring_soon"].includes(status)) return "destructive";
+export function statusVariant(
+  status: string,
+): "default" | "secondary" | "outline" | "destructive" {
+  if (["active", "in_progress", "submitted", "investigating"].includes(status))
+    return "default";
+  if (
+    [
+      "done",
+      "completed",
+      "upcoming",
+      "resolved",
+      "closed",
+      "dismissed",
+    ].includes(status)
+  )
+    return "secondary";
+  if (
+    [
+      "cancelled",
+      "blocked",
+      "left",
+      "expired",
+      "expiring_soon",
+      "open",
+      "critical",
+      "high",
+    ].includes(status)
+  )
+    return "destructive";
   return "outline";
 }
 
@@ -139,4 +166,60 @@ export const POLICY_STATUS = {
   active: "Active",
   expiring_soon: "Expiring soon",
   expired: "Expired",
+} as const;
+
+export const WEATHER = {
+  clear: "Clear",
+  hot: "Hot",
+  cloudy: "Cloudy",
+  rain: "Rain",
+  dust_storm: "Dust storm",
+  cold: "Cold",
+  other: "Other",
+} as const;
+
+export const ISSUE_CATEGORY = {
+  material_shortage: "Material shortage",
+  labour_shortage: "Labour shortage",
+  weather: "Weather",
+  design_change: "Design change",
+  equipment: "Equipment",
+  safety: "Safety",
+  other: "Other",
+} as const;
+
+export const VIOLATION_TYPE = {
+  no_helmet: "No helmet",
+  no_vest: "No vest",
+  no_boots: "No boots",
+  no_gloves: "No gloves",
+  no_mask: "No mask",
+  no_harness: "No harness",
+} as const;
+
+export const VIOLATION_STATUS = {
+  open: "Open",
+  acknowledged: "Acknowledged",
+  resolved: "Resolved",
+  dismissed: "Dismissed",
+} as const;
+
+export const INCIDENT_TYPE = {
+  near_miss: "Near miss",
+  injury: "Injury",
+  property_damage: "Property damage",
+  fatality: "Fatality",
+} as const;
+
+export const SEVERITY = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+  critical: "Critical",
+} as const;
+
+export const INCIDENT_STATUS = {
+  open: "Open",
+  investigating: "Investigating",
+  closed: "Closed",
 } as const;

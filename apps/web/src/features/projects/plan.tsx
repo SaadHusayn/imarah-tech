@@ -1,7 +1,15 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, ListChecks, Loader2, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  ListChecks,
+  Loader2,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -17,8 +25,19 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useContracts } from "@/features/contractors/api";
@@ -32,6 +51,12 @@ import {
   useSaveTask,
   useTasks,
 } from "@/features/projects/api";
+import {
+  ProgressBar,
+  ProgressHeader,
+  TaskHistorySheet,
+  UpdateProgressDialog,
+} from "@/features/progress/progress-ui";
 import { errorMessage } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth/store";
 import { formatDate } from "@/lib/format";
@@ -53,7 +78,10 @@ const milestoneSchema = z
     planned_end: z.string(),
     status: z.enum(["not_started", "in_progress", "done"]),
   })
-  .refine((v) => dateOrder(v.planned_start, v.planned_end), { path: ["planned_end"], message: "Must be on or after start" });
+  .refine((v) => dateOrder(v.planned_start, v.planned_end), {
+    path: ["planned_end"],
+    message: "Must be on or after start",
+  });
 type MilestoneValues = z.infer<typeof milestoneSchema>;
 
 const taskSchema = z
@@ -70,7 +98,10 @@ const taskSchema = z
     planned_end: z.string(),
     status: z.enum(["not_started", "in_progress", "blocked", "done"]),
   })
-  .refine((v) => dateOrder(v.planned_start, v.planned_end), { path: ["planned_end"], message: "Must be on or after start" });
+  .refine((v) => dateOrder(v.planned_start, v.planned_end), {
+    path: ["planned_end"],
+    message: "Must be on or after start",
+  });
 type TaskValues = z.infer<typeof taskSchema>;
 
 export function ProjectPlan({ projectId }: { projectId: string }) {
@@ -78,22 +109,41 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
   const canEdit = role === "org_admin" || role === "site_manager";
   const milestones = useMilestones(projectId);
   const tasks = useTasks(projectId);
-  const [msDialog, setMsDialog] = useState<{ open: boolean; milestone?: Milestone }>({ open: false });
-  const [taskDialog, setTaskDialog] = useState<{ open: boolean; task?: Task; milestoneId?: string }>({ open: false });
-  const [toDelete, setToDelete] = useState<{ kind: "milestone" | "task"; id: string; name: string } | null>(null);
+  const [msDialog, setMsDialog] = useState<{
+    open: boolean;
+    milestone?: Milestone;
+  }>({ open: false });
+  const [taskDialog, setTaskDialog] = useState<{
+    open: boolean;
+    task?: Task;
+    milestoneId?: string;
+  }>({ open: false });
+  const [toDelete, setToDelete] = useState<{
+    kind: "milestone" | "task";
+    id: string;
+    name: string;
+  } | null>(null);
+  const [updating, setUpdating] = useState<Task | null>(null);
+  const [historyFor, setHistoryFor] = useState<Task | null>(null);
   const archiveMs = useArchiveMilestone(projectId);
   const archiveTask = useArchiveTask(projectId);
 
   if (milestones.isLoading || tasks.isLoading) return <PageSpinner />;
   const ms = milestones.data?.items ?? [];
   const byMilestone = new Map<string, Task[]>();
-  for (const task of tasks.data ?? []) byMilestone.set(task.milestone_id, [...(byMilestone.get(task.milestone_id) ?? []), task]);
+  for (const task of tasks.data ?? [])
+    byMilestone.set(task.milestone_id, [
+      ...(byMilestone.get(task.milestone_id) ?? []),
+      task,
+    ]);
 
   return (
     <div className="grid gap-4">
+      {ms.length > 0 ? <ProgressHeader projectId={projectId} /> : null}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-muted-foreground text-sm">
-          Milestones carry a weight (% of the project); tasks roll up into them. Progress is recorded from the Progress module.
+          Milestones carry a weight (% of the project); tasks roll up into them.
+          Tap a task&apos;s bar to update its progress.
         </p>
         {canEdit ? (
           <Button onClick={() => setMsDialog({ open: true })}>
@@ -105,7 +155,8 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
         <Alert>
           <AlertTriangle />
           <AlertDescription>
-            Milestone weights total {Number(milestones.data.weights_total)}%. They should add up to 100% for project progress to be accurate.
+            Milestone weights total {Number(milestones.data.weights_total)}%.
+            They should add up to 100% for project progress to be accurate.
           </AlertDescription>
         </Alert>
       ) : null}
@@ -114,7 +165,11 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
         <EmptyState
           icon={ListChecks}
           title="No milestones yet"
-          description={canEdit ? "Break the project into milestones (e.g. Foundation, Structure, Finishing)." : undefined}
+          description={
+            canEdit
+              ? "Break the project into milestones (e.g. Foundation, Structure, Finishing)."
+              : undefined
+          }
           action={
             canEdit ? (
               <Button onClick={() => setMsDialog({ open: true })}>
@@ -129,21 +184,32 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
             <CardHeader className="flex flex-row items-start justify-between gap-2">
               <div className="min-w-0">
                 <CardTitle className="flex flex-wrap items-center gap-2">
-                  {m.name} <Badge variant="outline">{Number(m.weight_pct)}%</Badge>
+                  {m.name}{" "}
+                  <Badge variant="outline">{Number(m.weight_pct)}%</Badge>
                   <StatusBadge status={m.status} labels={MILESTONE_STATUS} />
                 </CardTitle>
                 <p className="text-muted-foreground mt-1 text-xs">
-                  {m.planned_start || m.planned_end ? `${formatDate(m.planned_start)} → ${formatDate(m.planned_end)}` : "No planned dates"}
+                  {m.planned_start || m.planned_end
+                    ? `${formatDate(m.planned_start)} → ${formatDate(m.planned_end)}`
+                    : "No planned dates"}
                 </p>
               </div>
               {canEdit ? (
                 <div className="flex shrink-0 gap-1">
-                  <Button variant="outline" size="sm" onClick={() => setTaskDialog({ open: true, milestoneId: m.id })}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setTaskDialog({ open: true, milestoneId: m.id })
+                    }
+                  >
                     <Plus /> Task
                   </Button>
                   <RowMenu
                     onEdit={() => setMsDialog({ open: true, milestone: m })}
-                    onDelete={() => setToDelete({ kind: "milestone", id: m.id, name: m.name })}
+                    onDelete={() =>
+                      setToDelete({ kind: "milestone", id: m.id, name: m.name })
+                    }
                   />
                 </div>
               ) : null}
@@ -157,8 +223,16 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
                     <li key={task.id} className="flex items-center gap-3 py-2">
                       <div className="min-w-0 flex-1">
                         <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                          {task.name}
-                          {task.is_overdue ? <Badge variant="destructive">Overdue</Badge> : null}
+                          <button
+                            type="button"
+                            className="text-left hover:underline"
+                            onClick={() => setHistoryFor(task)}
+                          >
+                            {task.name}
+                          </button>
+                          {task.is_overdue ? (
+                            <Badge variant="destructive">Overdue</Badge>
+                          ) : null}
                         </p>
                         <p className="text-muted-foreground text-xs">
                           {task.planned_start || task.planned_end
@@ -168,17 +242,32 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
                           {Number(task.weight)}
                         </p>
                       </div>
-                      <div className="hidden w-28 sm:block">
-                        <div className="bg-muted h-1.5 overflow-hidden rounded-full">
-                          <div className="bg-primary h-full" style={{ width: `${Number(task.progress_pct)}%` }} />
-                        </div>
-                        <p className="text-muted-foreground mt-0.5 text-right text-xs tabular-nums">{Number(task.progress_pct)}%</p>
-                      </div>
+                      <button
+                        type="button"
+                        disabled={!canEdit}
+                        onClick={() => setUpdating(task)}
+                        className="w-20 text-left disabled:cursor-default sm:w-28"
+                        aria-label={`Update progress of ${task.name}`}
+                      >
+                        <ProgressBar
+                          pct={Number(task.progress_pct)}
+                          className="h-1.5"
+                        />
+                        <p className="text-muted-foreground mt-0.5 text-right text-xs tabular-nums">
+                          {Number(task.progress_pct)}%{canEdit ? " ✎" : ""}
+                        </p>
+                      </button>
                       <StatusBadge status={task.status} labels={TASK_STATUS} />
                       {canEdit ? (
                         <RowMenu
                           onEdit={() => setTaskDialog({ open: true, task })}
-                          onDelete={() => setToDelete({ kind: "task", id: task.id, name: task.name })}
+                          onDelete={() =>
+                            setToDelete({
+                              kind: "task",
+                              id: task.id,
+                              name: task.name,
+                            })
+                          }
                         />
                       ) : null}
                     </li>
@@ -190,8 +279,23 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
         ))
       )}
 
-      <MilestoneDialog projectId={projectId} {...msDialog} onClose={() => setMsDialog({ open: false })} />
-      <TaskDialog projectId={projectId} milestones={ms} {...taskDialog} onClose={() => setTaskDialog({ open: false })} />
+      <UpdateProgressDialog
+        projectId={projectId}
+        task={updating}
+        onClose={() => setUpdating(null)}
+      />
+      <TaskHistorySheet task={historyFor} onClose={() => setHistoryFor(null)} />
+      <MilestoneDialog
+        projectId={projectId}
+        {...msDialog}
+        onClose={() => setMsDialog({ open: false })}
+      />
+      <TaskDialog
+        projectId={projectId}
+        milestones={ms}
+        {...taskDialog}
+        onClose={() => setTaskDialog({ open: false })}
+      />
       <ConfirmDialog
         open={!!toDelete}
         onOpenChange={(o) => !o && setToDelete(null)}
@@ -207,7 +311,8 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
         onConfirm={async () => {
           if (!toDelete) return;
           try {
-            if (toDelete.kind === "milestone") await archiveMs.mutateAsync(toDelete.id);
+            if (toDelete.kind === "milestone")
+              await archiveMs.mutateAsync(toDelete.id);
             else await archiveTask.mutateAsync(toDelete.id);
             toast.success("Removed");
             setToDelete(null);
@@ -220,10 +325,18 @@ export function ProjectPlan({ projectId }: { projectId: string }) {
   );
 }
 
-function RowMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => void }) {
+function RowMenu({
+  onEdit,
+  onDelete,
+}: {
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Actions" />}>
+      <DropdownMenuTrigger
+        render={<Button variant="ghost" size="icon" aria-label="Actions" />}
+      >
         <MoreHorizontal />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
@@ -250,7 +363,9 @@ function MilestoneDialog({
   onClose: () => void;
 }) {
   const save = useSaveMilestone(projectId);
-  const form = useForm<MilestoneValues>({ resolver: zodResolver(milestoneSchema) });
+  const form = useForm<MilestoneValues>({
+    resolver: zodResolver(milestoneSchema),
+  });
   useEffect(() => {
     if (open)
       form.reset({
@@ -288,14 +403,37 @@ function MilestoneDialog({
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{milestone ? "Edit milestone" : "New milestone"}</DialogTitle>
+          <DialogTitle>
+            {milestone ? "Edit milestone" : "New milestone"}
+          </DialogTitle>
         </DialogHeader>
-        <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
-          <FormField label="Name" htmlFor="ms_name" error={errors.name?.message} className="sm:col-span-2">
-            <Input id="ms_name" placeholder="e.g. Foundation" {...form.register("name")} />
+        <form
+          onSubmit={onSubmit}
+          className="grid gap-4 sm:grid-cols-2"
+          noValidate
+        >
+          <FormField
+            label="Name"
+            htmlFor="ms_name"
+            error={errors.name?.message}
+            className="sm:col-span-2"
+          >
+            <Input
+              id="ms_name"
+              placeholder="e.g. Foundation"
+              {...form.register("name")}
+            />
           </FormField>
-          <FormField label="Weight (% of project)" htmlFor="ms_weight" error={errors.weight_pct?.message}>
-            <Input id="ms_weight" inputMode="decimal" {...form.register("weight_pct")} />
+          <FormField
+            label="Weight (% of project)"
+            htmlFor="ms_weight"
+            error={errors.weight_pct?.message}
+          >
+            <Input
+              id="ms_weight"
+              inputMode="decimal"
+              {...form.register("weight_pct")}
+            />
           </FormField>
           <FormField label="Status" htmlFor="ms_status">
             <NativeSelect id="ms_status" {...form.register("status")}>
@@ -309,10 +447,18 @@ function MilestoneDialog({
           <FormField label="Planned start" htmlFor="ms_ps">
             <Input id="ms_ps" type="date" {...form.register("planned_start")} />
           </FormField>
-          <FormField label="Planned end" htmlFor="ms_pe" error={errors.planned_end?.message}>
+          <FormField
+            label="Planned end"
+            htmlFor="ms_pe"
+            error={errors.planned_end?.message}
+          >
             <Input id="ms_pe" type="date" {...form.register("planned_end")} />
           </FormField>
-          <FormField label="Description" htmlFor="ms_desc" className="sm:col-span-2">
+          <FormField
+            label="Description"
+            htmlFor="ms_desc"
+            className="sm:col-span-2"
+          >
             <Textarea id="ms_desc" rows={2} {...form.register("description")} />
           </FormField>
           <DialogFooter className="sm:col-span-2">
@@ -351,7 +497,8 @@ function TaskDialog({
   useEffect(() => {
     if (open)
       form.reset({
-        milestone_id: task?.milestone_id ?? milestoneId ?? milestones[0]?.id ?? "",
+        milestone_id:
+          task?.milestone_id ?? milestoneId ?? milestones[0]?.id ?? "",
         contract_id: task?.contract_id ?? "",
         name: task?.name ?? "",
         description: task?.description ?? "",
@@ -380,11 +527,15 @@ function TaskDialog({
       toast.success(task ? "Task updated" : "Task added");
       onClose();
     } catch (err) {
-      handleFormError(form, err, { CONTRACT_PROJECT_MISMATCH: "contract_id", CONTRACT_CANCELLED: "contract_id" });
+      handleFormError(form, err, {
+        CONTRACT_PROJECT_MISMATCH: "contract_id",
+        CONTRACT_CANCELLED: "contract_id",
+      });
     }
   });
   const { errors } = form.formState;
-  const usable = contracts.data?.items.filter((c) => c.status !== "cancelled") ?? [];
+  const usable =
+    contracts.data?.items.filter((c) => c.status !== "cancelled") ?? [];
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
@@ -392,11 +543,28 @@ function TaskDialog({
         <DialogHeader>
           <DialogTitle>{task ? "Edit task" : "New task"}</DialogTitle>
         </DialogHeader>
-        <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
-          <FormField label="Name" htmlFor="t_name" error={errors.name?.message} className="sm:col-span-2">
-            <Input id="t_name" placeholder="e.g. Brickwork ground floor" {...form.register("name")} />
+        <form
+          onSubmit={onSubmit}
+          className="grid gap-4 sm:grid-cols-2"
+          noValidate
+        >
+          <FormField
+            label="Name"
+            htmlFor="t_name"
+            error={errors.name?.message}
+            className="sm:col-span-2"
+          >
+            <Input
+              id="t_name"
+              placeholder="e.g. Brickwork ground floor"
+              {...form.register("name")}
+            />
           </FormField>
-          <FormField label="Milestone" htmlFor="t_ms" error={errors.milestone_id?.message}>
+          <FormField
+            label="Milestone"
+            htmlFor="t_ms"
+            error={errors.milestone_id?.message}
+          >
             <NativeSelect id="t_ms" {...form.register("milestone_id")}>
               {milestones.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -405,7 +573,12 @@ function TaskDialog({
               ))}
             </NativeSelect>
           </FormField>
-          <FormField label="Contract (optional)" htmlFor="t_contract" error={errors.contract_id?.message} hint="Who is doing this work">
+          <FormField
+            label="Contract (optional)"
+            htmlFor="t_contract"
+            error={errors.contract_id?.message}
+            hint="Who is doing this work"
+          >
             <NativeSelect id="t_contract" {...form.register("contract_id")}>
               <option value="">— In-house —</option>
               {usable.map((c) => (
@@ -418,11 +591,24 @@ function TaskDialog({
           <FormField label="Planned start" htmlFor="t_ps">
             <Input id="t_ps" type="date" {...form.register("planned_start")} />
           </FormField>
-          <FormField label="Planned end" htmlFor="t_pe" error={errors.planned_end?.message}>
+          <FormField
+            label="Planned end"
+            htmlFor="t_pe"
+            error={errors.planned_end?.message}
+          >
             <Input id="t_pe" type="date" {...form.register("planned_end")} />
           </FormField>
-          <FormField label="Weight" htmlFor="t_weight" error={errors.weight?.message} hint="Relative size within the milestone">
-            <Input id="t_weight" inputMode="decimal" {...form.register("weight")} />
+          <FormField
+            label="Weight"
+            htmlFor="t_weight"
+            error={errors.weight?.message}
+            hint="Relative size within the milestone"
+          >
+            <Input
+              id="t_weight"
+              inputMode="decimal"
+              {...form.register("weight")}
+            />
           </FormField>
           <FormField label="Status" htmlFor="t_status">
             <NativeSelect id="t_status" {...form.register("status")}>
@@ -433,7 +619,11 @@ function TaskDialog({
               ))}
             </NativeSelect>
           </FormField>
-          <FormField label="Description" htmlFor="t_desc" className="sm:col-span-2">
+          <FormField
+            label="Description"
+            htmlFor="t_desc"
+            className="sm:col-span-2"
+          >
             <Textarea id="t_desc" rows={2} {...form.register("description")} />
           </FormField>
           <DialogFooter className="sm:col-span-2">
