@@ -1,0 +1,5 @@
+extend = "../../apps/api/pyproject.toml"
+extend-exclude = ["vendor", "models", "data"]
+
+[lint.isort]
+known-first-party = ["station", "scripts"]

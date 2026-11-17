@@ -2,8 +2,10 @@
 API := apps/api
 WEB := apps/web
 PY  := $(API)/.venv/bin/python
+ST  := services/cv-station
 
-.PHONY: help infra infra-down setup api web migrate migration test lint gen-api mock-cv superadmin
+.PHONY: help infra infra-down setup api web migrate migration test lint gen-api mock-cv superadmin \
+	station-setup station dummy-ppe
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-12s %s\n",$$1,$$2}'
@@ -35,10 +37,12 @@ web: ## Run Next.js dev server on :3000
 test: ## Run API + web tests
 	cd $(API) && .venv/bin/pytest
 	cd $(WEB) && npm run test --if-present
+	@if [ -x $(ST)/.venv/bin/pytest ]; then cd $(ST) && .venv/bin/pytest -q; fi
 
 lint: ## Lint + type-check everything
 	cd $(API) && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy app
 	cd $(WEB) && npm run lint && npm run typecheck
+	cd $(ST) && ../../$(API)/.venv/bin/ruff check . && ../../$(API)/.venv/bin/ruff format --check .
 
 gen-api: ## Regenerate TS API types from the running API's OpenAPI
 	cd $(WEB) && npm run gen:api
@@ -48,3 +52,17 @@ mock-cv: ## Run the mock CV backend on :8100 (for the CV service developer)
 
 superadmin: ## Create/reset platform super admin from .env
 	cd $(API) && .venv/bin/python -m scripts.create_superadmin
+
+station-setup: ## CV station: fetch Ayaan's code, venv, deps, buffalo_l model (~275 MB)
+	git submodule update --init $(ST)/vendor/face-attendance
+	cd $(ST) && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+	# insightface pulls full opencv 5.x over the pinned headless 4.x (Ayaan's SETUP.md step 2)
+	cd $(ST) && .venv/bin/pip uninstall -y opencv-python opencv-python-headless && .venv/bin/pip install opencv-python-headless==4.14.0.94 pytest==9.1.1
+	cd $(ST) && .venv/bin/python -c "from insightface.app import FaceAnalysis; FaceAnalysis(name='buffalo_l', root='models/insightface', providers=['CPUExecutionProvider'], allowed_modules=['detection','recognition'])"
+	@test -f $(ST)/.env || cp $(ST)/.env.example $(ST)/.env
+
+station: ## Run the CV attendance station on :8200 (open http://localhost:3000/station)
+	cd $(ST) && .venv/bin/uvicorn station.app:app --host 127.0.0.1 --port 8200
+
+dummy-ppe: ## Send dummy PPE violations through the real API: make dummy-ppe n=10
+	cd $(ST) && .venv/bin/python -m scripts.dummy_ppe --count $(or $(n),5)

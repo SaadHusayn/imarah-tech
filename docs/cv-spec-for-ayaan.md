@@ -5,8 +5,8 @@
 | **Project** | Imarah.Tech — Module 2 (Construction Site Management) |
 | **Audience** | Ayaan Moeen (CV service owner) |
 | **Author** | Saad Hussain (Module 2 backend / frontend) |
-| **Version** | v1.0-draft |
-| **Status** | Draft |
+| **Version** | v1.1 |
+| **Status** | Implemented on the backend; attendance side running via the CV station (see `cv-station.md`) |
 | **Related** | `cv-integration.md` (design rationale), `decisions/decision-log.md` (D-016 … D-019) |
 
 > **How to use this doc:** Sections 1–5 explain *what* and *why*. Section 6 is the **API contract** — the part that must match exactly between your service and the backend. Anything marked **MUST** is required for integration; **SHOULD** is strongly recommended; **MAY** is optional. If you need to change the contract, edit this file and tell Saad before coding against the change.
@@ -235,7 +235,12 @@ Returns device identity, projects, and per-project settings. Call at startup and
         "confirm_seconds": 5,
         "cooldown_minutes": 10,
         "min_face_px": 40,
-        "attendance_throttle_seconds": 60
+        "attendance_throttle_seconds": 60,
+        "unknown_threshold": 0.25,
+        "margin": 0.10,
+        "confirm_frames": 3,
+        "confirm_window_seconds": 5,
+        "repeat_cooldown_seconds": 30
       }
     }
   ]
@@ -334,6 +339,7 @@ Batch of 1–100 events. Send as soon as available; batch when catching up from 
 | `id_confidence` | float 0–1 | ✔ | |
 | `liveness` | enum | ✔ | `passed` \| `failed` \| `not_checked` |
 | `seen_at` | datetime | ✔ | Frame capture time |
+| `direction` | enum \| null | ✖ | **v1.1.** `entry` \| `exit` when the station has an Entry/Exit toggle (Ayaan's sessions). `null` = old rule (first sighting of the day = check-in, last = check-out). |
 
 **Response 200** — per-event result:
 ```json
@@ -487,3 +493,4 @@ Site internet is unreliable. The CV service **MUST**:
 | Version | Change |
 |---|---|
 | v1.0-draft | Initial spec (Saad) |
+| v1.1 | Aligned with Ayaan's `face-attendance` code (commit `3e575af`). Additive only: `direction` on attendance events; recognition settings in `/config` on the model's cosine scale (`match_threshold` 0.45, `unknown_threshold`, `margin`, `confirm_frames`, `confirm_window_seconds`, `repeat_cooldown_seconds`). Station sends an event only when Ayaan's logic confirms a check-in/check-out (N matching frames), not every sighting. Multi-face frames are rejected (his D20) instead of "largest face" (A1). Station HTTP service built around his library — see `cv-station.md`. |

@@ -268,7 +268,8 @@ def save_sheet(
             "overtime_hours": str(r.overtime_hours.quantize(_TENTH)),
             "source": AttendanceSource.MANUAL.value,
         }
-        if before == after and rec.notes == r.notes:
+        # Unchanged rows are skipped, so saving the day keeps untouched CV records as CV.
+        if {**before, "source": None} == {**after, "source": None} and rec.notes == r.notes:
             continue
         for k, v in values.items():
             setattr(rec, k, v)

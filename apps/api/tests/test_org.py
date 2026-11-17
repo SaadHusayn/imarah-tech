@@ -26,7 +26,7 @@ def test_get_org_defaults(client: TestClient) -> None:
     assert body["currency"] == "PKR"
     assert body["settings"]["pay_period"] == "weekly"
     assert body["settings"]["work_days"] == [0, 1, 2, 3, 4, 5]
-    assert body["settings"]["cv"]["match_threshold"] == "0.80"
+    assert body["settings"]["cv"]["match_threshold"] == "0.45"
 
 
 def test_patch_settings_deep_merge(client: TestClient) -> None:

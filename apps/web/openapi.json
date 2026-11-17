@@ -6841,6 +6841,665 @@
           }
         }
       }
+    },
+    "/api/v1/integrations/cv/config": {
+      "get": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Config",
+        "operationId": "cv_config_api_v1_integrations_cv_config_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvConfigOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/cv/heartbeat": {
+      "post": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Heartbeat",
+        "operationId": "cv_heartbeat_api_v1_integrations_cv_heartbeat_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartbeatIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/cv/projects/{project_id}/workers": {
+      "get": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Workers",
+        "operationId": "cv_workers_api_v1_integrations_cv_projects__project_id__workers_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Updated Since"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvWorkersOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/cv/workers/{worker_id}/photo": {
+      "get": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Worker Photo",
+        "operationId": "cv_worker_photo_api_v1_integrations_cv_workers__worker_id__photo_get",
+        "parameters": [
+          {
+            "name": "worker_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Worker Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/cv/attendance-events": {
+      "post": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Attendance Events",
+        "operationId": "cv_attendance_events_api_v1_integrations_cv_attendance_events_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceEventsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceEventsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/cv/safety-events": {
+      "post": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Safety Event",
+        "operationId": "cv_safety_event_api_v1_integrations_cv_safety_events_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_cv_safety_event_api_v1_integrations_cv_safety_events_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafetyEventOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cv-devices": {
+      "get": {
+        "tags": [
+          "cv-devices"
+        ],
+        "summary": "List Devices",
+        "operationId": "list_devices_api_v1_cv_devices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Devices Api V1 Cv Devices Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "cv-devices"
+        ],
+        "summary": "Create Device",
+        "operationId": "create_device_api_v1_cv_devices_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceCreated"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/cv-devices/{device_id}": {
+      "patch": {
+        "tags": [
+          "cv-devices"
+        ],
+        "summary": "Update Device",
+        "operationId": "update_device_api_v1_cv_devices__device_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Device Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cv-devices/{device_id}/rotate-key": {
+      "post": {
+        "tags": [
+          "cv-devices"
+        ],
+        "summary": "Rotate Key",
+        "operationId": "rotate_key_api_v1_cv_devices__device_id__rotate_key_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Device Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceCreated"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/cv-status": {
+      "get": {
+        "tags": [
+          "cv-devices"
+        ],
+        "summary": "Cv Status",
+        "operationId": "cv_status_api_v1_projects__project_id__cv_status_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/attendance/{day}/sightings": {
+      "get": {
+        "tags": [
+          "cv-devices"
+        ],
+        "summary": "Sightings",
+        "operationId": "sightings_api_v1_projects__project_id__attendance__day__sightings_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          },
+          {
+            "name": "worker_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Worker Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SightingOut"
+                  },
+                  "title": "Response Sightings Api V1 Projects  Project Id  Attendance  Day  Sightings Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7129,6 +7788,111 @@
         ],
         "title": "AssignmentUpdate"
       },
+      "AttendanceEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "camera_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Camera Id"
+          },
+          "worker_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Worker Id"
+          },
+          "id_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Id Confidence"
+          },
+          "liveness": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "not_checked"
+            ],
+            "title": "Liveness"
+          },
+          "seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Seen At"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "entry",
+                  "exit"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "project_id",
+          "camera_id",
+          "worker_id",
+          "id_confidence",
+          "liveness",
+          "seen_at"
+        ],
+        "title": "AttendanceEvent"
+      },
+      "AttendanceEventsIn": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/AttendanceEvent"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Events"
+          }
+        },
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "title": "AttendanceEventsIn"
+      },
+      "AttendanceEventsOut": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/EventResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "AttendanceEventsOut"
+      },
       "AttendanceSource": {
         "type": "string",
         "enum": [
@@ -7186,6 +7950,37 @@
           "file"
         ],
         "title": "Body_add_progress_photo_api_v1_progress_updates__update_id__photos_post"
+      },
+      "Body_cv_safety_event_api_v1_integrations_cv_safety_events_post": {
+        "properties": {
+          "event": {
+            "type": "string",
+            "title": "Event"
+          },
+          "snapshot": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "Snapshot"
+          },
+          "face_crop": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Face Crop"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event",
+          "snapshot"
+        ],
+        "title": "Body_cv_safety_event_api_v1_integrations_cv_safety_events_post"
       },
       "Body_incident_photo_api_v1_incidents__incident_id__photos_post": {
         "properties": {
@@ -7270,6 +8065,56 @@
           "file"
         ],
         "title": "Body_violation_snapshot_api_v1_violations__violation_id__snapshot_post"
+      },
+      "CameraOut": {
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "title": "Camera Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "attendance",
+              "safety"
+            ],
+            "title": "Role"
+          },
+          "online": {
+            "type": "boolean",
+            "title": "Online"
+          },
+          "fps": {
+            "type": "number",
+            "title": "Fps"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "last_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Seen At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "camera_id",
+          "role",
+          "online",
+          "fps",
+          "error",
+          "last_seen_at"
+        ],
+        "title": "CameraOut"
       },
       "ChangePasswordIn": {
         "properties": {
@@ -8056,12 +8901,178 @@
         ],
         "title": "CoveredWorkersUpdate"
       },
+      "CvConfigOut": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Device Id"
+          },
+          "device_name": {
+            "type": "string",
+            "title": "Device Name"
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Server Time"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/CvProjectConfig"
+            },
+            "type": "array",
+            "title": "Projects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "device_name",
+          "server_time",
+          "projects"
+        ],
+        "title": "CvConfigOut"
+      },
+      "CvProjectConfig": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "required_ppe": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "helmet",
+                "vest",
+                "boots",
+                "gloves",
+                "mask",
+                "harness"
+              ]
+            },
+            "type": "array",
+            "title": "Required Ppe"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/CvProjectSettings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "name",
+          "timezone",
+          "required_ppe",
+          "settings"
+        ],
+        "title": "CvProjectConfig"
+      },
+      "CvProjectSettings": {
+        "properties": {
+          "match_threshold": {
+            "type": "string",
+            "title": "Match Threshold"
+          },
+          "unknown_threshold": {
+            "type": "string",
+            "title": "Unknown Threshold",
+            "default": "0.25"
+          },
+          "margin": {
+            "type": "string",
+            "title": "Margin",
+            "default": "0.10"
+          },
+          "confirm_frames": {
+            "type": "integer",
+            "title": "Confirm Frames",
+            "default": 3
+          },
+          "confirm_window_seconds": {
+            "type": "integer",
+            "title": "Confirm Window Seconds",
+            "default": 5
+          },
+          "repeat_cooldown_seconds": {
+            "type": "integer",
+            "title": "Repeat Cooldown Seconds",
+            "default": 30
+          },
+          "confirm_seconds": {
+            "type": "integer",
+            "title": "Confirm Seconds"
+          },
+          "cooldown_minutes": {
+            "type": "integer",
+            "title": "Cooldown Minutes"
+          },
+          "min_face_px": {
+            "type": "integer",
+            "title": "Min Face Px"
+          },
+          "attendance_throttle_seconds": {
+            "type": "integer",
+            "title": "Attendance Throttle Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "match_threshold",
+          "confirm_seconds",
+          "cooldown_minutes",
+          "min_face_px",
+          "attendance_throttle_seconds"
+        ],
+        "title": "CvProjectSettings"
+      },
       "CvSettings": {
         "properties": {
           "match_threshold": {
             "type": "string",
             "title": "Match Threshold",
-            "default": "0.80"
+            "default": "0.45"
+          },
+          "unknown_threshold": {
+            "type": "string",
+            "title": "Unknown Threshold",
+            "default": "0.25"
+          },
+          "margin": {
+            "type": "string",
+            "title": "Margin",
+            "default": "0.10"
+          },
+          "confirm_frames": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Confirm Frames",
+            "default": 3
+          },
+          "confirm_window_seconds": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Confirm Window Seconds",
+            "default": 5
+          },
+          "repeat_cooldown_seconds": {
+            "type": "integer",
+            "maximum": 3600.0,
+            "minimum": 0.0,
+            "title": "Repeat Cooldown Seconds",
+            "default": 30
           },
           "confirm_seconds": {
             "type": "integer",
@@ -8095,6 +9106,353 @@
         "type": "object",
         "title": "CvSettings",
         "description": "Defaults pushed to CV devices via /integrations/cv/config (cv-spec \u00a76.2)."
+      },
+      "CvStatusOut": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "cv_enabled": {
+            "type": "boolean",
+            "title": "Cv Enabled"
+          },
+          "devices": {
+            "type": "integer",
+            "title": "Devices"
+          },
+          "cameras": {
+            "items": {
+              "$ref": "#/components/schemas/CameraOut"
+            },
+            "type": "array",
+            "title": "Cameras"
+          },
+          "enrollment_failures": {
+            "items": {
+              "$ref": "#/components/schemas/EnrollmentFailureOut"
+            },
+            "type": "array",
+            "title": "Enrollment Failures"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "cv_enabled",
+          "devices",
+          "cameras",
+          "enrollment_failures"
+        ],
+        "title": "CvStatusOut"
+      },
+      "CvWorker": {
+        "properties": {
+          "worker_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Worker Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "trade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trade"
+          },
+          "contractor_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contractor Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive",
+              "left"
+            ],
+            "title": "Status"
+          },
+          "assigned_to_project": {
+            "type": "boolean",
+            "title": "Assigned To Project"
+          },
+          "biometric_consent": {
+            "type": "boolean",
+            "title": "Biometric Consent"
+          },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Url"
+          },
+          "photo_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "worker_id",
+          "full_name",
+          "status",
+          "assigned_to_project",
+          "biometric_consent",
+          "photo_url",
+          "photo_updated_at"
+        ],
+        "title": "CvWorker"
+      },
+      "CvWorkersOut": {
+        "properties": {
+          "server_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Server Time"
+          },
+          "workers": {
+            "items": {
+              "$ref": "#/components/schemas/CvWorker"
+            },
+            "type": "array",
+            "title": "Workers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "server_time",
+          "workers"
+        ],
+        "title": "CvWorkersOut"
+      },
+      "DeviceCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "project_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Project Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "project_ids"
+        ],
+        "title": "DeviceCreate"
+      },
+      "DeviceCreated": {
+        "properties": {
+          "device": {
+            "$ref": "#/components/schemas/DeviceOut"
+          },
+          "api_key": {
+            "type": "string",
+            "title": "Api Key",
+            "description": "Shown once. Store it in the CV station's .env"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device",
+          "api_key"
+        ],
+        "title": "DeviceCreated"
+      },
+      "DeviceOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "project_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Project Ids"
+          },
+          "last_seen_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen At"
+          },
+          "online": {
+            "type": "boolean",
+            "title": "Online"
+          },
+          "service_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Version"
+          },
+          "enrolled": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enrolled"
+          },
+          "outbox_pending": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outbox Pending"
+          },
+          "cameras": {
+            "items": {
+              "$ref": "#/components/schemas/CameraOut"
+            },
+            "type": "array",
+            "title": "Cameras"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "key_prefix",
+          "is_active",
+          "project_ids",
+          "last_seen_at",
+          "online",
+          "service_version",
+          "enrolled",
+          "outbox_pending",
+          "cameras",
+          "created_at"
+        ],
+        "title": "DeviceOut"
+      },
+      "DeviceUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "project_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array",
+                "maxItems": 50,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Ids"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DeviceUpdate"
       },
       "DprListItem": {
         "properties": {
@@ -8360,6 +9718,103 @@
         ],
         "title": "DprStatus"
       },
+      "EnrollmentFailure": {
+        "properties": {
+          "worker_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Worker Id"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "no_face_detected",
+              "multiple_faces",
+              "photo_download_failed",
+              "low_quality"
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "worker_id",
+          "reason"
+        ],
+        "title": "EnrollmentFailure"
+      },
+      "EnrollmentFailureOut": {
+        "properties": {
+          "worker_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Worker Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "reported_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Reported At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "worker_id",
+          "full_name",
+          "reason",
+          "reported_at"
+        ],
+        "title": "EnrollmentFailureOut"
+      },
+      "EventResult": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "duplicate",
+              "rejected"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "worker_not_found",
+                  "worker_not_assigned",
+                  "project_not_allowed",
+                  "invalid_timestamp",
+                  "validation_error"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "title": "EventResult"
+      },
       "FileUrlOut": {
         "properties": {
           "id": {
@@ -8414,6 +9869,141 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HeartbeatCamera": {
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Camera Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "attendance",
+              "safety"
+            ],
+            "title": "Role"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "online",
+              "offline"
+            ],
+            "title": "Status"
+          },
+          "fps": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fps"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "camera_id",
+          "role",
+          "status",
+          "fps"
+        ],
+        "title": "HeartbeatCamera"
+      },
+      "HeartbeatGallery": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "enrolled": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Enrolled"
+          },
+          "last_sync": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Sync"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "enrolled"
+        ],
+        "title": "HeartbeatGallery"
+      },
+      "HeartbeatIn": {
+        "properties": {
+          "sent_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sent At"
+          },
+          "service_version": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Service Version"
+          },
+          "cameras": {
+            "items": {
+              "$ref": "#/components/schemas/HeartbeatCamera"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Cameras"
+          },
+          "gallery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeartbeatGallery"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enrollment_failures": {
+            "items": {
+              "$ref": "#/components/schemas/EnrollmentFailure"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Enrollment Failures"
+          },
+          "outbox_pending": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Outbox Pending",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "sent_at",
+          "service_version"
+        ],
+        "title": "HeartbeatIn"
       },
       "IncidentCreate": {
         "properties": {
@@ -12351,6 +13941,41 @@
         "type": "object",
         "title": "RunTotals"
       },
+      "SafetyEventOut": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "duplicate"
+            ],
+            "title": "Status"
+          },
+          "violation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Violation Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "title": "SafetyEventOut"
+      },
       "SafetySummary": {
         "properties": {
           "project_id": {
@@ -12665,6 +14290,90 @@
           "overtime_hours"
         ],
         "title": "SheetSummary"
+      },
+      "SightingOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "worker_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Worker Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "camera_id": {
+            "type": "string",
+            "title": "Camera Id"
+          },
+          "seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Seen At"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "entry",
+                  "exit"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "id_confidence": {
+            "type": "string",
+            "title": "Id Confidence"
+          },
+          "liveness": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "not_checked"
+            ],
+            "title": "Liveness"
+          },
+          "applied": {
+            "type": "boolean",
+            "title": "Applied"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "worker_id",
+          "full_name",
+          "camera_id",
+          "seen_at",
+          "direction",
+          "id_confidence",
+          "liveness",
+          "applied",
+          "note"
+        ],
+        "title": "SightingOut"
       },
       "SignupIn": {
         "properties": {

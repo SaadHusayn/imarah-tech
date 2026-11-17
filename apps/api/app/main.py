@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -16,6 +17,8 @@ from app.modules.auth.router import router as auth_router
 from app.modules.contractors.router import router as contractors_router
 from app.modules.files.router import router as files_router
 from app.modules.insurance.router import router as insurance_router
+from app.modules.integrations_cv.router import admin_router as cv_admin_router
+from app.modules.integrations_cv.router import cv_router, jobs_router
 from app.modules.materials.router import router as materials_router
 from app.modules.orgs.router import router as orgs_router
 from app.modules.payroll.router import router as payroll_router
@@ -37,7 +40,32 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             S3Storage().ensure_bucket()
         except Exception:
             log.warning("object storage not reachable; uploads will fail until it is up")
+    task = None
+    if settings.cv_close_day_interval_minutes > 0 and settings.environment != "test":
+        task = asyncio.create_task(_close_day_loop(settings.cv_close_day_interval_minutes * 60))
     yield
+    if task:
+        task.cancel()
+
+
+def _close_days_once() -> int:
+    from app.core.db import SessionLocal
+    from app.modules.integrations_cv.service import close_pending_days
+
+    with SessionLocal() as db:
+        return close_pending_days(db)
+
+
+async def _close_day_loop(every_seconds: int) -> None:
+    """Catch-up on startup, then periodically close finished CV attendance days."""
+    while True:
+        try:
+            closed = await asyncio.to_thread(_close_days_once)
+            if closed:
+                log.info("cv end-of-day: closed %s project-day(s)", closed)
+        except Exception:
+            log.exception("cv end-of-day job failed")
+        await asyncio.sleep(every_seconds)
 
 
 def create_app() -> FastAPI:
@@ -81,6 +109,9 @@ def create_app() -> FastAPI:
         insurance_router,
         progress_router,
         safety_router,
+        cv_router,
+        cv_admin_router,
+        jobs_router,
     ):
         app.include_router(router, prefix=settings.api_prefix)
 

@@ -1343,6 +1343,194 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/integrations/cv/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cv Config */
+        get: operations["cv_config_api_v1_integrations_cv_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/cv/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cv Heartbeat */
+        post: operations["cv_heartbeat_api_v1_integrations_cv_heartbeat_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/cv/projects/{project_id}/workers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cv Workers */
+        get: operations["cv_workers_api_v1_integrations_cv_projects__project_id__workers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/cv/workers/{worker_id}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cv Worker Photo */
+        get: operations["cv_worker_photo_api_v1_integrations_cv_workers__worker_id__photo_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/cv/attendance-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cv Attendance Events */
+        post: operations["cv_attendance_events_api_v1_integrations_cv_attendance_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/cv/safety-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cv Safety Event */
+        post: operations["cv_safety_event_api_v1_integrations_cv_safety_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv-devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Devices */
+        get: operations["list_devices_api_v1_cv_devices_get"];
+        put?: never;
+        /** Create Device */
+        post: operations["create_device_api_v1_cv_devices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cv-devices/{device_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Device */
+        patch: operations["update_device_api_v1_cv_devices__device_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/cv-devices/{device_id}/rotate-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate Key */
+        post: operations["rotate_key_api_v1_cv_devices__device_id__rotate_key_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/cv-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cv Status */
+        get: operations["cv_status_api_v1_projects__project_id__cv_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/attendance/{day}/sightings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sightings */
+        get: operations["sightings_api_v1_projects__project_id__attendance__day__sightings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1483,6 +1671,50 @@ export interface components {
             /** End Date */
             end_date: string | null;
         };
+        /** AttendanceEvent */
+        AttendanceEvent: {
+            /**
+             * Event Id
+             * Format: uuid
+             */
+            event_id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Camera Id */
+            camera_id: string;
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Id Confidence */
+            id_confidence: number;
+            /**
+             * Liveness
+             * @enum {string}
+             */
+            liveness: "passed" | "failed" | "not_checked";
+            /**
+             * Seen At
+             * Format: date-time
+             */
+            seen_at: string;
+            /** Direction */
+            direction?: ("entry" | "exit") | null;
+        };
+        /** AttendanceEventsIn */
+        AttendanceEventsIn: {
+            /** Events */
+            events: components["schemas"]["AttendanceEvent"][];
+        };
+        /** AttendanceEventsOut */
+        AttendanceEventsOut: {
+            /** Results */
+            results: components["schemas"]["EventResult"][];
+        };
         /**
          * AttendanceSource
          * @enum {string}
@@ -1504,6 +1736,15 @@ export interface components {
         Body_add_progress_photo_api_v1_progress_updates__update_id__photos_post: {
             /** File */
             file: string;
+        };
+        /** Body_cv_safety_event_api_v1_integrations_cv_safety_events_post */
+        Body_cv_safety_event_api_v1_integrations_cv_safety_events_post: {
+            /** Event */
+            event: string;
+            /** Snapshot */
+            snapshot: string;
+            /** Face Crop */
+            face_crop?: string | null;
         };
         /** Body_incident_photo_api_v1_incidents__incident_id__photos_post */
         Body_incident_photo_api_v1_incidents__incident_id__photos_post: {
@@ -1534,6 +1775,27 @@ export interface components {
         Body_violation_snapshot_api_v1_violations__violation_id__snapshot_post: {
             /** File */
             file: string;
+        };
+        /** CameraOut */
+        CameraOut: {
+            /** Camera Id */
+            camera_id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "attendance" | "safety";
+            /** Online */
+            online: boolean;
+            /** Fps */
+            fps: number;
+            /** Error */
+            error: string | null;
+            /**
+             * Last Seen At
+             * Format: date-time
+             */
+            last_seen_at: string;
         };
         /** ChangePasswordIn */
         ChangePasswordIn: {
@@ -1759,6 +2021,76 @@ export interface components {
             /** Worker Ids */
             worker_ids: string[];
         };
+        /** CvConfigOut */
+        CvConfigOut: {
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /** Device Name */
+            device_name: string;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /** Projects */
+            projects: components["schemas"]["CvProjectConfig"][];
+        };
+        /** CvProjectConfig */
+        CvProjectConfig: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Name */
+            name: string;
+            /** Timezone */
+            timezone: string;
+            /** Required Ppe */
+            required_ppe: ("helmet" | "vest" | "boots" | "gloves" | "mask" | "harness")[];
+            settings: components["schemas"]["CvProjectSettings"];
+        };
+        /** CvProjectSettings */
+        CvProjectSettings: {
+            /** Match Threshold */
+            match_threshold: string;
+            /**
+             * Unknown Threshold
+             * @default 0.25
+             */
+            unknown_threshold?: string;
+            /**
+             * Margin
+             * @default 0.10
+             */
+            margin?: string;
+            /**
+             * Confirm Frames
+             * @default 3
+             */
+            confirm_frames?: number;
+            /**
+             * Confirm Window Seconds
+             * @default 5
+             */
+            confirm_window_seconds?: number;
+            /**
+             * Repeat Cooldown Seconds
+             * @default 30
+             */
+            repeat_cooldown_seconds?: number;
+            /** Confirm Seconds */
+            confirm_seconds: number;
+            /** Cooldown Minutes */
+            cooldown_minutes: number;
+            /** Min Face Px */
+            min_face_px: number;
+            /** Attendance Throttle Seconds */
+            attendance_throttle_seconds: number;
+        };
         /**
          * CvSettings
          * @description Defaults pushed to CV devices via /integrations/cv/config (cv-spec §6.2).
@@ -1766,9 +2098,34 @@ export interface components {
         CvSettings: {
             /**
              * Match Threshold
-             * @default 0.80
+             * @default 0.45
              */
             match_threshold?: string;
+            /**
+             * Unknown Threshold
+             * @default 0.25
+             */
+            unknown_threshold?: string;
+            /**
+             * Margin
+             * @default 0.10
+             */
+            margin?: string;
+            /**
+             * Confirm Frames
+             * @default 3
+             */
+            confirm_frames?: number;
+            /**
+             * Confirm Window Seconds
+             * @default 5
+             */
+            confirm_window_seconds?: number;
+            /**
+             * Repeat Cooldown Seconds
+             * @default 30
+             */
+            repeat_cooldown_seconds?: number;
             /**
              * Confirm Seconds
              * @default 5
@@ -1789,6 +2146,117 @@ export interface components {
              * @default 60
              */
             attendance_throttle_seconds?: number;
+        };
+        /** CvStatusOut */
+        CvStatusOut: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Cv Enabled */
+            cv_enabled: boolean;
+            /** Devices */
+            devices: number;
+            /** Cameras */
+            cameras: components["schemas"]["CameraOut"][];
+            /** Enrollment Failures */
+            enrollment_failures: components["schemas"]["EnrollmentFailureOut"][];
+        };
+        /** CvWorker */
+        CvWorker: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Full Name */
+            full_name: string;
+            /** Trade */
+            trade?: string | null;
+            /** Contractor Name */
+            contractor_name?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "inactive" | "left";
+            /** Assigned To Project */
+            assigned_to_project: boolean;
+            /** Biometric Consent */
+            biometric_consent: boolean;
+            /** Photo Url */
+            photo_url: string | null;
+            /** Photo Updated At */
+            photo_updated_at: string | null;
+        };
+        /** CvWorkersOut */
+        CvWorkersOut: {
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /** Workers */
+            workers: components["schemas"]["CvWorker"][];
+        };
+        /** DeviceCreate */
+        DeviceCreate: {
+            /** Name */
+            name: string;
+            /** Project Ids */
+            project_ids: string[];
+        };
+        /** DeviceCreated */
+        DeviceCreated: {
+            device: components["schemas"]["DeviceOut"];
+            /**
+             * Api Key
+             * @description Shown once. Store it in the CV station's .env
+             */
+            api_key: string;
+        };
+        /** DeviceOut */
+        DeviceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Key Prefix */
+            key_prefix: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Project Ids */
+            project_ids: string[];
+            /** Last Seen At */
+            last_seen_at: string | null;
+            /** Online */
+            online: boolean;
+            /** Service Version */
+            service_version: string | null;
+            /** Enrolled */
+            enrolled: number | null;
+            /** Outbox Pending */
+            outbox_pending: number | null;
+            /** Cameras */
+            cameras: components["schemas"]["CameraOut"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** DeviceUpdate */
+        DeviceUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Project Ids */
+            project_ids?: string[] | null;
+            /** Is Active */
+            is_active?: boolean | null;
         };
         /** DprListItem */
         DprListItem: {
@@ -1870,6 +2338,51 @@ export interface components {
          * @enum {string}
          */
         DprStatus: "draft" | "submitted";
+        /** EnrollmentFailure */
+        EnrollmentFailure: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "no_face_detected" | "multiple_faces" | "photo_download_failed" | "low_quality";
+        };
+        /** EnrollmentFailureOut */
+        EnrollmentFailureOut: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Full Name */
+            full_name: string;
+            /** Reason */
+            reason: string;
+            /**
+             * Reported At
+             * Format: date-time
+             */
+            reported_at: string;
+        };
+        /** EventResult */
+        EventResult: {
+            /**
+             * Event Id
+             * Format: uuid
+             */
+            event_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "accepted" | "duplicate" | "rejected";
+            /** Reason */
+            reason?: ("worker_not_found" | "worker_not_assigned" | "project_not_allowed" | "invalid_timestamp" | "validation_error") | null;
+        };
         /** FileUrlOut */
         FileUrlOut: {
             /**
@@ -1893,6 +2406,57 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HeartbeatCamera */
+        HeartbeatCamera: {
+            /** Camera Id */
+            camera_id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "attendance" | "safety";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "online" | "offline";
+            /** Fps */
+            fps: number;
+            /** Error */
+            error?: string | null;
+        };
+        /** HeartbeatGallery */
+        HeartbeatGallery: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Enrolled */
+            enrolled: number;
+            /** Last Sync */
+            last_sync?: string | null;
+        };
+        /** HeartbeatIn */
+        HeartbeatIn: {
+            /**
+             * Sent At
+             * Format: date-time
+             */
+            sent_at: string;
+            /** Service Version */
+            service_version: string;
+            /** Cameras */
+            cameras?: components["schemas"]["HeartbeatCamera"][];
+            gallery?: components["schemas"]["HeartbeatGallery"] | null;
+            /** Enrollment Failures */
+            enrollment_failures?: components["schemas"]["EnrollmentFailure"][];
+            /**
+             * Outbox Pending
+             * @default 0
+             */
+            outbox_pending?: number;
         };
         /** IncidentCreate */
         IncidentCreate: {
@@ -3227,6 +3791,21 @@ export interface components {
              */
             unmarked_days?: string;
         };
+        /** SafetyEventOut */
+        SafetyEventOut: {
+            /**
+             * Event Id
+             * Format: uuid
+             */
+            event_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "accepted" | "duplicate";
+            /** Violation Id */
+            violation_id?: string | null;
+        };
         /** SafetySummary */
         SafetySummary: {
             /**
@@ -3340,6 +3919,41 @@ export interface components {
             unmarked: number;
             /** Overtime Hours */
             overtime_hours: string;
+        };
+        /** SightingOut */
+        SightingOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Full Name */
+            full_name: string;
+            /** Camera Id */
+            camera_id: string;
+            /**
+             * Seen At
+             * Format: date-time
+             */
+            seen_at: string;
+            /** Direction */
+            direction: ("entry" | "exit") | null;
+            /** Id Confidence */
+            id_confidence: string;
+            /**
+             * Liveness
+             * @enum {string}
+             */
+            liveness: "passed" | "failed" | "not_checked";
+            /** Applied */
+            applied: boolean;
+            /** Note */
+            note: string | null;
         };
         /** SignupIn */
         SignupIn: {
@@ -8004,6 +8618,392 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SafetySummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_config_api_v1_integrations_cv_config_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CvConfigOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_heartbeat_api_v1_integrations_cv_heartbeat_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HeartbeatIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_workers_api_v1_integrations_cv_projects__project_id__workers_get: {
+        parameters: {
+            query?: {
+                updated_since?: string | null;
+            };
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CvWorkersOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_worker_photo_api_v1_integrations_cv_workers__worker_id__photo_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path: {
+                worker_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_attendance_events_api_v1_integrations_cv_attendance_events_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttendanceEventsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceEventsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_safety_event_api_v1_integrations_cv_safety_events_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_cv_safety_event_api_v1_integrations_cv_safety_events_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SafetyEventOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_devices_api_v1_cv_devices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"][];
+                };
+            };
+        };
+    };
+    create_device_api_v1_cv_devices_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceCreated"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_device_api_v1_cv_devices__device_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rotate_key_api_v1_cv_devices__device_id__rotate_key_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceCreated"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_status_api_v1_projects__project_id__cv_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CvStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sightings_api_v1_projects__project_id__attendance__day__sightings_get: {
+        parameters: {
+            query?: {
+                worker_id?: string | null;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SightingOut"][];
                 };
             };
             /** @description Validation Error */

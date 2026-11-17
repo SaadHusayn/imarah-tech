@@ -9,7 +9,7 @@ Living documentation for the pre-coding and implementation phases.
 3. **Requirements** — SRS-lite: actors, use cases, functional / non-functional requirements. 🟡 draft
 4. **Design** — architecture, data model (ERD), API contract. 🟡 draft
 5. **Planning** — phases, milestones, task breakdown, Definition of Done. 🟡 draft ← *review*
-6. **Implementation** — only after phases 1–5 are signed off. 🟢 in progress (Phases 0–4 done)
+6. **Implementation** — only after phases 1–5 are signed off. 🟢 in progress (Phases 0–5 done)
 7. **Deployment & evaluation.**
 
 ## Index
@@ -19,11 +19,12 @@ Living documentation for the pre-coding and implementation phases.
 | [00-project-context.md](00-project-context.md) | Facts extracted from the proposal | Draft |
 | [01-open-questions.md](01-open-questions.md) | Questions for the team, with recommendations | All answered |
 | [cv-integration.md](cv-integration.md) | How CV attendance + safety gear plug into Module 2 (for meeting w/ Hadi) | Draft |
-| [cv-spec-for-ayaan.md](cv-spec-for-ayaan.md) | CV service spec + API contract handed to Ayaan | Draft v1.0 |
+| [cv-spec-for-ayaan.md](cv-spec-for-ayaan.md) | CV service spec + API contract handed to Ayaan | v1.1 (implemented) |
+| [cv-station.md](cv-station.md) | How Ayaan's face-attendance code runs in Module 2 (station service, run steps, verification) | ✅ working |
 | [02-requirements.md](02-requirements.md) | Actors, permissions, FR / NFR, business rules | Draft v0.1 (open points P1–P6) |
 | [03-architecture.md](03-architecture.md) | Containers, repo layout, auth, tenancy, jobs, deploy | Draft v0.1 |
 | [04-data-model.md](04-data-model.md) | ERD, tables, constraints | Draft v0.1 |
 | [05-api-contract.md](05-api-contract.md) | REST endpoint catalogue + conventions | Draft v0.1 |
 | [decisions/](decisions/) | Decision log + ADRs | Active |
-| [phases/](phases/README.md) | Phase plan (0–7) with tasks + Definition of Done | Phase 0–4 ✅ · Phase 5 next |
+| [phases/](phases/README.md) | Phase plan (0–7) with tasks + Definition of Done | Phase 0–5 ✅ · Phase 6 next |
 | [cv-fixtures/](cv-fixtures/README.md) | Mock CV backend usage, fixtures, example requests | Ready for Ayaan |
