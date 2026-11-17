@@ -326,3 +326,23 @@ def test_worker_moving_projects_mid_week_paid_per_project(client: TestClient, db
     assert (
         r2["lines"][0]["base_amount"] == "2000.00" and len(r2["lines"][0]["breakdown"]["days"]) == 4
     )
+
+
+def test_unmarked_days_salaried_paid_daily_unpaid(client: TestClient, db: Session) -> None:
+    """D-047: exception-based pay for salaried staff; daily wage only for marked days."""
+    oa = signup(client)
+    p = create_project(client, oa)
+    salaried = create_worker(client, oa, full_name="Sana", wage_type="monthly", rate="78000")
+    daily = create_worker(client, oa, full_name="Ali", rate="2400")
+    for w in (salaried, daily):
+        client.post(
+            f"{API}/workers/{w['id']}/assignments",
+            headers=oa.headers,
+            json={"project_id": p["id"], "start_date": "2026-11-02"},
+        )
+    # nothing marked for the week of 9 Nov (Mon–Sat working, Nov 2026 = 25 working days)
+    run = _run(client, oa, p["id"])
+    lines = {x["worker_name"]: x for x in run["lines"]}
+    assert lines["Sana"]["base_amount"] == "18720.00"  # 6 × 78000/25
+    assert lines["Ali"]["base_amount"] == "0.00"
+    assert float(run["totals"]["unmarked_days"]) == 6  # only Ali's unpaid days need attention

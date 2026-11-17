@@ -183,7 +183,17 @@ def _refresh_totals(db: Session, run: PayrollRun) -> None:
         net=sum((x.net_amount for x in lines), z),
         paid_lines=sum(1 for x in payable if x.paid_on),
         payable_lines=len(payable),
-        unmarked_days=sum((x.days_unmarked for x in lines), z),
+        # Only unmarked days that were paid as zero (daily wage) need attention (D-047).
+        unmarked_days=Decimal(
+            sum(
+                1
+                for x in lines
+                for d in (x.calc_breakdown or {}).get("days", [])
+                if d.get("status") is None
+                and not d.get("day_off")
+                and Decimal(d.get("units", "0")) == 0
+            )
+        ),
     ).model_dump(mode="json")
 
 

@@ -183,9 +183,12 @@ export function PayrollRunView({ projectId, runId }: { projectId: string; runId:
       {unmarked > 0 && run.status !== "paid" ? (
         <Alert variant="destructive">
           <AlertTriangle />
-          <AlertTitle>{unmarked} working day{unmarked === 1 ? "" : "s"} with no saved attendance</AlertTitle>
+          <AlertTitle>
+            {unmarked} unpaid working day{unmarked === 1 ? "" : "s"} with no saved attendance
+          </AlertTitle>
           <AlertDescription>
-            These days are paid as zero — for monthly staff too. If people worked, save those days on the{" "}
+            Daily-wage workers are paid only for days marked present, so these days are paid as zero. (Salaried staff are paid
+            for unmarked working days unless marked absent.) If people worked, save those days on the{" "}
             <Link href={`/projects/${projectId}/attendance`} className="underline">
               attendance sheet
             </Link>
@@ -227,7 +230,7 @@ export function PayrollRunView({ projectId, runId }: { projectId: string; runId:
             advances booked as recovered. This cannot be undone.
             {unmarked > 0 ? (
               <strong className="text-destructive mt-2 block">
-                {unmarked} working day{unmarked === 1 ? " has" : "s have"} no saved attendance and will be paid as zero.
+                {unmarked} daily-wage working day{unmarked === 1 ? " has" : "s have"} no saved attendance and will be paid as zero.
               </strong>
             ) : null}
           </>
@@ -294,6 +297,7 @@ function LineSheet({ run, line, onClose }: { run: RunDetail; line: Line | null; 
                     <div
                       key={d.date}
                       title={`${d.date}: ${d.status ?? "not marked"}${d.note ? ` (${d.note})` : ""}`}
+                      data-paid-unmarked={!d.status && d.note ? "" : undefined}
                       className={cn(
                         "rounded-md border p-1",
                         d.status === "present" && "border-emerald-300 bg-emerald-50 dark:bg-emerald-950",

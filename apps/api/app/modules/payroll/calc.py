@@ -60,7 +60,8 @@ class Rules:
 
 
 # Fraction of a day paid, by wage type and status (BR-PAY-3/4, P4: leave unpaid for daily,
-# paid for monthly staff). Unmarked days are unpaid.
+# paid for monthly staff). Unmarked working days: unpaid for daily wage (paid per day worked),
+# paid for monthly salary (exception-based: salary runs unless marked absent) — D-047.
 _DAILY_UNITS = {"present": Decimal(1), "half_day": Decimal("0.5"), "absent": ZERO, "leave": ZERO}
 _MONTHLY_UNITS = {
     "present": Decimal(1),
@@ -93,9 +94,12 @@ def calc_day(d: DayInput, rules: Rules) -> DayResult:
     if d.rate.wage_type == "monthly":
         wd = working_days_in_month(d.day.year, d.day.month, rules.work_days)
         day_rate = d.rate.amount / wd if wd else ZERO
-        units = _MONTHLY_UNITS.get(d.status or "", ZERO)
+        if d.status is None:
+            units = ZERO if off else Decimal(1)
+        else:
+            units = _MONTHLY_UNITS.get(d.status, ZERO)
         # Leave on a non-working day is not paid twice; work on an off day is paid as an extra day.
-        if d.day.weekday() not in rules.work_days and d.status == "leave":
+        if off and d.status == "leave":
             units = ZERO
     else:
         day_rate = d.rate.amount
@@ -115,6 +119,7 @@ def calc_day(d: DayInput, rules: Rules) -> DayResult:
         base=day_rate * units,
         overtime_hours=d.overtime_hours if d.status in ("present", "half_day") else ZERO,
         overtime=ot,
+        note="not marked: salary paid" if d.status is None and not off and units > 0 else None,
         day_off=off,
     )
 

@@ -54,7 +54,7 @@
   <tr><th>Date</th><th>Status</th><th class="num">Day rate</th><th class="num">Pay</th><th class="num">OT hrs</th><th class="num">OT pay</th></tr>
   {% for d in line.breakdown.days %}
   <tr>
-    <td>{{ d.date|date }}</td><td>{{ (d.status or ("day off" if d.day_off else "not marked"))|replace("_", " ") }}</td>
+    <td>{{ d.date|date }}</td><td>{{ (d.status or ("day off" if d.day_off else ("not marked (paid)" if d.note else "not marked")))|replace("_", " ") }}</td>
     <td class="num">{{ d.day_rate|money }}</td><td class="num">{{ d.base|money }}</td>
     <td class="num">{{ d.overtime_hours }}</td><td class="num">{{ d.overtime|money }}</td>
   </tr>
