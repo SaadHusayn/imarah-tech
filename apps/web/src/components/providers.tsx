@@ -25,7 +25,19 @@ function makeQueryClient() {
 
 function useServiceWorker() {
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    if (!("serviceWorker" in navigator)) return;
+    if (process.env.NODE_ENV !== "production") {
+      // A worker left over from a production build on the same origin would serve stale
+      // cached code in dev. Remove it and its caches.
+      void navigator.serviceWorker.getRegistrations().then((regs) => {
+        if (regs.length === 0) return;
+        void Promise.all(regs.map((r) => r.unregister()))
+          .then(() => caches.keys())
+          .then((keys) => Promise.all(keys.filter((k) => k.startsWith("imarah-")).map((k) => caches.delete(k))))
+          .then(() => window.location.reload());
+      });
+      return;
+    }
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
       /* PWA is progressive: app works without it */
     });
