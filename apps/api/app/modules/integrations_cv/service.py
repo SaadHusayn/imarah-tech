@@ -67,6 +67,7 @@ from app.modules.integrations_cv.schemas import (
     SafetyEventOut,
     SightingOut,
 )
+from app.modules.notifications.service import notify_violation
 from app.modules.orgs.models import Organization
 from app.modules.orgs.schemas import OrgSettings
 from app.modules.projects.access import get_project
@@ -755,6 +756,8 @@ def safety_event(
         face_crop_file_id=crop.id if crop else None,
     )
     db.add(v)
+    db.flush()
+    notify_violation(db, v)
     db.commit()
     return SafetyEventOut(event_id=ev.event_id, status="accepted", violation_id=v.id), True
 

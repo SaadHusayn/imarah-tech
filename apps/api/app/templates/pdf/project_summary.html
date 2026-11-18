@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Project summary — {{ r.code }}{% endblock %}
+{% block heading %}Project summary{% endblock %}
+{% block content %}
+{% set o = r.overview %}
+<div class="grid">
+  <div>
+    <table class="kv">
+      <tr><td>Project</td><td><strong>{{ r.code }} · {{ r.name }}</strong></td></tr>
+      <tr><td>Client</td><td>{{ r.client_name or "—" }}</td></tr>
+      <tr><td>Site</td><td>{{ r.address or "—" }}</td></tr>
+    </table>
+  </div>
+  <div>
+    <table class="kv">
+      <tr><td>Status</td><td><span class="badge">{{ r.status|replace("_", " ")|title }}</span></td></tr>
+      <tr><td>Schedule</td><td>{{ r.start_date|date }} – {{ r.expected_end_date|date }}</td></tr>
+      <tr><td>As of</td><td>{{ o.today|date }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="tiles" style="margin-top:10pt">
+  <div><span class="muted">Progress</span><b>{{ o.progress.progress_pct|float|round(1) }}%</b><span class="muted">time {{ o.progress.time_elapsed_pct|float|round(0)|int }}%</span></div>
+  <div><span class="muted">Schedule</span><b class="{{ 'good' if o.progress.on_track else 'bad' }}">{{ "On track" if o.progress.on_track else "Behind" }}</b><span class="muted">{{ o.progress.overdue_tasks }} overdue task(s)</span></div>
+  <div><span class="muted">On site today</span><b>{{ o.attendance_today.present + o.attendance_today.half_day }} / {{ o.attendance_today.assigned }}</b><span class="muted">{{ o.attendance_today.unmarked }} not marked</span></div>
+  <div><span class="muted">Open violations</span><b class="{{ 'bad' if o.safety.open_violations else 'good' }}">{{ o.safety.open_violations }}</b><span class="muted">{{ o.safety.violations_30d }} in 30 days</span></div>
+</div>
+
+{% if o.cost %}
+<h2>Cost vs budget</h2>
+<table>
+  <tr><th>Labour (payroll)</th><th>Contractors (paid)</th><th>Materials</th><th>Total spent</th><th>Budget</th><th class="num">Used</th></tr>
+  <tr>
+    <td>{{ o.cost.labour|money }}</td><td>{{ o.cost.contractors|money }}</td><td>{{ o.cost.materials|money }}</td>
+    <td><strong>{{ o.cost.total|money }}</strong></td><td>{{ o.cost.budget|money }}</td>
+    <td class="num {{ 'bad' if o.cost.pct_of_budget and o.cost.pct_of_budget|float > 100 else '' }}">{{ (o.cost.pct_of_budget|float|round(1) ~ "%") if o.cost.pct_of_budget is not none else "—" }}</td>
+  </tr>
+</table>
+{% endif %}
+
+<div class="grid">
+  <div>
+    {% if chart %}
+    <h2>Progress</h2>
+    <div class="legend muted"><span style="background:#2563eb"></span>Actual<span style="background:#94a3b8"></span>Planned</div>
+    <div style="width:100%">{{ chart }}</div>
+    {% endif %}
+  </div>
+</div>
+
+<h2>Milestones</h2>
+<table>
+  <tr><th>Milestone</th><th class="num">Weight</th><th style="width:35%">Progress</th><th class="num">%</th><th class="num">Tasks</th></tr>
+  {% for m in r.milestones %}
+  <tr>
+    <td>{{ m.name }}</td><td class="num">{{ m.weight_pct|float }}%</td>
+    <td><div class="bar"><div style="width: {{ m.progress_pct|float }}%"></div></div></td>
+    <td class="num">{{ m.progress_pct|float|round(1) }}</td><td class="num">{{ m.tasks|length }}</td>
+  </tr>
+  {% else %}<tr><td colspan="5" class="muted">No milestones.</td></tr>{% endfor %}
+</table>
+
+<h2>Workforce — last 30 days</h2>
+{% if attendance_chart %}<div class="legend muted"><span style="background:#2563eb"></span>Present<span style="background:#94a3b8"></span>Half day (last 14 days)</div>{{ attendance_chart }}{% endif %}
+<table>
+  <tr><th class="num">Present</th><th class="num">Half days</th><th class="num">Absent</th><th class="num">Leave</th><th class="num">Man-days</th></tr>
+  <tr><td class="num">{{ r.attendance_30d.present }}</td><td class="num">{{ r.attendance_30d.half_day }}</td><td class="num">{{ r.attendance_30d.absent }}</td><td class="num">{{ r.attendance_30d.leave }}</td><td class="num">{{ r.man_days_30d|float }}</td></tr>
+</table>
+
+<h2>Safety — last 30 days</h2>
+<table>
+  <tr><th class="num">Violations</th><th class="num">Open</th><th class="num">PPE compliance</th><th class="num">Incidents</th><th class="num">Days since injury</th></tr>
+  <tr>
+    <td class="num">{{ r.safety.violations }}</td><td class="num">{{ r.safety.open_violations }}</td>
+    <td class="num">{{ (r.safety.compliance_pct|float|round(1) ~ "%") if r.safety.compliance_pct is not none else "—" }}</td>
+    <td class="num">{{ r.safety.incidents }}</td><td class="num">{{ r.safety.days_since_last_injury if r.safety.days_since_last_injury is not none else "—" }}</td>
+  </tr>
+</table>
+{% if r.safety.by_type %}<p class="muted">By type: {% for t in r.safety.by_type %}{{ t.label }} {{ t.count }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+
+{% if r.stock %}
+<h2>Materials</h2>
+<table>
+  <tr><th>Material</th><th class="num">Received</th><th class="num">Used</th><th class="num">In stock</th><th class="num">Cost to date</th><th></th></tr>
+  {% for s in r.stock %}
+  <tr>
+    <td>{{ s.name }} <span class="muted">({{ s.unit }})</span></td><td class="num">{{ s.received_qty|float }}</td>
+    <td class="num">{{ s.consumed_qty|float }}</td><td class="num">{{ s.balance|float }}</td>
+    <td class="num">{{ s.cost_to_date|money }}</td><td>{% if s.low_stock %}<span class="warn">low</span>{% endif %}{% if s.over_plan %} <span class="bad">over plan</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if r.contracts %}
+<h2>Contracts</h2>
+<table>
+  <tr><th>Contractor</th><th>Contract</th><th>Status</th><th class="num">Agreed</th><th class="num">Paid</th><th class="num">Balance</th></tr>
+  {% for c in r.contracts %}
+  <tr><td>{{ c.contractor_name }}</td><td>{{ c.title }}</td><td>{{ c.status|title }}</td><td class="num">{{ c.agreed_amount|money }}</td><td class="num">{{ c.paid_amount|money }}</td><td class="num">{{ c.balance|money }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if o.low_stock or o.expiring_insurance or o.uninsured_workers %}
+<h2>Needs attention</h2>
+<ul>
+  {% for s in o.low_stock %}<li>Low stock: {{ s.name }} — {{ s.balance|float }} {{ s.unit }} left</li>{% endfor %}
+  {% for p in o.expiring_insurance or [] %}<li>Insurance {{ "expired" if p.status == "expired" else "expiring" }}: {{ p.label }} ({{ p.provider }}), {{ p.end_date|date }}</li>{% endfor %}
+  {% if o.uninsured_workers %}<li>{{ o.uninsured_workers }} worker(s) on site without insurance cover</li>{% endif %}
+</ul>
+{% endif %}
+{% endblock %}

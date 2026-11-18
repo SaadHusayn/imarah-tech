@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block pagesize %}A4 landscape{% endblock %}
+{% block title %}Payroll summary — {{ run.project_code }}{% endblock %}
+{% block heading %}Payroll summary{% endblock %}
+{% block content %}
+<div class="grid">
+  <div>
+    <table class="kv">
+      <tr><td>Project</td><td><strong>{{ run.project_code }} · {{ run.project_name }}</strong></td></tr>
+      <tr><td>Pay period</td><td>{{ run.period_start|date }} – {{ run.period_end|date }}</td></tr>
+      <tr><td>Scope</td><td>{{ "Direct workers" if run.scope == "direct" else (run.contractor_name or "Contractor") ~ " crew" }}</td></tr>
+    </table>
+  </div>
+  <div>
+    <table class="kv">
+      <tr><td>Status</td><td><span class="badge">{{ run.status|title }}</span></td></tr>
+      <tr><td>Workers</td><td>{{ run.totals.workers }}</td></tr>
+      <tr><td>Paid lines</td><td>{{ run.totals.paid_lines }} of {{ run.totals.payable_lines }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="tiles" style="margin-top:10pt">
+  <div><span class="muted">Basic</span><b>{{ run.totals.base|money }}</b></div>
+  <div><span class="muted">Overtime</span><b>{{ run.totals.overtime|money }}</b></div>
+  <div><span class="muted">Additions</span><b>{{ run.totals.additions|money }}</b></div>
+  <div><span class="muted">Deductions</span><b>{{ run.totals.deductions|money }}</b></div>
+  <div><span class="muted">Advance recovery</span><b>{{ run.totals.advance_recovery|money }}</b></div>
+  <div><span class="muted">Net payable</span><b>{{ run.totals.net|money }}</b></div>
+</div>
+
+<h2>Workers</h2>
+<table>
+  <tr>
+    <th>Worker</th><th>Trade</th><th class="num">P</th><th class="num">H</th><th class="num">A</th><th class="num">L</th>
+    <th class="num">OT h</th><th class="num">Basic</th><th class="num">Overtime</th><th class="num">Add.</th>
+    <th class="num">Ded.</th><th class="num">Advance</th><th class="num">Net</th><th>Paid</th>
+  </tr>
+  {% for l in run.lines %}
+  <tr>
+    <td>{{ l.worker_name }}</td><td>{{ trade.get(l.trade, l.trade) }}</td>
+    <td class="num">{{ l.days_present|int }}</td><td class="num">{{ l.days_half|int }}</td>
+    <td class="num">{{ l.days_absent|int }}</td><td class="num">{{ l.days_leave|int }}</td>
+    <td class="num">{{ l.overtime_hours|float }}</td>
+    <td class="num">{{ l.base_amount|money }}</td><td class="num">{{ l.overtime_amount|money }}</td>
+    <td class="num">{{ l.additions_amount|money }}</td><td class="num">{{ l.deductions_amount|money }}</td>
+    <td class="num">{{ l.advance_recovery_amount|money }}</td><td class="num"><strong>{{ l.net_amount|money }}</strong></td>
+    <td>{{ l.paid_on|date if l.paid_on else "—" }}</td>
+  </tr>
+  {% endfor %}
+  <tr class="total">
+    <td colspan="7">Total</td>
+    <td class="num">{{ run.totals.base|money }}</td><td class="num">{{ run.totals.overtime|money }}</td>
+    <td class="num">{{ run.totals.additions|money }}</td><td class="num">{{ run.totals.deductions|money }}</td>
+    <td class="num">{{ run.totals.advance_recovery|money }}</td><td class="num">{{ run.totals.net|money }}</td><td></td>
+  </tr>
+</table>
+<p class="muted" style="margin-top:8pt">P present · H half day · A absent · L leave. Generated {{ generated_at.strftime("%d %b %Y %H:%M") }}.</p>
+<div class="sign"><div>Prepared by</div><div>Approved by</div></div>
+{% endblock %}

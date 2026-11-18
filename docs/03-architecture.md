@@ -174,7 +174,9 @@ POST /auth/logout ──► revoke refresh, clear cookie
 - Download: api returns **short-lived presigned URL** (5 min) after permission check. Bucket is private.
 - Images resized server-side to max 1600 px + thumbnail 320 px (Pillow).
 
-### 4.7 Background jobs (APScheduler, in-process)
+### 4.7 Background jobs (in-process asyncio loop)
+
+Implemented as one loop in the API process (every `BACKGROUND_JOBS_INTERVAL_MINUTES`, default 15): CV end-of-day close + all notification scans; each is idempotent, so the schedule below is a target, not a guarantee (D-051, D-055).
 
 | Job | Schedule (org tz) | Idempotent? |
 |---|---|---|

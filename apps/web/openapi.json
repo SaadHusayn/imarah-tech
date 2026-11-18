@@ -7500,6 +7500,892 @@
           }
         }
       }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "List Notifications",
+        "operationId": "list_notifications_api_v1_notifications_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unread",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Unread"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_NotificationOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/unread-count": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Unread Count",
+        "operationId": "unread_count_api_v1_notifications_unread_count_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnreadCount"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/notifications/{notification_id}/read": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Mark Read",
+        "operationId": "mark_read_api_v1_notifications__notification_id__read_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "notification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Notification Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Mark All Read",
+        "operationId": "mark_all_read_api_v1_notifications_read_all_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnreadCount"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/dashboard": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Dashboard",
+        "operationId": "dashboard_api_v1_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/overview": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_api_v1_projects__project_id__overview_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOverview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/attendance": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Attendance",
+        "operationId": "attendance_api_v1_reports_attendance_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "To"
+            }
+          },
+          {
+            "name": "contractor_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Contractor Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/payroll/{run_id}": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Payroll",
+        "operationId": "payroll_api_v1_reports_payroll__run_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv",
+                "pdf"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/contractor-ledger": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Contractor Ledger",
+        "operationId": "contractor_ledger_api_v1_reports_contractor_ledger_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "contractor_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Contractor Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/materials": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Materials",
+        "operationId": "materials_api_v1_reports_materials_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "To"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialsReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/progress": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Progress",
+        "operationId": "progress_api_v1_reports_progress_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "To"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "pdf"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/safety": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Safety",
+        "operationId": "safety_api_v1_reports_safety_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "To"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafetyReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/insurance": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Insurance",
+        "operationId": "insurance_api_v1_reports_insurance_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PolicyStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsuranceReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/project-summary/{project_id}": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Project Summary",
+        "operationId": "project_summary_api_v1_reports_project_summary__project_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "pdf"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7893,6 +8779,104 @@
         ],
         "title": "AttendanceEventsOut"
       },
+      "AttendanceReport": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "project_code": {
+            "type": "string",
+            "title": "Project Code"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "days": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AttendanceWorkerRow"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "daily": {
+            "items": {
+              "$ref": "#/components/schemas/DayCounts"
+            },
+            "type": "array",
+            "title": "Daily"
+          },
+          "present": {
+            "type": "integer",
+            "title": "Present"
+          },
+          "half_day": {
+            "type": "integer",
+            "title": "Half Day"
+          },
+          "absent": {
+            "type": "integer",
+            "title": "Absent"
+          },
+          "leave": {
+            "type": "integer",
+            "title": "Leave"
+          },
+          "overtime_hours": {
+            "type": "string",
+            "title": "Overtime Hours"
+          },
+          "man_days": {
+            "type": "string",
+            "title": "Man Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "project_code",
+          "project_name",
+          "start",
+          "end",
+          "days",
+          "rows",
+          "daily",
+          "present",
+          "half_day",
+          "absent",
+          "leave",
+          "overtime_hours",
+          "man_days"
+        ],
+        "title": "AttendanceReport"
+      },
       "AttendanceSource": {
         "type": "string",
         "enum": [
@@ -7910,6 +8894,80 @@
           "leave"
         ],
         "title": "AttendanceStatus"
+      },
+      "AttendanceWorkerRow": {
+        "properties": {
+          "worker_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Worker Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "trade": {
+            "type": "string",
+            "title": "Trade"
+          },
+          "employer": {
+            "type": "string",
+            "title": "Employer"
+          },
+          "days": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "present": {
+            "type": "integer",
+            "title": "Present"
+          },
+          "half_day": {
+            "type": "integer",
+            "title": "Half Day"
+          },
+          "absent": {
+            "type": "integer",
+            "title": "Absent"
+          },
+          "leave": {
+            "type": "integer",
+            "title": "Leave"
+          },
+          "overtime_hours": {
+            "type": "string",
+            "title": "Overtime Hours"
+          },
+          "man_days": {
+            "type": "string",
+            "title": "Man Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "worker_id",
+          "full_name",
+          "trade",
+          "employer",
+          "days",
+          "present",
+          "half_day",
+          "absent",
+          "leave",
+          "overtime_hours",
+          "man_days"
+        ],
+        "title": "AttendanceWorkerRow"
       },
       "Body_add_dpr_photo_api_v1_daily_reports__dpr_id__photos_post": {
         "properties": {
@@ -8859,6 +9917,52 @@
         "type": "object",
         "title": "ContractorUpdate"
       },
+      "CostBreakdown": {
+        "properties": {
+          "budget": {
+            "type": "string",
+            "title": "Budget"
+          },
+          "labour": {
+            "type": "string",
+            "title": "Labour"
+          },
+          "contractors": {
+            "type": "string",
+            "title": "Contractors"
+          },
+          "materials": {
+            "type": "string",
+            "title": "Materials"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "pct_of_budget": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pct Of Budget"
+          }
+        },
+        "type": "object",
+        "required": [
+          "budget",
+          "labour",
+          "contractors",
+          "materials",
+          "total",
+          "pct_of_budget"
+        ],
+        "title": "CostBreakdown",
+        "description": "Money spent on a project so far (DSH-01). Labour = finalized direct payroll (gross);\ncontractors = payments made; materials = received + transfers in \u2212 returns \u2212 out."
+      },
       "CountRow": {
         "properties": {
           "key": {
@@ -9254,6 +10358,112 @@
           "workers"
         ],
         "title": "CvWorkersOut"
+      },
+      "Dashboard": {
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "today": {
+            "type": "string",
+            "format": "date",
+            "title": "Today"
+          },
+          "tiles": {
+            "items": {
+              "$ref": "#/components/schemas/Tile"
+            },
+            "type": "array",
+            "title": "Tiles"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            },
+            "type": "array",
+            "title": "Projects"
+          },
+          "attendance_trend": {
+            "items": {
+              "$ref": "#/components/schemas/DayCounts"
+            },
+            "type": "array",
+            "title": "Attendance Trend"
+          },
+          "violations_by_type": {
+            "items": {
+              "$ref": "#/components/schemas/CountRow"
+            },
+            "type": "array",
+            "title": "Violations By Type"
+          },
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/NotificationOut"
+            },
+            "type": "array",
+            "title": "Alerts"
+          },
+          "contracts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ContractOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contracts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "today",
+          "tiles",
+          "projects",
+          "attendance_trend",
+          "violations_by_type",
+          "alerts"
+        ],
+        "title": "Dashboard"
+      },
+      "DayCounts": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "present": {
+            "type": "integer",
+            "title": "Present",
+            "default": 0
+          },
+          "half_day": {
+            "type": "integer",
+            "title": "Half Day",
+            "default": 0
+          },
+          "absent": {
+            "type": "integer",
+            "title": "Absent",
+            "default": 0
+          },
+          "leave": {
+            "type": "integer",
+            "title": "Leave",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "DayCounts"
       },
       "DeviceCreate": {
         "properties": {
@@ -9815,6 +11025,45 @@
         ],
         "title": "EventResult"
       },
+      "ExpiringPolicy": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PolicyStatus"
+          },
+          "days_to_expiry": {
+            "type": "integer",
+            "title": "Days To Expiry"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "provider",
+          "end_date",
+          "status",
+          "days_to_expiry"
+        ],
+        "title": "ExpiringPolicy"
+      },
       "FileUrlOut": {
         "properties": {
           "id": {
@@ -10355,6 +11604,44 @@
         ],
         "title": "IncidentWorkerOut"
       },
+      "InsuranceReport": {
+        "properties": {
+          "today": {
+            "type": "string",
+            "format": "date",
+            "title": "Today"
+          },
+          "policies": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyOut"
+            },
+            "type": "array",
+            "title": "Policies"
+          },
+          "by_status": {
+            "items": {
+              "$ref": "#/components/schemas/CountRow"
+            },
+            "type": "array",
+            "title": "By Status"
+          },
+          "uninsured": {
+            "items": {
+              "$ref": "#/components/schemas/UninsuredRow"
+            },
+            "type": "array",
+            "title": "Uninsured"
+          }
+        },
+        "type": "object",
+        "required": [
+          "today",
+          "policies",
+          "by_status",
+          "uninsured"
+        ],
+        "title": "InsuranceReport"
+      },
       "InsuranceScope": {
         "type": "string",
         "enum": [
@@ -10492,6 +11779,111 @@
           "note"
         ],
         "title": "ItemOut"
+      },
+      "LedgerContract": {
+        "properties": {
+          "contract": {
+            "$ref": "#/components/schemas/ContractOut"
+          },
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerPayment"
+            },
+            "type": "array",
+            "title": "Payments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract",
+          "payments"
+        ],
+        "title": "LedgerContract"
+      },
+      "LedgerPayment": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "paid_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Paid On"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "paid_on",
+          "amount",
+          "method",
+          "reference",
+          "note"
+        ],
+        "title": "LedgerPayment"
+      },
+      "LedgerReport": {
+        "properties": {
+          "contracts": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerContract"
+            },
+            "type": "array",
+            "title": "Contracts"
+          },
+          "agreed": {
+            "type": "string",
+            "title": "Agreed"
+          },
+          "paid": {
+            "type": "string",
+            "title": "Paid"
+          },
+          "balance": {
+            "type": "string",
+            "title": "Balance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contracts",
+          "agreed",
+          "paid",
+          "balance"
+        ],
+        "title": "LedgerReport"
       },
       "LineItemType": {
         "type": "string",
@@ -10666,6 +12058,47 @@
           "password"
         ],
         "title": "LoginIn"
+      },
+      "LowStockItem": {
+        "properties": {
+          "material_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Material Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "balance": {
+            "type": "string",
+            "title": "Balance"
+          },
+          "reorder_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reorder Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "material_id",
+          "name",
+          "unit",
+          "balance",
+          "reorder_level"
+        ],
+        "title": "LowStockItem"
       },
       "Manpower": {
         "properties": {
@@ -11009,6 +12442,192 @@
           "quantity"
         ],
         "title": "MaterialUsed"
+      },
+      "MaterialsReport": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "project_code": {
+            "type": "string",
+            "title": "Project Code"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "budget": {
+            "type": "string",
+            "title": "Budget"
+          },
+          "material_cost": {
+            "type": "string",
+            "title": "Material Cost"
+          },
+          "cost_pct_of_budget": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Pct Of Budget"
+          },
+          "low_stock_count": {
+            "type": "integer",
+            "title": "Low Stock Count"
+          },
+          "period_received_cost": {
+            "type": "string",
+            "title": "Period Received Cost"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/MaterialsReportRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "project_code",
+          "project_name",
+          "start",
+          "end",
+          "budget",
+          "material_cost",
+          "cost_pct_of_budget",
+          "low_stock_count",
+          "period_received_cost",
+          "rows"
+        ],
+        "title": "MaterialsReport"
+      },
+      "MaterialsReportRow": {
+        "properties": {
+          "material_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Material Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "$ref": "#/components/schemas/MaterialCategory"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/MaterialUnit"
+          },
+          "balance": {
+            "type": "string",
+            "title": "Balance"
+          },
+          "received_qty": {
+            "type": "string",
+            "title": "Received Qty"
+          },
+          "consumed_qty": {
+            "type": "string",
+            "title": "Consumed Qty"
+          },
+          "planned_qty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Qty"
+          },
+          "used_pct_of_plan": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Used Pct Of Plan",
+            "description": "consumed \u00f7 planned \u00d7 100"
+          },
+          "over_plan": {
+            "type": "boolean",
+            "title": "Over Plan"
+          },
+          "reorder_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reorder Level"
+          },
+          "low_stock": {
+            "type": "boolean",
+            "title": "Low Stock"
+          },
+          "cost_to_date": {
+            "type": "string",
+            "title": "Cost To Date"
+          },
+          "avg_unit_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Unit Cost"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PeriodMovement"
+          }
+        },
+        "type": "object",
+        "required": [
+          "material_id",
+          "name",
+          "category",
+          "unit",
+          "balance",
+          "received_qty",
+          "consumed_qty",
+          "planned_qty",
+          "used_pct_of_plan",
+          "over_plan",
+          "reorder_level",
+          "low_stock",
+          "cost_to_date",
+          "avg_unit_cost",
+          "period"
+        ],
+        "title": "MaterialsReportRow"
       },
       "MeOut": {
         "properties": {
@@ -11517,6 +13136,110 @@
         "type": "object",
         "title": "MilestoneUpdate"
       },
+      "NotificationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "type": {
+            "$ref": "#/components/schemas/NotificationType"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
+          },
+          "entity_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Type"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
+          },
+          "read_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Read At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "body",
+          "link",
+          "entity_type",
+          "entity_id",
+          "read_at",
+          "created_at"
+        ],
+        "title": "NotificationOut"
+      },
+      "NotificationType": {
+        "type": "string",
+        "enum": [
+          "insurance_expiring",
+          "insurance_expired",
+          "low_stock",
+          "new_violation",
+          "overdue_task",
+          "missing_dpr",
+          "camera_offline"
+        ],
+        "title": "NotificationType"
+      },
       "OrgOut": {
         "properties": {
           "id": {
@@ -11755,6 +13478,91 @@
         "type": "object",
         "title": "OrgUpdate"
       },
+      "OverviewProgress": {
+        "properties": {
+          "progress_pct": {
+            "type": "string",
+            "title": "Progress Pct"
+          },
+          "time_elapsed_pct": {
+            "type": "string",
+            "title": "Time Elapsed Pct"
+          },
+          "on_track": {
+            "type": "boolean",
+            "title": "On Track"
+          },
+          "overdue_tasks": {
+            "type": "integer",
+            "title": "Overdue Tasks"
+          },
+          "tasks": {
+            "type": "integer",
+            "title": "Tasks"
+          },
+          "tasks_done": {
+            "type": "integer",
+            "title": "Tasks Done"
+          }
+        },
+        "type": "object",
+        "required": [
+          "progress_pct",
+          "time_elapsed_pct",
+          "on_track",
+          "overdue_tasks",
+          "tasks",
+          "tasks_done"
+        ],
+        "title": "OverviewProgress"
+      },
+      "OverviewSafety": {
+        "properties": {
+          "open_violations": {
+            "type": "integer",
+            "title": "Open Violations"
+          },
+          "violations_30d": {
+            "type": "integer",
+            "title": "Violations 30D"
+          },
+          "open_incidents": {
+            "type": "integer",
+            "title": "Open Incidents"
+          },
+          "days_since_last_injury": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Since Last Injury"
+          },
+          "compliance_pct_30d": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compliance Pct 30D"
+          }
+        },
+        "type": "object",
+        "required": [
+          "open_violations",
+          "violations_30d",
+          "open_incidents",
+          "days_since_last_injury",
+          "compliance_pct_30d"
+        ],
+        "title": "OverviewSafety"
+      },
       "Page_ContractOut_": {
         "properties": {
           "items": {
@@ -11816,6 +13624,37 @@
           "page_size"
         ],
         "title": "Page[ContractorOut]"
+      },
+      "Page_NotificationOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NotificationOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[NotificationOut]"
       },
       "Page_PolicyOut_": {
         "properties": {
@@ -12205,6 +14044,47 @@
           "paid"
         ],
         "title": "PayrollStatus"
+      },
+      "PeriodMovement": {
+        "properties": {
+          "received": {
+            "type": "string",
+            "title": "Received",
+            "default": "0"
+          },
+          "consumed": {
+            "type": "string",
+            "title": "Consumed",
+            "default": "0"
+          },
+          "returned": {
+            "type": "string",
+            "title": "Returned",
+            "default": "0"
+          },
+          "transfer_in": {
+            "type": "string",
+            "title": "Transfer In",
+            "default": "0"
+          },
+          "transfer_out": {
+            "type": "string",
+            "title": "Transfer Out",
+            "default": "0"
+          },
+          "adjusted": {
+            "type": "string",
+            "title": "Adjusted",
+            "default": "0"
+          },
+          "received_cost": {
+            "type": "string",
+            "title": "Received Cost",
+            "default": "0"
+          }
+        },
+        "type": "object",
+        "title": "PeriodMovement"
       },
       "PlanItem": {
         "properties": {
@@ -12901,6 +14781,274 @@
         ],
         "title": "ProgressOut"
       },
+      "ProgressPoint": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "progress_pct": {
+            "type": "string",
+            "title": "Progress Pct"
+          },
+          "planned_pct": {
+            "type": "string",
+            "title": "Planned Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "progress_pct",
+          "planned_pct"
+        ],
+        "title": "ProgressPoint"
+      },
+      "ProgressReport": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "project_code": {
+            "type": "string",
+            "title": "Project Code"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "progress_pct": {
+            "type": "string",
+            "title": "Progress Pct"
+          },
+          "time_elapsed_pct": {
+            "type": "string",
+            "title": "Time Elapsed Pct"
+          },
+          "on_track": {
+            "type": "boolean",
+            "title": "On Track"
+          },
+          "overdue_tasks": {
+            "type": "integer",
+            "title": "Overdue Tasks"
+          },
+          "milestones": {
+            "items": {
+              "$ref": "#/components/schemas/MilestoneProgress"
+            },
+            "type": "array",
+            "title": "Milestones"
+          },
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressReportUpdate"
+            },
+            "type": "array",
+            "title": "Updates"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressPoint"
+            },
+            "type": "array",
+            "title": "Series"
+          },
+          "dprs_submitted": {
+            "type": "integer",
+            "title": "Dprs Submitted"
+          },
+          "dprs_missing": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Dprs Missing"
+          },
+          "issues_by_category": {
+            "items": {
+              "$ref": "#/components/schemas/CountRow"
+            },
+            "type": "array",
+            "title": "Issues By Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "project_code",
+          "project_name",
+          "start",
+          "end",
+          "progress_pct",
+          "time_elapsed_pct",
+          "on_track",
+          "overdue_tasks",
+          "milestones",
+          "updates",
+          "series",
+          "dprs_submitted",
+          "dprs_missing",
+          "issues_by_category"
+        ],
+        "title": "ProgressReport"
+      },
+      "ProgressReportUpdate": {
+        "properties": {
+          "task_name": {
+            "type": "string",
+            "title": "Task Name"
+          },
+          "milestone_name": {
+            "type": "string",
+            "title": "Milestone Name"
+          },
+          "previous_pct": {
+            "type": "string",
+            "title": "Previous Pct"
+          },
+          "new_pct": {
+            "type": "string",
+            "title": "New Pct"
+          },
+          "effective_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Effective Date"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "is_late": {
+            "type": "boolean",
+            "title": "Is Late"
+          },
+          "by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_name",
+          "milestone_name",
+          "previous_pct",
+          "new_pct",
+          "effective_date",
+          "note",
+          "is_late",
+          "by"
+        ],
+        "title": "ProgressReportUpdate"
+      },
+      "ProjectCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
+          },
+          "progress_pct": {
+            "type": "string",
+            "title": "Progress Pct"
+          },
+          "time_elapsed_pct": {
+            "type": "string",
+            "title": "Time Elapsed Pct"
+          },
+          "on_track": {
+            "type": "boolean",
+            "title": "On Track"
+          },
+          "overdue_tasks": {
+            "type": "integer",
+            "title": "Overdue Tasks"
+          },
+          "assigned_today": {
+            "type": "integer",
+            "title": "Assigned Today"
+          },
+          "present_today": {
+            "type": "integer",
+            "title": "Present Today"
+          },
+          "open_violations": {
+            "type": "integer",
+            "title": "Open Violations"
+          },
+          "low_stock": {
+            "type": "integer",
+            "title": "Low Stock"
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CostBreakdown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "status",
+          "progress_pct",
+          "time_elapsed_pct",
+          "on_track",
+          "overdue_tasks",
+          "assigned_today",
+          "present_today",
+          "open_violations",
+          "low_stock",
+          "cost"
+        ],
+        "title": "ProjectCard"
+      },
       "ProjectCreate": {
         "properties": {
           "name": {
@@ -13158,6 +15306,100 @@
         ],
         "title": "ProjectOut"
       },
+      "ProjectOverview": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "today": {
+            "type": "string",
+            "format": "date",
+            "title": "Today"
+          },
+          "attendance_today": {
+            "$ref": "#/components/schemas/TodayAttendance"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/OverviewProgress"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/OverviewSafety"
+          },
+          "low_stock": {
+            "items": {
+              "$ref": "#/components/schemas/LowStockItem"
+            },
+            "type": "array",
+            "title": "Low Stock"
+          },
+          "expiring_insurance": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ExpiringPolicy"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiring Insurance"
+          },
+          "uninsured_workers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uninsured Workers"
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CostBreakdown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attendance_trend": {
+            "items": {
+              "$ref": "#/components/schemas/DayCounts"
+            },
+            "type": "array",
+            "title": "Attendance Trend"
+          },
+          "progress_trend": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressPoint"
+            },
+            "type": "array",
+            "title": "Progress Trend"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "today",
+          "attendance_today",
+          "progress",
+          "safety",
+          "low_stock",
+          "expiring_insurance",
+          "uninsured_workers",
+          "cost",
+          "attendance_trend",
+          "progress_trend"
+        ],
+        "title": "ProjectOverview"
+      },
       "ProjectProgress": {
         "properties": {
           "project_id": {
@@ -13209,6 +15451,117 @@
           "completed"
         ],
         "title": "ProjectStatus"
+      },
+      "ProjectSummary": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "client_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Name"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "expected_end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expected End Date"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "overview": {
+            "$ref": "#/components/schemas/ProjectOverview"
+          },
+          "milestones": {
+            "items": {
+              "$ref": "#/components/schemas/MilestoneProgress"
+            },
+            "type": "array",
+            "title": "Milestones"
+          },
+          "attendance_30d": {
+            "$ref": "#/components/schemas/DayCounts"
+          },
+          "man_days_30d": {
+            "type": "string",
+            "title": "Man Days 30D"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SafetySummary"
+          },
+          "stock": {
+            "items": {
+              "$ref": "#/components/schemas/StockRow"
+            },
+            "type": "array",
+            "title": "Stock"
+          },
+          "contracts": {
+            "items": {
+              "$ref": "#/components/schemas/ContractOut"
+            },
+            "type": "array",
+            "title": "Contracts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "code",
+          "name",
+          "client_name",
+          "address",
+          "status",
+          "start_date",
+          "expected_end_date",
+          "generated_at",
+          "overview",
+          "milestones",
+          "attendance_30d",
+          "man_days_30d",
+          "safety",
+          "stock",
+          "contracts"
+        ],
+        "title": "ProjectSummary"
       },
       "ProjectUpdate": {
         "properties": {
@@ -13975,6 +16328,42 @@
           "status"
         ],
         "title": "SafetyEventOut"
+      },
+      "SafetyReport": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "project_code": {
+            "type": "string",
+            "title": "Project Code"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/SafetySummary"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/ViolationOut"
+            },
+            "type": "array",
+            "title": "Violations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "project_code",
+          "project_name",
+          "summary",
+          "violations"
+        ],
+        "title": "SafetyReport"
       },
       "SafetySummary": {
         "properties": {
@@ -15246,6 +17635,100 @@
         "type": "object",
         "title": "TaskUpdate"
       },
+      "Tile": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "default",
+              "good",
+              "warn",
+              "bad"
+            ],
+            "title": "Tone",
+            "default": "default"
+          },
+          "href": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Href"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "value"
+        ],
+        "title": "Tile"
+      },
+      "TodayAttendance": {
+        "properties": {
+          "assigned": {
+            "type": "integer",
+            "title": "Assigned"
+          },
+          "present": {
+            "type": "integer",
+            "title": "Present"
+          },
+          "half_day": {
+            "type": "integer",
+            "title": "Half Day"
+          },
+          "absent": {
+            "type": "integer",
+            "title": "Absent"
+          },
+          "leave": {
+            "type": "integer",
+            "title": "Leave"
+          },
+          "unmarked": {
+            "type": "integer",
+            "title": "Unmarked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assigned",
+          "present",
+          "half_day",
+          "absent",
+          "leave",
+          "unmarked"
+        ],
+        "title": "TodayAttendance"
+      },
       "TokenOut": {
         "properties": {
           "access_token": {
@@ -15660,6 +18143,48 @@
           "created_by"
         ],
         "title": "TxnOut"
+      },
+      "UninsuredRow": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "project_code": {
+            "type": "string",
+            "title": "Project Code"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "workers": {
+            "type": "integer",
+            "title": "Workers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "project_code",
+          "project_name",
+          "workers"
+        ],
+        "title": "UninsuredRow"
+      },
+      "UnreadCount": {
+        "properties": {
+          "unread": {
+            "type": "integer",
+            "title": "Unread"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unread"
+        ],
+        "title": "UnreadCount"
       },
       "UserCreate": {
         "properties": {

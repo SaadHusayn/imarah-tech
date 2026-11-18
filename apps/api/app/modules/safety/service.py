@@ -24,6 +24,7 @@ from app.modules.auth.deps import CurrentUser
 from app.modules.contractors.models import Contractor
 from app.modules.files.models import StoredFile
 from app.modules.files.service import save_upload
+from app.modules.notifications.service import notify_violation
 from app.modules.orgs.service import get_org, org_today
 from app.modules.projects.access import get_project
 from app.modules.safety.models import IncidentPhoto, IncidentWorker, SafetyIncident, SafetyViolation
@@ -181,6 +182,8 @@ def create_violation(
         created_by=user.id,
     )
     db.add(v)
+    db.flush()
+    notify_violation(db, v)
     db.commit()
     db.refresh(v)
     return _violation_out(db, storage, user, v)

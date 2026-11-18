@@ -1531,6 +1531,244 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Notifications */
+        get: operations["list_notifications_api_v1_notifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Unread Count */
+        get: operations["unread_count_api_v1_notifications_unread_count_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{notification_id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark Read */
+        post: operations["mark_read_api_v1_notifications__notification_id__read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark All Read */
+        post: operations["mark_all_read_api_v1_notifications_read_all_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard */
+        get: operations["dashboard_api_v1_dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["overview_api_v1_projects__project_id__overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Attendance */
+        get: operations["attendance_api_v1_reports_attendance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/payroll/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payroll */
+        get: operations["payroll_api_v1_reports_payroll__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/contractor-ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Contractor Ledger */
+        get: operations["contractor_ledger_api_v1_reports_contractor_ledger_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/materials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Materials */
+        get: operations["materials_api_v1_reports_materials_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress */
+        get: operations["progress_api_v1_reports_progress_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/safety": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Safety */
+        get: operations["safety_api_v1_reports_safety_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/insurance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Insurance */
+        get: operations["insurance_api_v1_reports_insurance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/project-summary/{project_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Project Summary */
+        get: operations["project_summary_api_v1_reports_project_summary__project_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1715,6 +1953,46 @@ export interface components {
             /** Results */
             results: components["schemas"]["EventResult"][];
         };
+        /** AttendanceReport */
+        AttendanceReport: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Code */
+            project_code: string;
+            /** Project Name */
+            project_name: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Days */
+            days: string[];
+            /** Rows */
+            rows: components["schemas"]["AttendanceWorkerRow"][] | null;
+            /** Daily */
+            daily: components["schemas"]["DayCounts"][];
+            /** Present */
+            present: number;
+            /** Half Day */
+            half_day: number;
+            /** Absent */
+            absent: number;
+            /** Leave */
+            leave: number;
+            /** Overtime Hours */
+            overtime_hours: string;
+            /** Man Days */
+            man_days: string;
+        };
         /**
          * AttendanceSource
          * @enum {string}
@@ -1725,6 +2003,34 @@ export interface components {
          * @enum {string}
          */
         AttendanceStatus: "present" | "absent" | "half_day" | "leave";
+        /** AttendanceWorkerRow */
+        AttendanceWorkerRow: {
+            /**
+             * Worker Id
+             * Format: uuid
+             */
+            worker_id: string;
+            /** Full Name */
+            full_name: string;
+            /** Trade */
+            trade: string;
+            /** Employer */
+            employer: string;
+            /** Days */
+            days: (string | null)[];
+            /** Present */
+            present: number;
+            /** Half Day */
+            half_day: number;
+            /** Absent */
+            absent: number;
+            /** Leave */
+            leave: number;
+            /** Overtime Hours */
+            overtime_hours: string;
+            /** Man Days */
+            man_days: string;
+        };
         /** Body_add_dpr_photo_api_v1_daily_reports__dpr_id__photos_post */
         Body_add_dpr_photo_api_v1_daily_reports__dpr_id__photos_post: {
             /** File */
@@ -2007,6 +2313,25 @@ export interface components {
             name?: string | null;
             status?: components["schemas"]["ActiveStatus"] | null;
         };
+        /**
+         * CostBreakdown
+         * @description Money spent on a project so far (DSH-01). Labour = finalized direct payroll (gross);
+         *     contractors = payments made; materials = received + transfers in − returns − out.
+         */
+        CostBreakdown: {
+            /** Budget */
+            budget: string;
+            /** Labour */
+            labour: string;
+            /** Contractors */
+            contractors: string;
+            /** Materials */
+            materials: string;
+            /** Total */
+            total: string;
+            /** Pct Of Budget */
+            pct_of_budget: string | null;
+        };
         /** CountRow */
         CountRow: {
             /** Key */
@@ -2200,6 +2525,55 @@ export interface components {
             /** Workers */
             workers: components["schemas"]["CvWorker"][];
         };
+        /** Dashboard */
+        Dashboard: {
+            role: components["schemas"]["Role"];
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Tiles */
+            tiles: components["schemas"]["Tile"][];
+            /** Projects */
+            projects: components["schemas"]["ProjectCard"][];
+            /** Attendance Trend */
+            attendance_trend: components["schemas"]["DayCounts"][];
+            /** Violations By Type */
+            violations_by_type: components["schemas"]["CountRow"][];
+            /** Alerts */
+            alerts: components["schemas"]["NotificationOut"][];
+            /** Contracts */
+            contracts?: components["schemas"]["ContractOut"][] | null;
+        };
+        /** DayCounts */
+        DayCounts: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Present
+             * @default 0
+             */
+            present?: number;
+            /**
+             * Half Day
+             * @default 0
+             */
+            half_day?: number;
+            /**
+             * Absent
+             * @default 0
+             */
+            absent?: number;
+            /**
+             * Leave
+             * @default 0
+             */
+            leave?: number;
+        };
         /** DeviceCreate */
         DeviceCreate: {
             /** Name */
@@ -2383,6 +2757,26 @@ export interface components {
             /** Reason */
             reason?: ("worker_not_found" | "worker_not_assigned" | "project_not_allowed" | "invalid_timestamp" | "validation_error") | null;
         };
+        /** ExpiringPolicy */
+        ExpiringPolicy: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /** Provider */
+            provider: string;
+            /**
+             * End Date
+             * Format: date
+             */
+            end_date: string;
+            status: components["schemas"]["PolicyStatus"];
+            /** Days To Expiry */
+            days_to_expiry: number;
+        };
         /** FileUrlOut */
         FileUrlOut: {
             /**
@@ -2565,6 +2959,20 @@ export interface components {
             /** Injury Description */
             injury_description: string | null;
         };
+        /** InsuranceReport */
+        InsuranceReport: {
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Policies */
+            policies: components["schemas"]["PolicyOut"][];
+            /** By Status */
+            by_status: components["schemas"]["CountRow"][];
+            /** Uninsured */
+            uninsured: components["schemas"]["UninsuredRow"][];
+        };
         /**
          * InsuranceScope
          * @enum {string}
@@ -2609,6 +3017,44 @@ export interface components {
             advance_id: string | null;
             /** Note */
             note: string | null;
+        };
+        /** LedgerContract */
+        LedgerContract: {
+            contract: components["schemas"]["ContractOut"];
+            /** Payments */
+            payments: components["schemas"]["LedgerPayment"][];
+        };
+        /** LedgerPayment */
+        LedgerPayment: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Paid On
+             * Format: date
+             */
+            paid_on: string;
+            /** Amount */
+            amount: string;
+            /** Method */
+            method: string;
+            /** Reference */
+            reference: string | null;
+            /** Note */
+            note: string | null;
+        };
+        /** LedgerReport */
+        LedgerReport: {
+            /** Contracts */
+            contracts: components["schemas"]["LedgerContract"][];
+            /** Agreed */
+            agreed: string;
+            /** Paid */
+            paid: string;
+            /** Balance */
+            balance: string;
         };
         /**
          * LineItemType
@@ -2676,6 +3122,22 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** LowStockItem */
+        LowStockItem: {
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Name */
+            name: string;
+            /** Unit */
+            unit: string;
+            /** Balance */
+            balance: string;
+            /** Reorder Level */
+            reorder_level: string | null;
         };
         /** Manpower */
         Manpower: {
@@ -2777,6 +3239,76 @@ export interface components {
             unit: components["schemas"]["MaterialUnit"];
             /** Quantity */
             quantity: string;
+        };
+        /** MaterialsReport */
+        MaterialsReport: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Code */
+            project_code: string;
+            /** Project Name */
+            project_name: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Budget */
+            budget: string;
+            /** Material Cost */
+            material_cost: string;
+            /** Cost Pct Of Budget */
+            cost_pct_of_budget: string | null;
+            /** Low Stock Count */
+            low_stock_count: number;
+            /** Period Received Cost */
+            period_received_cost: string;
+            /** Rows */
+            rows: components["schemas"]["MaterialsReportRow"][];
+        };
+        /** MaterialsReportRow */
+        MaterialsReportRow: {
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Name */
+            name: string;
+            category: components["schemas"]["MaterialCategory"];
+            unit: components["schemas"]["MaterialUnit"];
+            /** Balance */
+            balance: string;
+            /** Received Qty */
+            received_qty: string;
+            /** Consumed Qty */
+            consumed_qty: string;
+            /** Planned Qty */
+            planned_qty: string | null;
+            /**
+             * Used Pct Of Plan
+             * @description consumed ÷ planned × 100
+             */
+            used_pct_of_plan: string | null;
+            /** Over Plan */
+            over_plan: boolean;
+            /** Reorder Level */
+            reorder_level: string | null;
+            /** Low Stock */
+            low_stock: boolean;
+            /** Cost To Date */
+            cost_to_date: string;
+            /** Avg Unit Cost */
+            avg_unit_cost: string | null;
+            period: components["schemas"]["PeriodMovement"];
         };
         /** MeOut */
         MeOut: {
@@ -2932,6 +3464,37 @@ export interface components {
             /** Sort Order */
             sort_order?: number | null;
         };
+        /** NotificationOut */
+        NotificationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            type: components["schemas"]["NotificationType"];
+            /** Title */
+            title: string;
+            /** Body */
+            body: string | null;
+            /** Link */
+            link: string | null;
+            /** Entity Type */
+            entity_type: string | null;
+            /** Entity Id */
+            entity_id: string | null;
+            /** Read At */
+            read_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * NotificationType
+         * @enum {string}
+         */
+        NotificationType: "insurance_expiring" | "insurance_expired" | "low_stock" | "new_violation" | "overdue_task" | "missing_dpr" | "camera_offline";
         /** OrgOut */
         OrgOut: {
             /**
@@ -3043,6 +3606,34 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** OverviewProgress */
+        OverviewProgress: {
+            /** Progress Pct */
+            progress_pct: string;
+            /** Time Elapsed Pct */
+            time_elapsed_pct: string;
+            /** On Track */
+            on_track: boolean;
+            /** Overdue Tasks */
+            overdue_tasks: number;
+            /** Tasks */
+            tasks: number;
+            /** Tasks Done */
+            tasks_done: number;
+        };
+        /** OverviewSafety */
+        OverviewSafety: {
+            /** Open Violations */
+            open_violations: number;
+            /** Violations 30D */
+            violations_30d: number;
+            /** Open Incidents */
+            open_incidents: number;
+            /** Days Since Last Injury */
+            days_since_last_injury: number | null;
+            /** Compliance Pct 30D */
+            compliance_pct_30d: string | null;
+        };
         /** Page[ContractOut] */
         Page_ContractOut_: {
             /** Items */
@@ -3058,6 +3649,17 @@ export interface components {
         Page_ContractorOut_: {
             /** Items */
             items: components["schemas"]["ContractorOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** Page[NotificationOut] */
+        Page_NotificationOut_: {
+            /** Items */
+            items: components["schemas"]["NotificationOut"][];
             /** Total */
             total: number;
             /** Page */
@@ -3209,6 +3811,44 @@ export interface components {
          * @enum {string}
          */
         PayrollStatus: "draft" | "review" | "finalized" | "paid";
+        /** PeriodMovement */
+        PeriodMovement: {
+            /**
+             * Received
+             * @default 0
+             */
+            received?: string;
+            /**
+             * Consumed
+             * @default 0
+             */
+            consumed?: string;
+            /**
+             * Returned
+             * @default 0
+             */
+            returned?: string;
+            /**
+             * Transfer In
+             * @default 0
+             */
+            transfer_in?: string;
+            /**
+             * Transfer Out
+             * @default 0
+             */
+            transfer_out?: string;
+            /**
+             * Adjusted
+             * @default 0
+             */
+            adjusted?: string;
+            /**
+             * Received Cost
+             * @default 0
+             */
+            received_cost?: string;
+        };
         /** PlanItem */
         PlanItem: {
             /**
@@ -3416,6 +4056,112 @@ export interface components {
             /** Created By Name */
             created_by_name: string | null;
         };
+        /** ProgressPoint */
+        ProgressPoint: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Progress Pct */
+            progress_pct: string;
+            /** Planned Pct */
+            planned_pct: string;
+        };
+        /** ProgressReport */
+        ProgressReport: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Code */
+            project_code: string;
+            /** Project Name */
+            project_name: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Progress Pct */
+            progress_pct: string;
+            /** Time Elapsed Pct */
+            time_elapsed_pct: string;
+            /** On Track */
+            on_track: boolean;
+            /** Overdue Tasks */
+            overdue_tasks: number;
+            /** Milestones */
+            milestones: components["schemas"]["MilestoneProgress"][];
+            /** Updates */
+            updates: components["schemas"]["ProgressReportUpdate"][];
+            /** Series */
+            series: components["schemas"]["ProgressPoint"][];
+            /** Dprs Submitted */
+            dprs_submitted: number;
+            /** Dprs Missing */
+            dprs_missing: string[];
+            /** Issues By Category */
+            issues_by_category: components["schemas"]["CountRow"][];
+        };
+        /** ProgressReportUpdate */
+        ProgressReportUpdate: {
+            /** Task Name */
+            task_name: string;
+            /** Milestone Name */
+            milestone_name: string;
+            /** Previous Pct */
+            previous_pct: string;
+            /** New Pct */
+            new_pct: string;
+            /**
+             * Effective Date
+             * Format: date
+             */
+            effective_date: string;
+            /** Note */
+            note: string | null;
+            /** Is Late */
+            is_late: boolean;
+            /** By */
+            by: string | null;
+        };
+        /** ProjectCard */
+        ProjectCard: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            status: components["schemas"]["ProjectStatus"];
+            /** Progress Pct */
+            progress_pct: string;
+            /** Time Elapsed Pct */
+            time_elapsed_pct: string;
+            /** On Track */
+            on_track: boolean;
+            /** Overdue Tasks */
+            overdue_tasks: number;
+            /** Assigned Today */
+            assigned_today: number;
+            /** Present Today */
+            present_today: number;
+            /** Open Violations */
+            open_violations: number;
+            /** Low Stock */
+            low_stock: number;
+            cost: components["schemas"]["CostBreakdown"] | null;
+        };
         /** ProjectCreate */
         ProjectCreate: {
             /** Name */
@@ -3505,6 +4251,33 @@ export interface components {
              */
             created_at: string;
         };
+        /** ProjectOverview */
+        ProjectOverview: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            attendance_today: components["schemas"]["TodayAttendance"];
+            progress: components["schemas"]["OverviewProgress"];
+            safety: components["schemas"]["OverviewSafety"];
+            /** Low Stock */
+            low_stock: components["schemas"]["LowStockItem"][];
+            /** Expiring Insurance */
+            expiring_insurance: components["schemas"]["ExpiringPolicy"][] | null;
+            /** Uninsured Workers */
+            uninsured_workers: number | null;
+            cost: components["schemas"]["CostBreakdown"] | null;
+            /** Attendance Trend */
+            attendance_trend: components["schemas"]["DayCounts"][];
+            /** Progress Trend */
+            progress_trend: components["schemas"]["ProgressPoint"][];
+        };
         /** ProjectProgress */
         ProjectProgress: {
             /**
@@ -3528,6 +4301,49 @@ export interface components {
          * @enum {string}
          */
         ProjectStatus: "planning" | "active" | "on_hold" | "completed";
+        /** ProjectSummary */
+        ProjectSummary: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Client Name */
+            client_name: string | null;
+            /** Address */
+            address: string | null;
+            status: components["schemas"]["ProjectStatus"];
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /**
+             * Expected End Date
+             * Format: date
+             */
+            expected_end_date: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            overview: components["schemas"]["ProjectOverview"];
+            /** Milestones */
+            milestones: components["schemas"]["MilestoneProgress"][];
+            attendance_30d: components["schemas"]["DayCounts"];
+            /** Man Days 30D */
+            man_days_30d: string;
+            safety: components["schemas"]["SafetySummary"];
+            /** Stock */
+            stock: components["schemas"]["StockRow"][];
+            /** Contracts */
+            contracts: components["schemas"]["ContractOut"][];
+        };
         /** ProjectUpdate */
         ProjectUpdate: {
             /** Code */
@@ -3805,6 +4621,21 @@ export interface components {
             status: "accepted" | "duplicate";
             /** Violation Id */
             violation_id?: string | null;
+        };
+        /** SafetyReport */
+        SafetyReport: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Code */
+            project_code: string;
+            /** Project Name */
+            project_name: string;
+            summary: components["schemas"]["SafetySummary"];
+            /** Violations */
+            violations: components["schemas"]["ViolationOut"][];
         };
         /** SafetySummary */
         SafetySummary: {
@@ -4201,6 +5032,40 @@ export interface components {
             /** Sort Order */
             sort_order?: number | null;
         };
+        /** Tile */
+        Tile: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+            /** Hint */
+            hint?: string | null;
+            /**
+             * Tone
+             * @default default
+             * @enum {string}
+             */
+            tone?: "default" | "good" | "warn" | "bad";
+            /** Href */
+            href?: string | null;
+        };
+        /** TodayAttendance */
+        TodayAttendance: {
+            /** Assigned */
+            assigned: number;
+            /** Present */
+            present: number;
+            /** Half Day */
+            half_day: number;
+            /** Absent */
+            absent: number;
+            /** Leave */
+            leave: number;
+            /** Unmarked */
+            unmarked: number;
+        };
         /** TokenOut */
         TokenOut: {
             /** Access Token */
@@ -4326,6 +5191,25 @@ export interface components {
             created_at: string;
             /** Created By */
             created_by: string | null;
+        };
+        /** UninsuredRow */
+        UninsuredRow: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Code */
+            project_code: string;
+            /** Project Name */
+            project_name: string;
+            /** Workers */
+            workers: number;
+        };
+        /** UnreadCount */
+        UnreadCount: {
+            /** Unread */
+            unread: number;
         };
         /** UserCreate */
         UserCreate: {
@@ -9004,6 +9888,430 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SightingOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_notifications_api_v1_notifications_get: {
+        parameters: {
+            query?: {
+                unread?: boolean;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_NotificationOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unread_count_api_v1_notifications_unread_count_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadCount"];
+                };
+            };
+        };
+    };
+    mark_read_api_v1_notifications__notification_id__read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_all_read_api_v1_notifications_read_all_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadCount"];
+                };
+            };
+        };
+    };
+    dashboard_api_v1_dashboard_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dashboard"];
+                };
+            };
+        };
+    };
+    overview_api_v1_projects__project_id__overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectOverview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    attendance_api_v1_reports_attendance_get: {
+        parameters: {
+            query: {
+                project_id: string;
+                from: string;
+                to: string;
+                contractor_id?: string | null;
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    payroll_api_v1_reports_payroll__run_id__get: {
+        parameters: {
+            query?: {
+                format?: "json" | "csv" | "pdf";
+            };
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    contractor_ledger_api_v1_reports_contractor_ledger_get: {
+        parameters: {
+            query?: {
+                contractor_id?: string | null;
+                project_id?: string | null;
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LedgerReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    materials_api_v1_reports_materials_get: {
+        parameters: {
+            query: {
+                project_id: string;
+                from: string;
+                to: string;
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialsReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_api_v1_reports_progress_get: {
+        parameters: {
+            query: {
+                project_id: string;
+                from: string;
+                to: string;
+                format?: "json" | "pdf";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    safety_api_v1_reports_safety_get: {
+        parameters: {
+            query: {
+                project_id: string;
+                from: string;
+                to: string;
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SafetyReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    insurance_api_v1_reports_insurance_get: {
+        parameters: {
+            query?: {
+                project_id?: string | null;
+                status?: components["schemas"]["PolicyStatus"] | null;
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsuranceReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    project_summary_api_v1_reports_project_summary__project_id__get: {
+        parameters: {
+            query?: {
+                format?: "json" | "pdf";
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectSummary"];
                 };
             };
             /** @description Validation Error */
