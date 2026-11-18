@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Progress report — {{ r.project_code }}{% endblock %}
+{% block heading %}Progress report{% endblock %}
+{% block content %}
+<table class="kv">
+  <tr><td>Project</td><td><strong>{{ r.project_code }} · {{ r.project_name }}</strong></td></tr>
+  <tr><td>Period</td><td>{{ r.start|date }} – {{ r.end|date }}</td></tr>
+</table>
+
+<div class="tiles" style="margin-top:10pt">
+  <div><span class="muted">Overall progress</span><b>{{ r.progress_pct|float|round(1) }}%</b></div>
+  <div><span class="muted">Time elapsed</span><b>{{ r.time_elapsed_pct|float|round(1) }}%</b></div>
+  <div><span class="muted">Schedule</span><b class="{{ 'good' if r.on_track else 'bad' }}">{{ "On track" if r.on_track else "Behind" }}</b></div>
+  <div><span class="muted">Overdue tasks</span><b class="{{ 'bad' if r.overdue_tasks else '' }}">{{ r.overdue_tasks }}</b></div>
+  <div><span class="muted">Daily reports</span><b>{{ r.dprs_submitted }}</b><span class="muted">{{ r.dprs_missing|length }} missing</span></div>
+</div>
+
+{% if chart %}
+<h2>Progress over the period</h2>
+<div class="legend muted"><span style="background:#2563eb"></span>Actual<span style="background:#94a3b8"></span>Planned (linear)</div>
+{{ chart }}
+{% endif %}
+
+<h2>Milestones</h2>
+<table>
+  <tr><th>Milestone / task</th><th class="num">Weight</th><th style="width:30%">Progress</th><th class="num">%</th><th>Due</th></tr>
+  {% for m in r.milestones %}
+  <tr>
+    <td><strong>{{ m.name }}</strong></td><td class="num">{{ m.weight_pct|float }}%</td>
+    <td><div class="bar"><div style="width: {{ m.progress_pct|float }}%"></div></div></td>
+    <td class="num"><strong>{{ m.progress_pct|float|round(1) }}</strong></td><td></td>
+  </tr>
+  {% for t in m.tasks %}
+  <tr>
+    <td style="padding-left:14pt">{{ t.name }}{% if t.is_overdue %} <span class="bad">· overdue</span>{% endif %}</td>
+    <td class="num muted">{{ t.weight|float }}</td>
+    <td><div class="bar"><div style="width: {{ t.progress_pct|float }}%"></div></div></td>
+    <td class="num">{{ t.progress_pct|float|round(1) }}</td><td>{{ t.planned_end|date if t.planned_end else "—" }}</td>
+  </tr>
+  {% endfor %}
+  {% endfor %}
+</table>
+
+<h2>Updates in this period</h2>
+{% if r.updates %}
+<table>
+  <tr><th>Date</th><th>Task</th><th class="num">From</th><th class="num">To</th><th>Note</th><th>By</th></tr>
+  {% for u in r.updates %}
+  <tr>
+    <td>{{ u.effective_date|date }}{% if u.is_late %} <span class="muted">(late)</span>{% endif %}</td>
+    <td>{{ u.task_name }} <span class="muted">· {{ u.milestone_name }}</span></td>
+    <td class="num">{{ u.previous_pct|float|round(1) }}%</td><td class="num">{{ u.new_pct|float|round(1) }}%</td>
+    <td>{{ u.note or "" }}</td><td>{{ u.by or "" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No progress updates in this period.</p>{% endif %}
+
+{% if r.issues_by_category %}
+<h2>Issues reported in daily reports</h2>
+<table>{% for i in r.issues_by_category %}<tr><td>{{ i.label }}</td><td class="num">{{ i.count }}</td></tr>{% endfor %}</table>
+{% endif %}
+{% if r.dprs_missing %}
+<p class="muted">Days with workers on site but no submitted daily report: {% for d in r.dprs_missing %}{{ d|date }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% endif %}
+{% endblock %}

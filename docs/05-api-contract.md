@@ -156,16 +156,19 @@ Role codes: **OA** org admin · **SM** site manager · **CT** contractor · **VW
 | Method | Path | Who | Notes |
 |---|---|---|---|
 | GET | `/dashboard` | all | role-specific payload (DSH-01/03) |
-| GET | `/reports/attendance` | scoped | R1 `?project&from&to&contractor&format=json\|csv` |
+| GET | `/projects/{pid}/overview` | scoped | DSH-02 (attendance today, progress, safety, low stock, expiring insurance, cost, trends) |
+| GET | `/reports/attendance` | scoped | R1 `?project_id&from&to&contractor_id&format=json\|csv` (≤ 62 days; viewer = daily totals only) |
 | GET | `/reports/payroll/{run_id}` | scoped | R2 `?format=json\|csv\|pdf` |
-| GET | `/reports/contractor-ledger` | scoped | R4 `?contractor&project&format` |
-| GET | `/reports/materials` | scoped | R5 |
-| GET | `/reports/progress` | scoped | R6 `?project&from&to&format=json\|pdf` |
-| GET | `/reports/safety` | scoped | R7 |
-| GET | `/reports/insurance` | OA, SM | R8 |
+| GET | `/reports/contractor-ledger` | OA, SM, CT | R4 `?contractor_id&project_id&format=json\|csv` |
+| GET | `/reports/materials` | OA, SM, VW | R5 `?project_id&from&to&format=json\|csv` |
+| GET | `/reports/progress` | scoped | R6 `?project_id&from&to&format=json\|pdf` |
+| GET | `/reports/safety` | scoped | R7 `?project_id&from&to&format=json\|csv` |
+| GET | `/reports/insurance` | OA, SM | R8 `?project_id&status&format=json\|csv` |
 | GET | `/reports/project-summary/{pid}` | OA, SM | R9 `?format=json\|pdf` |
 | GET | `/notifications` | own | `?unread=true` |
+| GET | `/notifications/unread-count` | own | bell, polled every 60 s |
 | POST | `/notifications/{id}/read`, `/notifications/read-all` | own | |
+| POST | `/internal/jobs/notifications-scan/run` | `X-Job-Token` | runs all scans (idempotent); for external cron |
 | GET | `/files/{id}/url` | scoped by owning entity | presigned URL (5 min) |
 
 ### 2.13 CV device management (user-facing)

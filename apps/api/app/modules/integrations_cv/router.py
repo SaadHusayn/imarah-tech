@@ -1,3 +1,4 @@
+import hmac
 import uuid
 from datetime import date, datetime
 
@@ -141,6 +142,7 @@ jobs_router = APIRouter(prefix="/internal/jobs", tags=["internal"], include_in_s
 
 @jobs_router.post("/attendance-close-day/run")
 def run_close_day(x_job_token: str | None = Header(None), db: Session = Db) -> dict[str, int]:
-    if not x_job_token or x_job_token != get_settings().internal_jobs_secret:
+    secret = get_settings().internal_jobs_secret
+    if not x_job_token or not hmac.compare_digest(x_job_token, secret):
         raise Unauthorized("Invalid job token")
     return {"closed": service.close_pending_days(db)}

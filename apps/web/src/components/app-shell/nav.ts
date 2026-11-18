@@ -2,6 +2,7 @@ import {
   Boxes,
   Building,
   Building2,
+  FileBarChart,
   HardHat,
   Handshake,
   LayoutDashboard,
@@ -37,6 +38,7 @@ export const NAV: NavSection[] = [
       },
       { href: "/materials", label: "Materials", icon: Boxes },
       { href: "/insurance", label: "Insurance", icon: ShieldCheck },
+      { href: "/reports", label: "Reports", icon: FileBarChart },
     ],
   },
   {

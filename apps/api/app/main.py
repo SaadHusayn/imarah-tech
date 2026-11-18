@@ -20,10 +20,13 @@ from app.modules.insurance.router import router as insurance_router
 from app.modules.integrations_cv.router import admin_router as cv_admin_router
 from app.modules.integrations_cv.router import cv_router, jobs_router
 from app.modules.materials.router import router as materials_router
+from app.modules.notifications.router import jobs_router as notifications_jobs_router
+from app.modules.notifications.router import router as notifications_router
 from app.modules.orgs.router import router as orgs_router
 from app.modules.payroll.router import router as payroll_router
 from app.modules.progress.router import router as progress_router
 from app.modules.projects.router import router as projects_router
+from app.modules.reports.router import router as reports_router
 from app.modules.safety.router import router as safety_router
 from app.modules.users.router import router as users_router
 from app.modules.workforce.router import router as workforce_router
@@ -41,30 +44,35 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         except Exception:
             log.warning("object storage not reachable; uploads will fail until it is up")
     task = None
-    if settings.cv_close_day_interval_minutes > 0 and settings.environment != "test":
-        task = asyncio.create_task(_close_day_loop(settings.cv_close_day_interval_minutes * 60))
+    if settings.background_jobs_interval_minutes > 0 and settings.environment != "test":
+        task = asyncio.create_task(_jobs_loop(settings.background_jobs_interval_minutes * 60))
     yield
     if task:
         task.cancel()
 
 
-def _close_days_once() -> int:
+def _jobs_once() -> tuple[int, int]:
     from app.core.db import SessionLocal
     from app.modules.integrations_cv.service import close_pending_days
+    from app.modules.notifications.scans import run_all
 
     with SessionLocal() as db:
-        return close_pending_days(db)
+        closed = close_pending_days(db)
+    with SessionLocal() as db:
+        made = sum(run_all(db).model_dump().values())
+    return closed, made
 
 
-async def _close_day_loop(every_seconds: int) -> None:
-    """Catch-up on startup, then periodically close finished CV attendance days."""
+async def _jobs_loop(every_seconds: int) -> None:
+    """Catch-up on startup, then periodically: close finished CV attendance days (BR-ATT-5)
+    and run the notification scans (NTF-01). Every job is idempotent."""
     while True:
         try:
-            closed = await asyncio.to_thread(_close_days_once)
-            if closed:
-                log.info("cv end-of-day: closed %s project-day(s)", closed)
+            closed, made = await asyncio.to_thread(_jobs_once)
+            if closed or made:
+                log.info("jobs: closed %s project-day(s), %s notification(s)", closed, made)
         except Exception:
-            log.exception("cv end-of-day job failed")
+            log.exception("background jobs failed")
         await asyncio.sleep(every_seconds)
 
 
@@ -112,6 +120,9 @@ def create_app() -> FastAPI:
         cv_router,
         cv_admin_router,
         jobs_router,
+        notifications_router,
+        reports_router,
+        notifications_jobs_router,
     ):
         app.include_router(router, prefix=settings.api_prefix)
 
