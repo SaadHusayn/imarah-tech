@@ -50,4 +50,4 @@ Hardened app, demo dataset in one command, rehearsable script, offline fallback,
 | Performance (200 workers) | load 0.10 s · save 0.29 s · R1 0.16 s |
 | `seed_demo` on a fresh DB | all steps ✓; 19 unread alerts for admin; labour Rs 161,200 from the finalized run; Tower A 27 % of budget; CV rows with *short hours* / *missing exit* flags; contractor sees 13 workers / Rs 3.9 M due; viewer sees no money |
 | Backup → restore round trip | OK; second restore refused (non-empty target) |
-| Docker images | see below |
+| Docker images | web ✓; API ✓ with pinned constraints + pip timeout/retries (an earlier build hung for hours on a dropped connection). Fresh container on an empty DB: 6 migrations at start, `/readyz` ready, `seed_demo` inside the container ✓, admin login 200, R9 PDF 200 (WeasyPrint in the image) |
