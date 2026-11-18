@@ -52,3 +52,4 @@ build/
 
 # ---- Private / reference material (contains personal data) ----
 /reference/
+backups/

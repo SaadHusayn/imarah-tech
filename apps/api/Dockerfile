@@ -13,7 +13,7 @@ RUN apt-get update \
 WORKDIR /app
 
 COPY . .
-RUN pip install --upgrade pip && pip install .
+RUN pip install --upgrade pip && pip install -c constraints.txt .
 
 RUN useradd --create-home --uid 10001 app && chown -R app /app
 USER app

@@ -2,13 +2,14 @@ import hmac
 import uuid
 from datetime import date, datetime
 
-from fastapi import APIRouter, Depends, File, Form, Header, Query, Response, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Header, Query, Request, Response, UploadFile
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import Unauthorized
+from app.core.ratelimit import client_ip, limiter
 from app.core.storage import Storage, get_storage
 from app.modules.auth.deps import CurrentUser, require_org_user
 from app.modules.integrations_cv import service
@@ -32,8 +33,17 @@ Db = Depends(get_db)
 Store = Depends(get_storage)
 
 
-def current_device(x_api_key: str | None = Header(None), db: Session = Db) -> CvDevice:
-    return service.authenticate(db, x_api_key)
+def current_device(
+    request: Request, x_api_key: str | None = Header(None), db: Session = Db
+) -> CvDevice:
+    # Failed keys are limited per address; a valid device per key (NFR-04).
+    try:
+        device = service.authenticate(db, x_api_key)
+    except Unauthorized:
+        limiter.check(f"cv-auth-fail:ip:{client_ip(request)}", 30, 300)
+        raise
+    limiter.check(f"cv:device:{device.id}", 600, 60)
+    return device
 
 
 Device = Depends(current_device)

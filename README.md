@@ -11,9 +11,10 @@ imarah-tech/
 ├── apps/
 │   ├── api/        # FastAPI + PostgreSQL (modular monolith)
 │   └── web/        # Next.js + TypeScript PWA
-├── services/cv/    # CV service — attendance + safety gear (Ayaan), not in repo yet
+├── services/
+│   └── cv-station/ # local face-attendance station around Ayaan's model (git submodule)
 ├── docs/           # requirements, decisions, design, phases, CV spec + fixtures
-├── infra/          # Postgres init (extensions, test DB)
+├── infra/          # Postgres init, backup/restore scripts, Render blueprint
 ├── docker-compose.yml
 └── Makefile
 ```
@@ -30,11 +31,21 @@ make api          # API on http://localhost:8000  (docs: /docs)
 make web          # web on http://localhost:3000  (in another terminal)
 ```
 
-Open http://localhost:3000/signup and register a company.
+Open http://localhost:3000/signup and register a company — or load the demo organisation:
 
-Other commands: `make test`, `make lint`, `make gen-api` (regenerate TS types after API changes), `make mock-cv` (mock CV backend on :8100 — see [docs/cv-fixtures](docs/cv-fixtures/README.md)), `make superadmin`, `make help`.
+```bash
+make seed-demo    # "Demo Builders": 6 logins (printed), 2 projects, 40 workers, 14 days of data
+```
 
-Everything in containers: `docker compose --profile full up --build`.
+Face attendance on this laptop: `make station-setup` once, then `make station` and open http://localhost:3000/station (see [docs/cv-station.md](docs/cv-station.md)).
+
+Other commands: `make test`, `make lint`, `make backup` / `make restore f=…` (database dumps), `make gen-api` (regenerate TS types after API changes), `make mock-cv` (mock CV backend on :8100 — see [docs/cv-fixtures](docs/cv-fixtures/README.md)), `make superadmin`, `make help`.
+
+Everything in containers (offline demo fallback): `make demo-up`, then `docker compose exec api python -m scripts.seed_demo`.
+
+## Deployment
+
+Not deployed yet. The plan — Vercel (web) + Render (API) + Supabase (Postgres + storage), env vars, cron jobs, free-tier limits, backups — is in [docs/deployment.md](docs/deployment.md). Demo flow: [docs/demo-script.md](docs/demo-script.md).
 
 ## Documentation
 

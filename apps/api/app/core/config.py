@@ -49,8 +49,10 @@ class Settings(BaseSettings):
     image_max_dimension: int = 1600
     thumbnail_dimension: int = 320
 
-    # Jobs
-    jobs_enabled: bool = False
+    # Abuse protection (in-process limiter, see app/core/ratelimit.py)
+    rate_limit_enabled: bool = True
+
+    # Jobs (cron endpoints /internal/jobs/*)
     internal_jobs_secret: str = _INSECURE_DEFAULT
 
     # Seed

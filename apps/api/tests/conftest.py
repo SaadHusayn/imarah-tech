@@ -16,6 +16,7 @@ TEST_DATABASE_URL = os.environ.get(
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ["ENVIRONMENT"] = "test"
 os.environ.setdefault("JWT_SECRET", "test-secret-at-least-32-bytes-long!!")
+os.environ["RATE_LIMIT_ENABLED"] = "false"  # tests that need it switch it on explicitly
 
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402

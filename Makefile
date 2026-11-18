@@ -5,10 +5,10 @@ PY  := $(API)/.venv/bin/python
 ST  := services/cv-station
 
 .PHONY: help infra infra-down setup api web migrate migration test lint gen-api mock-cv superadmin \
-	station-setup station dummy-ppe
+	station-setup station dummy-ppe seed-demo backup restore demo-up demo-down
 
 help:
-	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-12s %s\n",$$1,$$2}'
+	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-14s %s\n",$$1,$$2}'
 
 infra: ## Start Postgres + S3 storage (RustFS)
 	docker compose up -d postgres storage
@@ -17,7 +17,7 @@ infra-down: ## Stop infra containers
 	docker compose down
 
 setup: ## Create venv, install API + web deps, copy env files
-	cd $(API) && python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+	cd $(API) && python3 -m venv .venv && .venv/bin/pip install -c constraints.txt -e ".[dev]"
 	[ -f $(API)/.env ] || cp $(API)/.env.example $(API)/.env
 	cd $(WEB) && npm install
 	[ -f $(WEB)/.env.local ] || cp $(WEB)/.env.example $(WEB)/.env.local
@@ -66,3 +66,18 @@ station: ## Run the CV attendance station on :8200 (open http://localhost:3000/s
 
 dummy-ppe: ## Send dummy PPE violations through the real API: make dummy-ppe n=10
 	cd $(ST) && .venv/bin/python -m scripts.dummy_ppe --count $(or $(n),5)
+
+seed-demo: ## Seed the demo org "Demo Builders" (logins printed): make seed-demo [suffix=2]
+	cd $(API) && .venv/bin/python -m scripts.seed_demo $(if $(suffix),--suffix $(suffix),)
+
+backup: ## pg_dump the database to backups/ (DATABASE_URL=… for hosted; use the direct URL)
+	infra/scripts/backup.sh
+
+restore: ## Restore a dump into an EMPTY database: make restore f=backups/imarah-….dump
+	infra/scripts/restore.sh $(f)
+
+demo-up: ## Local fallback: whole stack in Docker (db, storage, api, web) on :3000
+	docker compose --profile full up -d --build
+
+demo-down: ## Stop the local fallback stack (data volumes kept)
+	docker compose --profile full down

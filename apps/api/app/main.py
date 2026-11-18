@@ -51,8 +51,10 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         task.cancel()
 
 
-def _jobs_once() -> tuple[int, int]:
+def _jobs_once() -> tuple[int, int, int]:
     from app.core.db import SessionLocal
+    from app.core.storage import get_storage
+    from app.modules.files.retention import purge_expired_snapshots
     from app.modules.integrations_cv.service import close_pending_days
     from app.modules.notifications.scans import run_all
 
@@ -60,17 +62,25 @@ def _jobs_once() -> tuple[int, int]:
         closed = close_pending_days(db)
     with SessionLocal() as db:
         made = sum(run_all(db).model_dump().values())
-    return closed, made
+    with SessionLocal() as db:
+        purged = purge_expired_snapshots(db, get_storage())
+    return closed, made, purged
 
 
 async def _jobs_loop(every_seconds: int) -> None:
-    """Catch-up on startup, then periodically: close finished CV attendance days (BR-ATT-5)
-    and run the notification scans (NTF-01). Every job is idempotent."""
+    """Catch-up on startup, then periodically: close finished CV attendance days (BR-ATT-5),
+    run the notification scans (NTF-01) and purge expired CV snapshots (NFR-05).
+    Every job is idempotent."""
     while True:
         try:
-            closed, made = await asyncio.to_thread(_jobs_once)
-            if closed or made:
-                log.info("jobs: closed %s project-day(s), %s notification(s)", closed, made)
+            closed, made, purged = await asyncio.to_thread(_jobs_once)
+            if closed or made or purged:
+                log.info(
+                    "jobs: closed %s project-day(s), %s notification(s), %s snapshot(s) purged",
+                    closed,
+                    made,
+                    purged,
+                )
         except Exception:
             log.exception("background jobs failed")
         await asyncio.sleep(every_seconds)
@@ -84,13 +94,14 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version="0.1.0",
-        openapi_url=f"{settings.api_prefix}/openapi.json",
-        docs_url="/docs",
+        # Interactive docs only outside production (smaller attack surface).
+        openapi_url=None if settings.is_production else f"{settings.api_prefix}/openapi.json",
+        docs_url=None if settings.is_production else "/docs",
         redoc_url=None,
         lifespan=lifespan,
     )
 
-    app.add_middleware(SecurityHeadersMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
     app.add_middleware(RequestContextMiddleware)
     if settings.cors_origins:
         app.add_middleware(
