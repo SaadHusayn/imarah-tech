@@ -1,4 +1,15 @@
-import { Boxes, Building, Building2, HardHat, Handshake, LayoutDashboard, ShieldCheck, Users, type LucideIcon } from "lucide-react";
+import {
+  Boxes,
+  Building,
+  Building2,
+  HardHat,
+  Handshake,
+  LayoutDashboard,
+  MonitorSmartphone,
+  ShieldCheck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { Role } from "@/lib/auth/store";
 
@@ -18,7 +29,12 @@ export const NAV: NavSection[] = [
       { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
       { href: "/projects", label: "Projects", icon: Building },
       { href: "/workers", label: "Workers", icon: HardHat },
-      { href: "/contractors", label: "Contractors", icon: Handshake, roles: ["org_admin", "site_manager", "contractor"] },
+      {
+        href: "/contractors",
+        label: "Contractors",
+        icon: Handshake,
+        roles: ["org_admin", "site_manager", "contractor"],
+      },
       { href: "/materials", label: "Materials", icon: Boxes },
       { href: "/insurance", label: "Insurance", icon: ShieldCheck },
     ],
@@ -26,8 +42,23 @@ export const NAV: NavSection[] = [
   {
     title: "Settings",
     items: [
-      { href: "/settings/organization", label: "Organization", icon: Building2 },
-      { href: "/settings/users", label: "Users", icon: Users, roles: ["org_admin"] },
+      {
+        href: "/settings/organization",
+        label: "Organization",
+        icon: Building2,
+      },
+      {
+        href: "/settings/users",
+        label: "Users",
+        icon: Users,
+        roles: ["org_admin"],
+      },
+      {
+        href: "/settings/cv-devices",
+        label: "CV devices",
+        icon: MonitorSmartphone,
+        roles: ["org_admin"],
+      },
     ],
   },
 ];

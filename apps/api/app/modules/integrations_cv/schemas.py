@@ -35,6 +35,11 @@ class _In(BaseModel):
 # ---- §6.2 config -----------------------------------------------------------
 class CvProjectSettings(BaseModel):
     match_threshold: Decimal
+    unknown_threshold: Decimal = Decimal("0.25")
+    margin: Decimal = Decimal("0.10")
+    confirm_frames: int = 3
+    confirm_window_seconds: int = 5
+    repeat_cooldown_seconds: int = 30
     confirm_seconds: int
     cooldown_minutes: int
     min_face_px: int
@@ -112,6 +117,9 @@ class AttendanceEvent(_In):
     id_confidence: float = Field(ge=0, le=1)
     liveness: Liveness
     seen_at: AwareDatetime
+    # v1.1 (additive): set when the station has an entry/exit toggle (Ayaan's sessions).
+    # null = old rule: first sighting of the day = check-in, last = check-out.
+    direction: Literal["entry", "exit"] | None = None
 
 
 class AttendanceEventsIn(_In):
@@ -165,3 +173,76 @@ class SafetyEventOut(BaseModel):
 
 
 MAX_SNAPSHOT_BYTES = 1024 * 1024  # spec §4.3 S9
+
+
+# ---- admin side (web app, user auth) ----------------------------------------------
+class DeviceCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=1, max_length=100)
+    project_ids: list[uuid.UUID] = Field(min_length=1, max_length=50)
+
+
+class DeviceUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = Field(None, min_length=1, max_length=100)
+    project_ids: list[uuid.UUID] | None = Field(None, min_length=1, max_length=50)
+    is_active: bool | None = None
+
+
+class CameraOut(BaseModel):
+    camera_id: str
+    role: CameraRole
+    online: bool
+    fps: float
+    error: str | None
+    last_seen_at: datetime
+
+
+class DeviceOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    key_prefix: str
+    is_active: bool
+    project_ids: list[uuid.UUID]
+    last_seen_at: datetime | None
+    online: bool
+    service_version: str | None
+    enrolled: int | None
+    outbox_pending: int | None
+    cameras: list[CameraOut]
+    created_at: datetime
+
+
+class DeviceCreated(BaseModel):
+    device: DeviceOut
+    api_key: str = Field(description="Shown once. Store it in the CV station's .env")
+
+
+class EnrollmentFailureOut(BaseModel):
+    worker_id: uuid.UUID
+    full_name: str
+    reason: str
+    reported_at: datetime
+
+
+class CvStatusOut(BaseModel):
+    project_id: uuid.UUID
+    cv_enabled: bool
+    devices: int
+    cameras: list[CameraOut]
+    enrollment_failures: list[EnrollmentFailureOut]
+
+
+class SightingOut(BaseModel):
+    id: uuid.UUID
+    worker_id: uuid.UUID
+    full_name: str
+    camera_id: str
+    seen_at: datetime
+    direction: Literal["entry", "exit"] | None
+    id_confidence: Decimal
+    liveness: Liveness
+    applied: bool
+    note: str | None

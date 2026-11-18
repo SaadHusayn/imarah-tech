@@ -223,3 +223,19 @@ export const INCIDENT_STATUS = {
   investigating: "Investigating",
   closed: "Closed",
 } as const;
+
+export const ATTENDANCE_FLAG: Record<string, string> = {
+  low_confidence: "Low match score",
+  single_sighting: "Seen once only",
+  liveness_failed: "Liveness failed",
+  missing_exit: "No check-out scan",
+  missing_entry: "No check-in scan",
+  short_hours: "Short hours",
+};
+
+export const SIGHTING_NOTE: Record<string, string> = {
+  low_confidence: "Not applied — score below threshold",
+  liveness_failed: "Not applied — liveness failed",
+  manual_record_exists: "Not applied — manager already marked this day",
+  payroll_locked: "Not applied — payroll finalized",
+};

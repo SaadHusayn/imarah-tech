@@ -11,6 +11,8 @@ class Settings(BaseSettings):
 
     app_name: str = "Imarah.Tech API"
     environment: str = "local"  # local | test | production
+    # In-process end-of-day job for CV attendance (BR-ATT-5); 0 disables (use cron instead).
+    cv_close_day_interval_minutes: int = 15
     log_level: str = "INFO"
     api_prefix: str = "/api/v1"
 

@@ -7,6 +7,14 @@ from app.modules.auth.models import RefreshToken
 from app.modules.contractors.models import Contract, Contractor, ContractorPayment
 from app.modules.files.models import StoredFile
 from app.modules.insurance.models import InsurancePolicy, InsurancePolicyWorker
+from app.modules.integrations_cv.models import (
+    CvCamera,
+    CvClosedDay,
+    CvDevice,
+    CvDeviceProject,
+    CvEnrollmentFailure,
+    CvSighting,
+)
 from app.modules.materials.models import (
     Material,
     MaterialTransaction,
@@ -42,6 +50,12 @@ __all__ = [
     "Contract",
     "Contractor",
     "ContractorPayment",
+    "CvCamera",
+    "CvClosedDay",
+    "CvDevice",
+    "CvDeviceProject",
+    "CvEnrollmentFailure",
+    "CvSighting",
     "DailyReport",
     "DprIssue",
     "DprPhoto",

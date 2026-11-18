@@ -1,0 +1,3 @@
+[submodule "services/cv-station/vendor/face-attendance"]
+	path = services/cv-station/vendor/face-attendance
+	url = https://github.com/ayanmoeen321-gif/face-attendance.git

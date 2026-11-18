@@ -1,0 +1,13 @@
+# Ayaan's face-attendance pins (vendor/face-attendance/requirements.txt), runtime subset
+numpy==2.5.4
+onnxruntime==1.31.0
+insightface==2.1
+opencv-python-headless==4.14.0.94
+pillow==13.0.0
+# station service
+fastapi==0.163.1
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+httpx==0.28.1
+pydantic==2.14.3
+pydantic-settings==2.16.3

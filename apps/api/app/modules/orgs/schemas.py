@@ -10,11 +10,25 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 class CvSettings(BaseModel):
     """Defaults pushed to CV devices via /integrations/cv/config (cv-spec §6.2)."""
 
-    match_threshold: Decimal = Field(Decimal("0.80"), ge=0, le=1)
+    # Recognition (cosine similarity of the face model, buffalo_l). Placeholders until
+    # Ayaan's own-footage calibration (his specs.md §5d/5e): match 0.4, unknown 0.2, margin 0.1.
+    match_threshold: Decimal = Field(Decimal("0.45"), ge=0, le=1)
+    unknown_threshold: Decimal = Field(Decimal("0.25"), ge=0, le=1)
+    margin: Decimal = Field(Decimal("0.10"), ge=0, le=1)
+    confirm_frames: int = Field(3, ge=1, le=20)
+    confirm_window_seconds: int = Field(5, ge=1, le=60)
+    repeat_cooldown_seconds: int = Field(30, ge=0, le=3600)
+    # Safety pipeline
     confirm_seconds: int = Field(5, ge=1, le=120)
     cooldown_minutes: int = Field(10, ge=1, le=240)
     min_face_px: int = Field(40, ge=10, le=500)
     attendance_throttle_seconds: int = Field(60, ge=5, le=3600)
+
+    @model_validator(mode="after")
+    def check_thresholds(self) -> "CvSettings":
+        if self.unknown_threshold > self.match_threshold:
+            raise ValueError("unknown_threshold must not exceed match_threshold")
+        return self
 
 
 class OrgSettings(BaseModel):

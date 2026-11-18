@@ -292,7 +292,7 @@ erDiagram
 | overtime_hours | numeric(4,1) NOT NULL DEFAULT 0 | ≥ 0 |
 | source | text NOT NULL | `manual`, `cv` |
 | cv_confidence | numeric(4,3) NULL | max confidence of the day |
-| flags | text[] NOT NULL DEFAULT '{}' | `low_confidence`, `single_sighting`, `liveness_failed` |
+| flags | text[] NOT NULL DEFAULT '{}' | `low_confidence`, `single_sighting`, `liveness_failed`, `missing_exit`, `missing_entry`, `short_hours` |
 | notes | text NULL | |
 | locked_by_run_id | uuid NULL → payroll_runs | Non-null ⇒ read-only (BR-ATT-7) |
 
@@ -308,8 +308,11 @@ Index: (organization_id, project_id, work_date).
 | seen_at | timestamptz NOT NULL | |
 | id_confidence | numeric(4,3) | |
 | liveness | text | `passed`, `failed`, `not_checked` |
-| accepted | bool NOT NULL | Passed BR-ATT-3 checks |
-| reject_reason | text NULL | |
+| direction | text NULL | `entry`, `exit` (v1.1) |
+| applied | bool NOT NULL | Folded into the attendance record |
+| note | text NULL | Why not applied: `low_confidence`, `liveness_failed`, `manual_record_exists`, `payroll_locked` |
+
+Rejected events (not assigned, unknown worker, bad time) are answered `rejected` and not stored.
 | received_at | timestamptz DEFAULT now() | |
 
 Index: (project_id, worker_id, seen_at).
@@ -507,7 +510,8 @@ Index: (project_id, detected_at), (worker_id).
 
 **cv_device_projects** [T] — (device_id, project_id) PK.
 **cv_cameras** [T] — device_id, camera_id (UNIQUE per device), role (`attendance`/`safety`), status, fps, last_seen_at, error.
-**cv_enrollment_failures** [T] — (device_id, worker_id) PK, reason, reported_at (latest only; cleared when photo changes).
+**cv_enrollment_failures** [T] — (device_id, worker_id) PK, reason, reported_at (replaced by every heartbeat).
+**cv_closed_days** [T] — (project_id, work_date) PK, closed_at. End-of-day job ran (idempotency, D-051).
 
 ---
 

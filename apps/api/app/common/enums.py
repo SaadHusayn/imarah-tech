@@ -138,6 +138,9 @@ class AttendanceFlag(StrEnum):
     LOW_CONFIDENCE = "low_confidence"
     SINGLE_SIGHTING = "single_sighting"
     LIVENESS_FAILED = "liveness_failed"
+    MISSING_EXIT = "missing_exit"
+    MISSING_ENTRY = "missing_entry"
+    SHORT_HOURS = "short_hours"
 
 
 class PayrollScope(StrEnum):
