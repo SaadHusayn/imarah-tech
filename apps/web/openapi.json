@@ -4928,6 +4928,272 @@
         }
       }
     },
+    "/api/v1/projects/{project_id}/materials-camera": {
+      "get": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "Camera View",
+        "operationId": "camera_view_api_v1_projects__project_id__materials_camera_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CameraView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/material-suggestions": {
+      "get": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "List Suggestions",
+        "operationId": "list_suggestions_api_v1_projects__project_id__material_suggestions_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "confirmed",
+                    "dismissed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_SuggestionOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/material-suggestions/{suggestion_id}/confirm": {
+      "post": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "Confirm Suggestion",
+        "operationId": "confirm_suggestion_api_v1_projects__project_id__material_suggestions__suggestion_id__confirm_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "suggestion_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Suggestion Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestionConfirm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/material-suggestions/{suggestion_id}/dismiss": {
+      "post": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "Dismiss Suggestion",
+        "operationId": "dismiss_suggestion_api_v1_projects__project_id__material_suggestions__suggestion_id__dismiss_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "suggestion_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Suggestion Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/insurance-policies": {
       "get": {
         "tags": [
@@ -7194,6 +7460,221 @@
         }
       }
     },
+    "/api/v1/integrations/cv/projects/{project_id}/material-zones": {
+      "get": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Material Zones",
+        "operationId": "cv_material_zones_api_v1_integrations_cv_projects__project_id__material_zones_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "camera_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "title": "Camera Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MaterialZoneOut"
+                  },
+                  "title": "Response Cv Material Zones Api V1 Integrations Cv Projects  Project Id  Material Zones Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Put Material Zones",
+        "operationId": "cv_put_material_zones_api_v1_integrations_cv_projects__project_id__material_zones_put",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "camera_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "title": "Camera Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialZonesPut"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MaterialZoneOut"
+                  },
+                  "title": "Response Cv Put Material Zones Api V1 Integrations Cv Projects  Project Id  Material Zones Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/cv/material-observations": {
+      "post": {
+        "tags": [
+          "cv-integration"
+        ],
+        "summary": "Cv Material Observation",
+        "operationId": "cv_material_observation_api_v1_integrations_cv_material_observations_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_cv_material_observation_api_v1_integrations_cv_material_observations_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialObservationOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/cv-devices": {
       "get": {
         "tags": [
@@ -9009,6 +9490,31 @@
         ],
         "title": "Body_add_progress_photo_api_v1_progress_updates__update_id__photos_post"
       },
+      "Body_cv_material_observation_api_v1_integrations_cv_material_observations_post": {
+        "properties": {
+          "event": {
+            "type": "string",
+            "title": "Event"
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event"
+        ],
+        "title": "Body_cv_material_observation_api_v1_integrations_cv_material_observations_post"
+      },
       "Body_cv_safety_event_api_v1_integrations_cv_safety_events_post": {
         "properties": {
           "event": {
@@ -9124,6 +9630,90 @@
         ],
         "title": "Body_violation_snapshot_api_v1_violations__violation_id__snapshot_post"
       },
+      "CameraMaterialRow": {
+        "properties": {
+          "material_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Id"
+          },
+          "material_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaterialUnit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "camera_present": {
+            "type": "integer",
+            "title": "Camera Present"
+          },
+          "camera_used": {
+            "type": "integer",
+            "title": "Camera Used"
+          },
+          "camera_qty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Camera Qty",
+            "description": "present items x units per item"
+          },
+          "ledger_balance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ledger Balance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "material_id",
+          "material_name",
+          "label",
+          "unit",
+          "camera_present",
+          "camera_used",
+          "camera_qty",
+          "ledger_balance"
+        ],
+        "title": "CameraMaterialRow"
+      },
       "CameraOut": {
         "properties": {
           "camera_id": {
@@ -9134,7 +9724,8 @@
             "type": "string",
             "enum": [
               "attendance",
-              "safety"
+              "safety",
+              "materials"
             ],
             "title": "Role"
           },
@@ -9173,6 +9764,140 @@
           "last_seen_at"
         ],
         "title": "CameraOut"
+      },
+      "CameraView": {
+        "properties": {
+          "cameras": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cameras"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "snapshot_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Url"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/CameraMaterialRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/CameraZoneRow"
+            },
+            "type": "array",
+            "title": "Zones"
+          },
+          "pending_suggestions": {
+            "type": "integer",
+            "title": "Pending Suggestions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cameras",
+          "observed_at",
+          "snapshot_url",
+          "rows",
+          "zones",
+          "pending_suggestions"
+        ],
+        "title": "CameraView"
+      },
+      "CameraZoneRow": {
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "title": "Camera Id"
+          },
+          "zone_key": {
+            "type": "string",
+            "title": "Zone Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "material_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Name"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "sees": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sees"
+          },
+          "status_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "camera_id",
+          "zone_key",
+          "name",
+          "material_name",
+          "status",
+          "sees",
+          "status_at"
+        ],
+        "title": "CameraZoneRow"
       },
       "ChangePasswordIn": {
         "properties": {
@@ -10038,6 +10763,48 @@
         ],
         "title": "CvConfigOut"
       },
+      "CvMaterialRef": {
+        "properties": {
+          "material_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Material Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "cv_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Label"
+          },
+          "units_per_item": {
+            "type": "string",
+            "title": "Units Per Item"
+          }
+        },
+        "type": "object",
+        "required": [
+          "material_id",
+          "name",
+          "unit",
+          "cv_label",
+          "units_per_item"
+        ],
+        "title": "CvMaterialRef",
+        "description": "v1.2: catalogue materials the materials camera can map detections to (D-063)."
+      },
       "CvProjectConfig": {
         "properties": {
           "project_id": {
@@ -10070,6 +10837,13 @@
           },
           "settings": {
             "$ref": "#/components/schemas/CvProjectSettings"
+          },
+          "materials": {
+            "items": {
+              "$ref": "#/components/schemas/CvMaterialRef"
+            },
+            "type": "array",
+            "title": "Materials"
           }
         },
         "type": "object",
@@ -11131,7 +11905,8 @@
             "type": "string",
             "enum": [
               "attendance",
-              "safety"
+              "safety",
+              "materials"
             ],
             "title": "Role"
           },
@@ -12257,6 +13032,34 @@
               }
             ],
             "title": "Reorder Level"
+          },
+          "cv_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Label",
+            "description": "Materials camera label, e.g. 'cement bags'"
+          },
+          "cv_units_per_item": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Units Per Item"
           }
         },
         "additionalProperties": false,
@@ -12267,6 +13070,34 @@
           "unit"
         ],
         "title": "MaterialCreate"
+      },
+      "MaterialObservationOut": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "duplicate"
+            ],
+            "title": "Status"
+          },
+          "suggestions": {
+            "type": "integer",
+            "title": "Suggestions",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "title": "MaterialObservationOut"
       },
       "MaterialOut": {
         "properties": {
@@ -12306,6 +13137,21 @@
               }
             ],
             "title": "Reorder Level"
+          },
+          "cv_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Label"
+          },
+          "cv_units_per_item": {
+            "type": "string",
+            "title": "Cv Units Per Item"
           }
         },
         "type": "object",
@@ -12315,7 +13161,9 @@
           "category",
           "unit",
           "default_unit_price",
-          "reorder_level"
+          "reorder_level",
+          "cv_label",
+          "cv_units_per_item"
         ],
         "title": "MaterialOut"
       },
@@ -12409,6 +13257,34 @@
               }
             ],
             "title": "Reorder Level"
+          },
+          "cv_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Label",
+            "description": "Materials camera label, e.g. 'cement bags'"
+          },
+          "cv_units_per_item": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Units Per Item"
           }
         },
         "additionalProperties": false,
@@ -12442,6 +13318,161 @@
           "quantity"
         ],
         "title": "MaterialUsed"
+      },
+      "MaterialZone": {
+        "properties": {
+          "zone_key": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Zone Key"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "box": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Box",
+            "description": "x1, y1, x2, y2 as 0-1"
+          },
+          "material_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "zone_key",
+          "name",
+          "box"
+        ],
+        "title": "MaterialZone"
+      },
+      "MaterialZoneOut": {
+        "properties": {
+          "zone_key": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Zone Key"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "box": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Box",
+            "description": "x1, y1, x2, y2 as 0-1"
+          },
+          "material_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Id"
+          },
+          "material_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Name"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "sees": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sees"
+          },
+          "status_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "zone_key",
+          "name",
+          "box"
+        ],
+        "title": "MaterialZoneOut"
+      },
+      "MaterialZonesPut": {
+        "properties": {
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/MaterialZone"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Zones"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "zones"
+        ],
+        "title": "MaterialZonesPut"
       },
       "MaterialsReport": {
         "properties": {
@@ -13236,7 +14267,8 @@
           "new_violation",
           "overdue_task",
           "missing_dpr",
-          "camera_offline"
+          "camera_offline",
+          "material_suggestion"
         ],
         "title": "NotificationType"
       },
@@ -13717,6 +14749,37 @@
           "page_size"
         ],
         "title": "Page[ProjectOut]"
+      },
+      "Page_SuggestionOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestionOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[SuggestionOut]"
       },
       "Page_SupplierOut_": {
         "properties": {
@@ -16961,6 +18024,220 @@
           "rows"
         ],
         "title": "StockView"
+      },
+      "SuggestionConfirm": {
+        "properties": {
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "txn_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Txn Date"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quantity",
+          "txn_date"
+        ],
+        "title": "SuggestionConfirm"
+      },
+      "SuggestionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "material_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Material Id"
+          },
+          "material_name": {
+            "type": "string",
+            "title": "Material Name"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/MaterialUnit"
+          },
+          "camera_id": {
+            "type": "string",
+            "title": "Camera Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "items",
+              "zone"
+            ],
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "zone_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Key"
+          },
+          "zone_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Name"
+          },
+          "items_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Items Count"
+          },
+          "suggested_qty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Qty"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "confirmed",
+              "dismissed"
+            ],
+            "title": "Status"
+          },
+          "decided_by_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By Name"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id"
+          },
+          "snapshot_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "material_id",
+          "material_name",
+          "unit",
+          "camera_id",
+          "kind",
+          "label",
+          "zone_key",
+          "zone_name",
+          "items_count",
+          "suggested_qty",
+          "observed_at",
+          "status",
+          "decided_by_name",
+          "decided_at",
+          "transaction_id",
+          "snapshot_url"
+        ],
+        "title": "SuggestionOut"
       },
       "SupplierCreate": {
         "properties": {

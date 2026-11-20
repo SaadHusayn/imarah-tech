@@ -9,12 +9,12 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 ViolationType = Literal["no_helmet", "no_vest", "no_boots", "no_gloves", "no_mask", "no_harness"]
 PpeItemCode = Literal["helmet", "vest", "boots", "gloves", "mask", "harness"]
 Liveness = Literal["passed", "failed", "not_checked"]
-CameraRole = Literal["attendance", "safety"]
+CameraRole = Literal["attendance", "safety", "materials"]
 EnrollmentFailureReason = Literal[
     "no_face_detected", "multiple_faces", "photo_download_failed", "low_quality"
 ]
@@ -46,12 +46,23 @@ class CvProjectSettings(BaseModel):
     attendance_throttle_seconds: int
 
 
+class CvMaterialRef(BaseModel):
+    """v1.2: catalogue materials the materials camera can map detections to (D-063)."""
+
+    material_id: uuid.UUID
+    name: str
+    unit: str
+    cv_label: str | None
+    units_per_item: Decimal
+
+
 class CvProjectConfig(BaseModel):
     project_id: uuid.UUID
     name: str
     timezone: str
     required_ppe: list[PpeItemCode]
     settings: CvProjectSettings
+    materials: list[CvMaterialRef] = Field(default_factory=list)
 
 
 class CvConfigOut(BaseModel):
@@ -173,6 +184,77 @@ class SafetyEventOut(BaseModel):
 
 
 MAX_SNAPSHOT_BYTES = 1024 * 1024  # spec §4.3 S9
+
+
+# ---- v1.2 materials camera (D-062, D-063) --------------------------------------------
+ZoneKey = Field(min_length=1, max_length=16, pattern=r"^[A-Za-z0-9_-]+$")
+
+
+class MaterialZone(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    zone_key: str = ZoneKey
+    name: str = Field(min_length=1, max_length=60)
+    box: list[float] = Field(min_length=4, max_length=4, description="x1, y1, x2, y2 as 0-1")
+    material_id: uuid.UUID | None = None
+
+    @model_validator(mode="after")
+    def box_valid(self) -> "MaterialZone":
+        x1, y1, x2, y2 = self.box
+        if not all(0 <= v <= 1 for v in self.box) or x2 <= x1 or y2 <= y1:
+            raise ValueError("box must be 0-1 fractions with x2 > x1 and y2 > y1")
+        return self
+
+
+class MaterialZoneOut(MaterialZone):
+    material_name: str | None = None
+    status: str | None = None
+    sees: str | None = None
+    status_at: datetime | None = None
+
+
+class MaterialZonesPut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    zones: list[MaterialZone] = Field(max_length=20)
+
+
+class ObservedCount(_In):
+    label: str = Field(min_length=1, max_length=60)
+    present: int = Field(ge=0)
+    used: int = Field(ge=0)
+
+
+class ObservedZone(_In):
+    zone_key: str = ZoneKey
+    sees: str = Field(max_length=60)
+    status: Literal["empty", "present", "used"]
+    label: str | None = Field(None, max_length=60)
+
+
+class UsedEntry(_In):
+    kind: Literal["items", "zone"]
+    label: str = Field(min_length=1, max_length=60)
+    count: int | None = Field(None, ge=1, le=10000)
+    zone_key: str | None = Field(None, max_length=16)
+    item_ids: list[int] = Field(default_factory=list, max_length=1000)
+
+
+class MaterialObservation(_In):
+    event_id: uuid.UUID
+    project_id: uuid.UUID
+    camera_id: str = Field(min_length=1, max_length=64)
+    observed_at: AwareDatetime
+    mode: Literal["accurate", "fast"]
+    counts: list[ObservedCount] = Field(default_factory=list, max_length=50)
+    zones: list[ObservedZone] = Field(default_factory=list, max_length=20)
+    used: list[UsedEntry] = Field(default_factory=list, max_length=50)
+
+
+class MaterialObservationOut(BaseModel):
+    event_id: uuid.UUID
+    status: Literal["accepted", "duplicate"]
+    suggestions: int = 0
 
 
 # ---- admin side (web app, user auth) ----------------------------------------------

@@ -11,8 +11,11 @@ imarah-tech/
 ├── apps/
 │   ├── api/        # FastAPI + PostgreSQL (modular monolith)
 │   └── web/        # Next.js + TypeScript PWA
+├── ml/
+│   ├── face-attendance/  # Ayaan — face recognition for attendance (InsightFace buffalo_l)
+│   └── site-monitoring/  # Hadi — safety gear (helmet/vest) + materials models
 ├── services/
-│   └── cv-station/ # local face-attendance station around Ayaan's model (git submodule)
+│   └── cv-station/ # local station on the site laptop: runs the ml/ models, talks to the API
 ├── docs/           # requirements, decisions, design, phases, CV spec + fixtures
 ├── infra/          # Postgres init, backup/restore scripts, Render blueprint
 ├── docker-compose.yml
@@ -37,7 +40,11 @@ Open http://localhost:3000/signup and register a company — or load the demo or
 make seed-demo    # "Demo Builders": 6 logins (printed), 2 projects, 40 workers, 14 days of data
 ```
 
-Face attendance on this laptop: `make station-setup` once, then `make station` and open http://localhost:3000/station (see [docs/cv-station.md](docs/cv-station.md)).
+Cameras on this laptop: `make station-setup` once, then `make station` and open one of
+http://localhost:3000/station/attendance · /station/safety · /station/materials
+(see [docs/cv-station.md](docs/cv-station.md) and [docs/cv-site-monitoring.md](docs/cv-site-monitoring.md)).
+
+One repo, three contributors (Saad, Ayaan, Hadi) — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Other commands: `make test`, `make lint`, `make backup` / `make restore f=…` (database dumps), `make gen-api` (regenerate TS types after API changes), `make mock-cv` (mock CV backend on :8100 — see [docs/cv-fixtures](docs/cv-fixtures/README.md)), `make superadmin`, `make help`.
 

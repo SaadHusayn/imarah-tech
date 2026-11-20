@@ -27,6 +27,7 @@ import {
   useSuppliers,
   useUploadTxnPhoto,
 } from "@/features/materials/api";
+import { CameraPanel } from "@/features/materials/camera-panel";
 import { useProjectOptions, useTasks } from "@/features/projects/api";
 import { ApiError, errorMessage } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth/store";
@@ -153,6 +154,8 @@ export function ProjectMaterials({ projectId }: { projectId: string }) {
         <Stat label="Materials tracked" value={String(stock.rows.length)} />
         <Stat label="Low stock" value={String(stock.low_stock_count)} warn={stock.low_stock_count > 0} />
       </div>
+
+      {canEdit ? <CameraPanel projectId={projectId} /> : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">Stock</h2>

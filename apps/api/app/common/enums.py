@@ -32,6 +32,7 @@ class NotificationType(StrEnum):
     OVERDUE_TASK = "overdue_task"
     MISSING_DPR = "missing_dpr"
     CAMERA_OFFLINE = "camera_offline"
+    MATERIAL_SUGGESTION = "material_suggestion"
 
 
 class ProjectStatus(StrEnum):

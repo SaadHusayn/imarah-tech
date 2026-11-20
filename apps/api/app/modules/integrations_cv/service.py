@@ -51,6 +51,7 @@ from app.modules.integrations_cv.schemas import (
     AttendanceEventsOut,
     CameraOut,
     CvConfigOut,
+    CvMaterialRef,
     CvProjectConfig,
     CvProjectSettings,
     CvStatusOut,
@@ -67,6 +68,7 @@ from app.modules.integrations_cv.schemas import (
     SafetyEventOut,
     SightingOut,
 )
+from app.modules.materials.models import Material
 from app.modules.notifications.service import notify_violation
 from app.modules.orgs.models import Organization
 from app.modules.orgs.schemas import OrgSettings
@@ -367,6 +369,22 @@ def config(db: Session, device: CvDevice) -> CvConfigOut:
         select(Project).where(Project.id.in_(_device_projects(db, device))).order_by(Project.name)
     )
     cv = settings.cv
+    materials = [
+        CvMaterialRef(
+            material_id=m.id,
+            name=m.name,
+            unit=m.unit,
+            cv_label=m.cv_label,
+            units_per_item=m.cv_units_per_item,
+        )
+        for m in db.scalars(
+            select(Material)
+            .where(
+                Material.organization_id == device.organization_id, Material.archived_at.is_(None)
+            )
+            .order_by(Material.name)
+        )
+    ]
     out = []
     for p in projects:
         ppe = sorted(
@@ -381,6 +399,7 @@ def config(db: Session, device: CvDevice) -> CvConfigOut:
                 timezone=org.timezone,
                 required_ppe=ppe,
                 settings=CvProjectSettings(**cv.model_dump()),
+                materials=materials,
             )
         )
     return CvConfigOut(

@@ -2,7 +2,7 @@
 
 **Goal:** Hadi's safety-gear and materials models run behind their own station pages on the laptop camera; safety violations reach the Safety tab for real (no more dummy), materials observations become **suggested consumptions** the site manager confirms. Ayaan's and Hadi's code move into this repo as normal folders — one repo, three contributors.
 
-**Target:** after Phase 7 · **Branch:** `feature/phase-8-site-monitoring` · **Depends on:** Phases 3, 4, 5 · **Status:** 📝 plan — awaiting sign-off
+**Target:** after Phase 7 · **Branch:** `feature/phase-8-site-monitoring` · **Depends on:** Phases 3, 4, 5 · **Status:** ✅ built (2026-11-20) on the branch, browser click-through by Saad pending
 
 **Source:** Hadi's repo `HadiAbbasIsDev/FYP-I` @ `8d6a5db` (explored 2026-11-20) · Ayaan's repo `face-attendance` @ `3e575af` (today a submodule).
 
@@ -17,6 +17,7 @@
 | D-064 | **Materials speed: Accurate / Fast toggle, default Accurate.** Accurate = trained YOLO + OWLv2 + CLIP (~8 s a frame on this laptop's CPU) with "Scan now"; Fast = trained YOLO + CLIP (~1 s). | Saad |
 | D-065 | **Safety rules stay as spec'd** (cv-spec §4.3): tracker per person, violation only after helmet/vest missing ≥ `confirm_seconds` (5), cooldown per track+type `cooldown_minutes` (10), only items in the project's required PPE that the model can see (helmet, vest), *too far* people never judged, face ID via Ayaan's engine on the person crop when face ≥ `min_face_px`, else anonymous; annotated snapshot. Sent through the existing `/safety-events` — no backend contract change. | Claude (spec) |
 | D-066 | **Station keeps tracking state on disk** (SQLite, like Ayaan's sessions) — Hadi's in-memory sessions are lost on restart; ids and present/used survive a restart. | Claude |
+| D-067 | **Details settled in code** — see decision log. | Claude |
 
 ## Repo layout after this phase
 
@@ -33,49 +34,50 @@ Hadi's inference code (today inside his `app.py`) is split into an importable `s
 ## Tasks
 
 ### 0. Repo consolidation
-- [ ] Remove submodule `services/cv-station/vendor/face-attendance` (`.gitmodules`, git config, module dir); copy Ayaan's tree @ `3e575af` to `ml/face-attendance/`; `station/vendor.py` imports from there.
-- [ ] Copy Hadi's tree @ `8d6a5db` to `ml/site-monitoring/` **without** the proposal PDF; package the inference code; his `test_logic.py` runs in CI.
-- [ ] `CODEOWNERS`, `CONTRIBUTING.md` (branch → PR → CI, who owns what, how to run each part); README + `docs/cv-station.md` updated; `make` targets no longer mention submodules.
-- [ ] Model weights: Hadi's two used `.pt` files committed (22 + 19 MB, under GitHub's 100 MB limit); OWLv2/CLIP/buffalo_l still downloaded by `make station-setup` (not committed).
-- [ ] **Saad:** create the private GitHub repo, push, invite Ayaan + Hadi (we have no remote today).
+- [x] Submodule removed (`.gitmodules`, git config, module dir); Ayaan's tree @ `3e575af` → `ml/face-attendance/`; `station/vendor.py` imports from there. His suite runs from the new place (77 passed, 6 skipped).
+- [x] Hadi's tree @ `8d6a5db` → `ml/site-monitoring/` **without** the proposal PDF; inference split into the package `src/site_monitoring/` (`ppe.py`, `materials.py`, `logic.py`, `state.py`, `runtime.py`); his `app.py` test page uses it; `test_logic.py` runs in CI and `make test`.
+- [x] `.github/CODEOWNERS` (Ayaan, Hadi; Saad's line left for his GitHub name), `CONTRIBUTING.md`, `ml/README.md`; README, `docs/cv-station.md`, station README updated; `make station-setup` no longer touches submodules.
+- [x] Hadi's three `.pt` files committed (22 + 19 + 5 MB); OWLv2/CLIP/buffalo_l downloaded, not committed.
+- [ ] **Saad:** create the private GitHub repo, push, invite Ayaan + Hadi (no remote today).
 
 ### 1. Station — shared
-- [ ] Engines registry: `face` (existing), `ppe`, `materials` — lazy load, one inference at a time (lock), `/status` reports which are loaded + timing.
-- [ ] Deps: CPU torch/torchvision, ultralytics, transformers added to station requirements + constraints (pinned); `make station-setup` installs the CPU wheels.
-- [ ] Contract v1.2 (additive): camera role `materials`; heartbeat lists cameras per role.
+- [x] Model slots (`station/site_models.py`): load in a background thread on first use of a page, `/status` shows idle/loading/ready/error + accurate-mode state; attendance never imports torch.
+- [x] Deps: CPU torch 2.15 / torchvision 0.29 from the PyTorch CPU index, `requirements-site.txt` (pinned), ultralytics 8.4.216 with `--no-deps` (keeps the headless OpenCV Ayaan needs) — in `make station-setup`.
+- [x] Contract v1.2 (additive): camera role `materials`; heartbeat lists one camera per role once its page has been opened (`<id>`, `<id>-safety`, `<id>-materials`).
+- [x] Upload queue (`uploads.db`) for multipart events: stored first, retried with backoff, 4xx → rejected table, 7-day retention.
 
 ### 2. Safety station (`/station/safety`)
-- [ ] Station `POST /safety/frames` (~2 fps): PPE model + ultralytics ByteTrack ids → Hadi's `ppe_report` per person → per-track timers (confirm 5 s, cooldown 10 min, required PPE from config) → on confirm: face ID on the person crop (best frame), annotated snapshot (≤ 1280 px, ≤ 1 MB) → outbox → `/safety-events`.
-- [ ] Response for the page: people boxes (green ok / amber pending with countdown / red violation / grey too far), recent sent violations.
-- [ ] `dummy_ppe.py` kept for demos without a person, labelled DUMMY as today.
+- [x] `POST /safety/frames`: Hadi's PPE model → IoU tracker (own, 4 s memory — simpler to test than ultralytics' ByteTrack and enough at 2 fps) → per-track timers (confirm 5 s, cooldown 10 min, required PPE ∩ helmet/vest) → face ID on the person crop (Ayaan's engine, ≤ 10 tries, 1 s apart) → annotated snapshot → queue → `/safety-events`.
+- [x] Page: live boxes (green ok / amber pending with countdown / red violation / grey too far), tiles, required-PPE hint, list of sent violations.
+- [x] `dummy_ppe.py` kept.
 
 ### 3. Materials station (`/station/materials`)
-- [ ] Station `POST /materials/frames` (mode accurate/fast): Hadi's detectors + item/zone trackers with state in SQLite → diff vs last confirmed state → *used* events (per material, count) + current counts.
-- [ ] Zones: draw on the live picture, name, optional material; `GET/PUT` via station → backend (device key).
-- [ ] Observations sent on change (and at most every 5 min otherwise) through the outbox with a small annotated snapshot.
+- [x] `POST /materials/frames` (accurate/fast): Hadi's analyze with zones from the backend + labels from the catalogue; state in `materials.db`; used items grouped by label + last zone; emptied pile zones; reports on change / used / every 5 min, snapshot with used or every 15 min.
+- [x] Zones: drag on the live picture, name, material; `GET/PUT /materials/zones` → backend.
+- [x] Page: Accurate/Fast, auto-scan, Scan now, zone editor, item boxes with ids, counts, sent suggestions, "Start a fresh count".
 
 ### 4. Backend
-- [ ] Migration `0007_site_monitoring`: `materials.cv_label`, `materials.cv_units_per_item`; `cv_material_zones` (project, camera_id, zone key, name, box fractions, material_id?); `cv_material_observations` (event_id unique, project, camera, observed_at, counts JSON, snapshot file); `material_suggestions` (project, material, qty suggested, items, zone, observation, status pending/confirmed/dismissed, decided_by/at, transaction_id).
-- [ ] Device-key endpoints: `GET/PUT /integrations/cv/projects/{pid}/material-zones?camera_id=`, `POST /integrations/cv/material-observations` (idempotent by event_id; maps labels → material by zone, else camera label; unknown labels stored, no suggestion). Config adds each project's materials with camera labels.
-- [ ] User endpoints: `GET /projects/{pid}/materials/camera` (latest camera count per material vs ledger balance, zones + states, last snapshot), `GET .../material-suggestions`, `POST .../{id}/confirm` (qty, date, task → consumption txn via the materials service), `POST .../{id}/dismiss`. OA/SM only; CT/VW 403.
-- [ ] Notifications: new suggestion → OA + project SMs (dedupe per suggestion); zone emptied (*used*).
+- [x] Migration `0007`: `materials.cv_label`, `materials.cv_units_per_item` (> 0, default 1); `cv_material_zones`; `cv_material_observations` (event_id unique); `material_suggestions`; camera role + notification type checks widened.
+- [x] Device-key endpoints: material zones GET/PUT, `POST /material-observations` (idempotent; zone material wins, else camera label; several → one with stock here; unlinked labels stored only); `/config` lists materials.
+- [x] User endpoints: `GET /projects/{pid}/materials-camera`, `GET …/material-suggestions`, `POST …/{id}/confirm` (→ `create_transaction(commit=False)` + suggestion in one commit; row locked), `POST …/{id}/dismiss`. OA/SM only.
+- [x] Notification `material_suggestion` → OA + project SMs (dedupe per suggestion). Zone-emptied notices come as suggestions (no separate type).
 
 ### 5. Web app
-- [ ] `/station` → tabs Attendance | Safety | Materials (shared camera, project picker, station status); `/station` redirects to `/station/attendance`.
-- [ ] Safety page: live overlay, pending countdown, sent-violation list with snapshot thumbs.
-- [ ] Materials page: zone drawing + material pick, Accurate/Fast, Scan now, item boxes with ids, per-material present/used counts.
-- [ ] Project → Materials: **Camera** card (camera vs ledger per material, last snapshot, zones) + **Suggestions** list (Confirm opens prefilled consumption form / Dismiss); material form gets *Camera label* + *Units per item*.
-- [ ] Settings → CV devices: cameras show their role.
+- [x] `/station` → `/station/attendance`; shared header with tabs Attendance | Safety gear | Materials.
+- [x] Safety page, materials page (above).
+- [x] Project → Materials: **Materials camera** card (suggestions with snapshot, Confirm dialog prefilled, Dismiss; camera count vs ledger; zone chips; latest snapshot). Catalogue form: *Camera label* (with suggestions) + *Units per camera item*; catalogue table shows the label.
+- [x] Settings → CV devices already lists cameras with their role; description updated.
 
 ### 6. Tests
-- [ ] Station: PPE track rules with a fake detector (confirm, cooldown, too far, required PPE filter, anonymous vs identified); materials diff → used events; state survives restart.
-- [ ] Hadi's `test_logic.py` in CI.
-- [ ] API: observation idempotency, label → material mapping (zone overrides label), confirm creates exactly one consumption + balance moves, dismiss, double confirm 409, roles (CT/VW 403), tenancy probes for zones/observations/suggestions.
-- [ ] Seed: camera labels on cement/bricks, one zone, one pending suggestion.
+- [x] Station (10): tracker ids/expiry; safety confirm 5 s + identification + cooldown + second item; gap resets timer, too-far never judged, anonymous; materials used items + emptied pile reported once, survives a restart, upload flush; endpoints + heartbeat roles.
+- [x] Hadi's `test_logic.py` in CI; Ayaan's suite via `make test`.
+- [x] API (6 new, `tests/test_materials_camera.py`): camera label normalisation + config; zones replace/validation/foreign material/other project; observation → 2 suggestions (zone + label), unlinked label ignored, duplicate, camera view, notifications, confirm moves ledger, double confirm 409, dismiss; negative-stock guard keeps it pending, roles (SM non-member 404, VW 403); bad window/project; tenant isolation (other org's key 403, user 404).
+- [x] Seed: camera labels on cement / bricks / rebar 12 mm, zone *Cement store* on Tower A, one pending suggestion (4 bags) with a DEMO snapshot.
 
 ### 7. Verify on this laptop
-- [ ] Measure: PPE fps, materials accurate/fast seconds per frame, RAM with all three models loaded (laptop has ~14 GB, ~3 GB free while dev stack runs).
-- [ ] Walk-through: helmet off for 5 s → violation with your name on the Safety tab + bell; place a cement bag in a zone → present, remove it → suggestion → confirm → ledger balance drops.
+- [x] Measured (below).
+- [x] E2E with the real models (`scratchpad/e2e_phase8.py`, second station on :8201 against the dev API).
+- [ ] Browser walk-through by Saad: helmet off 5 s in front of the laptop → Safety tab + bell; cement bag in a zone → remove → suggestion → confirm.
 
 ## Deliverables
 
@@ -91,3 +93,26 @@ RTSP/IP camera source in the station (per camera role + project) · materials "F
 - **Privacy:** Hadi's public repo contains the project proposal PDF (personal data) — ask him to remove it / make the repo private. Not copied here.
 - **Accuracy limits (Hadi's README):** hi-vis jackets often missed as vest → false "no vest"; head cut off by frame edge → "no helmet"; look-alike items can swap ids; scores from small web-photo sets, not site footage.
 - **RAM:** torch + CLIP + OWLv2 + insightface together may not fit next to the dev stack; one page at a time + lazy loading, unload materials models when idle if needed.
+
+## Verification log (2026-11-20)
+
+| Check | Result |
+|---|---|
+| `ruff` + `mypy` (API 107 files) · station ruff · eslint + tsc | clean |
+| API pytest | 146 passed (6 new in `test_materials_camera.py`) |
+| Station pytest · Ayaan's suite · Hadi's `test_logic.py` · web vitest | 10 passed · 77 passed, 6 skipped · ok · 13 passed |
+| `alembic upgrade → downgrade 0006 → upgrade`, `alembic check` | clean, no drift |
+| `next build` | OK (`/station`, `/station/attendance`, `/station/safety`, `/station/materials`) |
+| `seed_demo` into a scratch DB | OK; 1 pending suggestion (4 bags), 2 suggestion notifications |
+| E2E real models: safety on InsightFace's group photo (3 people, no helmets/vests) | 3 violations after 5 s, one named via face ID, snapshots stored, worker linked |
+| E2E real models: materials, zone tied to OPC Cement, 2 bags → empty floor | present → used after 2 accurate scans; suggestion 2 bags; confirm → ledger 10 → 8; zone *used*; bell has both types; device shows 3 camera roles |
+
+**Speed / memory on this laptop (CPU, 12 threads, no GPU):**
+
+| | |
+|---|---|
+| PPE model load · per frame | 2.0 s · 0.12–0.16 s; with face ID while someone is missing gear ~1.2 s for 3 people (face search ≤ 1/s per person) |
+| Materials load YOLO + CLIP · OWLv2 (first run incl. download) | 96 s · 193 s (cached afterwards) |
+| Materials per frame accurate · fast | 5.3–6.2 s · 0.3–0.4 s (Hadi's estimate for CPU was 8.3 s / —) |
+| Fast mode on close-up cement bags | misses them (0 found vs 1–2 in accurate) — as Hadi's README says |
+| Station RSS, face + PPE + materials all loaded | 2.3 GB |

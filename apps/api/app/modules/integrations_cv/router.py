@@ -12,7 +12,7 @@ from app.core.errors import Unauthorized
 from app.core.ratelimit import client_ip, limiter
 from app.core.storage import Storage, get_storage
 from app.modules.auth.deps import CurrentUser, require_org_user
-from app.modules.integrations_cv import service
+from app.modules.integrations_cv import materials_cam, service
 from app.modules.integrations_cv.models import CvDevice
 from app.modules.integrations_cv.schemas import (
     AttendanceEventsIn,
@@ -25,6 +25,9 @@ from app.modules.integrations_cv.schemas import (
     DeviceOut,
     DeviceUpdate,
     HeartbeatIn,
+    MaterialObservationOut,
+    MaterialZoneOut,
+    MaterialZonesPut,
     SafetyEventOut,
     SightingOut,
 )
@@ -98,6 +101,39 @@ def cv_safety_event(
     storage: Storage = Store,
 ) -> JSONResponse:
     out, created = service.safety_event(db, storage, device, event, snapshot, face_crop)
+    return JSONResponse(out.model_dump(mode="json"), status_code=201 if created else 200)
+
+
+@cv_router.get("/projects/{project_id}/material-zones", response_model=list[MaterialZoneOut])
+def cv_material_zones(
+    project_id: uuid.UUID,
+    camera_id: str = Query(min_length=1, max_length=64),
+    device: CvDevice = Device,
+    db: Session = Db,
+) -> list[MaterialZoneOut]:
+    return materials_cam.get_zones(db, device, project_id, camera_id)
+
+
+@cv_router.put("/projects/{project_id}/material-zones", response_model=list[MaterialZoneOut])
+def cv_put_material_zones(
+    project_id: uuid.UUID,
+    data: MaterialZonesPut,
+    camera_id: str = Query(min_length=1, max_length=64),
+    device: CvDevice = Device,
+    db: Session = Db,
+) -> list[MaterialZoneOut]:
+    return materials_cam.put_zones(db, device, project_id, camera_id, data)
+
+
+@cv_router.post("/material-observations", response_model=MaterialObservationOut, status_code=201)
+def cv_material_observation(
+    event: str = Form(...),
+    snapshot: UploadFile | None = File(None),
+    device: CvDevice = Device,
+    db: Session = Db,
+    storage: Storage = Store,
+) -> JSONResponse:
+    out, created = materials_cam.observation(db, storage, device, event, snapshot)
     return JSONResponse(out.model_dump(mode="json"), status_code=201 if created else 200)
 
 

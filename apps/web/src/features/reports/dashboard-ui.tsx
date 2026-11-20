@@ -10,6 +10,7 @@ import {
   ClipboardX,
   Clock,
   HardHat,
+  PackageCheck,
   ShieldAlert,
   ShieldX,
   TrendingUp,
@@ -86,6 +87,7 @@ export const NOTIFICATION_ICON: Record<Notification["type"], LucideIcon> = {
   overdue_task: Clock,
   missing_dpr: ClipboardX,
   camera_offline: CameraOff,
+  material_suggestion: PackageCheck,
 };
 
 export function NotificationRow({

@@ -19,8 +19,9 @@ Living documentation for the pre-coding and implementation phases.
 | [00-project-context.md](00-project-context.md) | Facts extracted from the proposal | Draft |
 | [01-open-questions.md](01-open-questions.md) | Questions for the team, with recommendations | All answered |
 | [cv-integration.md](cv-integration.md) | How CV attendance + safety gear plug into Module 2 (for meeting w/ Hadi) | Draft |
-| [cv-spec-for-ayaan.md](cv-spec-for-ayaan.md) | CV service spec + API contract handed to Ayaan | v1.1 (implemented) |
+| [cv-spec-for-ayaan.md](cv-spec-for-ayaan.md) | CV service spec + API contract handed to Ayaan | v1.2 (implemented) |
 | [cv-station.md](cv-station.md) | How Ayaan's face-attendance code runs in Module 2 (station service, run steps, verification) | ✅ working |
+| [cv-site-monitoring.md](cv-site-monitoring.md) | How Hadi's safety-gear + materials models run in Module 2 (pages, rules, contract v1.2, numbers) | ✅ working |
 | [02-requirements.md](02-requirements.md) | Actors, permissions, FR / NFR, business rules | Draft v0.1 (open points P1–P6) |
 | [03-architecture.md](03-architecture.md) | Containers, repo layout, auth, tenancy, jobs, deploy | Draft v0.1 |
 | [04-data-model.md](04-data-model.md) | ERD, tables, constraints | Draft v0.1 |

@@ -41,6 +41,20 @@ export default function MaterialsPage() {
       className: "text-right tabular-nums",
       cell: (m) => (m.reorder_level ? Number(m.reorder_level) : "—"),
     },
+    {
+      key: "cv",
+      header: "Camera label",
+      hideOnMobile: true,
+      cell: (m) =>
+        m.cv_label ? (
+          <span>
+            {m.cv_label}
+            {Number(m.cv_units_per_item) !== 1 ? <span className="text-muted-foreground text-xs"> · {Number(m.cv_units_per_item)} per item</span> : null}
+          </span>
+        ) : (
+          "—"
+        ),
+    },
     ...(canEdit
       ? [
           {
@@ -149,6 +163,8 @@ function MaterialDialog({ open, m, onClose }: { open: boolean; m?: Material; onC
   );
 }
 
+const CV_LABELS = ["cement bags", "bricks", "concrete blocks", "steel rebar", "sand"];
+
 function MaterialForm({
   m,
   pending,
@@ -158,7 +174,15 @@ function MaterialForm({
   m?: Material;
   pending: boolean;
   onCancel: () => void;
-  onSave: (b: { name: string; category: Material["category"]; unit: Material["unit"]; default_unit_price: string | null; reorder_level: string | null }) => Promise<string | void>;
+  onSave: (b: {
+    name: string;
+    category: Material["category"];
+    unit: Material["unit"];
+    default_unit_price: string | null;
+    reorder_level: string | null;
+    cv_label: string | null;
+    cv_units_per_item: string | null;
+  }) => Promise<string | void>;
 }) {
   const [f, setF] = useState({
     name: m?.name ?? "",
@@ -166,10 +190,12 @@ function MaterialForm({
     unit: m?.unit ?? "bag",
     price: m?.default_unit_price ? String(Number(m.default_unit_price)) : "",
     reorder: m?.reorder_level ? String(Number(m.reorder_level)) : "",
+    cvLabel: m?.cv_label ?? "",
+    perItem: m?.cv_units_per_item ? String(Number(m.cv_units_per_item)) : "1",
   });
   const [error, setError] = useState<string | null>(null);
   const num = (v: string) => v === "" || /^\d+(\.\d{1,3})?$/.test(v);
-  const valid = f.name.trim() && num(f.price) && num(f.reorder);
+  const valid = f.name.trim() && num(f.price) && num(f.reorder) && num(f.perItem) && Number(f.perItem) > 0;
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <FormField label="Name" htmlFor="m_name" className="sm:col-span-2" error={error ?? undefined}>
@@ -199,6 +225,17 @@ function MaterialForm({
       <FormField label="Reorder below" htmlFor="m_reorder" hint="Low-stock warning level">
         <Input id="m_reorder" inputMode="decimal" value={f.reorder} onChange={(e) => setF({ ...f, reorder: e.target.value })} />
       </FormField>
+      <FormField label="Camera label" htmlFor="m_cv" hint="What the materials camera calls it, e.g. cement bags, bricks, steel rebar">
+        <Input id="m_cv" list="cv-labels" maxLength={60} value={f.cvLabel} onChange={(e) => setF({ ...f, cvLabel: e.target.value })} />
+        <datalist id="cv-labels">
+          {CV_LABELS.map((l) => (
+            <option key={l} value={l} />
+          ))}
+        </datalist>
+      </FormField>
+      <FormField label="Units per camera item" htmlFor="m_per" hint={`How many ${MATERIAL_UNIT[f.unit]} one counted item is`}>
+        <Input id="m_per" inputMode="decimal" value={f.perItem} onChange={(e) => setF({ ...f, perItem: e.target.value })} />
+      </FormField>
       <DialogFooter className="sm:col-span-2">
         <Button variant="outline" onClick={onCancel}>
           {t("common.cancel")}
@@ -212,6 +249,8 @@ function MaterialForm({
               unit: f.unit,
               default_unit_price: f.price || null,
               reorder_level: f.reorder || null,
+              cv_label: f.cvLabel.trim() || null,
+              cv_units_per_item: f.perItem || null,
             });
             setError(err ?? null);
           }}

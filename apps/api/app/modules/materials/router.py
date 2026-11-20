@@ -1,5 +1,6 @@
 import uuid
 from datetime import date
+from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Query, Response, UploadFile
 from sqlalchemy.orm import Session
@@ -9,13 +10,16 @@ from app.core.db import get_db
 from app.core.pagination import Page, PageParams, page_params
 from app.core.storage import Storage, get_storage
 from app.modules.auth.deps import CurrentUser, require_org_user
-from app.modules.materials import service
+from app.modules.materials import camera, service
 from app.modules.materials.schemas import (
+    CameraView,
     MaterialCreate,
     MaterialOut,
     MaterialUpdate,
     PlansUpdate,
     StockView,
+    SuggestionConfirm,
+    SuggestionOut,
     SupplierCreate,
     SupplierOut,
     SupplierUpdate,
@@ -145,3 +149,58 @@ def upload_photo(
     storage: Storage = Depends(get_storage),
 ) -> TxnOut:
     return service.set_photo(db, storage, user, txn_id, file)
+
+
+# ---- materials camera (D-062) -------------------------------------------------------------
+Store = Depends(get_storage)
+
+
+@router.get("/projects/{project_id}/materials-camera", response_model=CameraView)
+def camera_view(
+    project_id: uuid.UUID, user: CurrentUser = User, db: Session = Db, storage: Storage = Store
+) -> CameraView:
+    return camera.camera_view(db, storage, user, project_id)
+
+
+@router.get("/projects/{project_id}/material-suggestions", response_model=Page[SuggestionOut])
+def list_suggestions(
+    project_id: uuid.UUID,
+    status: Literal["pending", "confirmed", "dismissed"] | None = None,
+    params: PageParams = Depends(page_params),
+    user: CurrentUser = User,
+    db: Session = Db,
+    storage: Storage = Store,
+) -> Page[SuggestionOut]:
+    items, total = camera.list_suggestions(db, storage, user, project_id, params, status)
+    return Page[SuggestionOut](
+        items=items, total=total, page=params.page, page_size=params.page_size
+    )
+
+
+@router.post(
+    "/projects/{project_id}/material-suggestions/{suggestion_id}/confirm",
+    response_model=SuggestionOut,
+)
+def confirm_suggestion(
+    project_id: uuid.UUID,
+    suggestion_id: uuid.UUID,
+    data: SuggestionConfirm,
+    user: CurrentUser = User,
+    db: Session = Db,
+    storage: Storage = Store,
+) -> SuggestionOut:
+    return camera.confirm(db, storage, user, project_id, suggestion_id, data)
+
+
+@router.post(
+    "/projects/{project_id}/material-suggestions/{suggestion_id}/dismiss",
+    response_model=SuggestionOut,
+)
+def dismiss_suggestion(
+    project_id: uuid.UUID,
+    suggestion_id: uuid.UUID,
+    user: CurrentUser = User,
+    db: Session = Db,
+    storage: Storage = Store,
+) -> SuggestionOut:
+    return camera.dismiss(db, storage, user, project_id, suggestion_id)

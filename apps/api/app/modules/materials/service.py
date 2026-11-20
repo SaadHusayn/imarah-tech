@@ -88,7 +88,10 @@ def list_materials(db: Session, user: CurrentUser, q: str | None = None) -> list
 
 def create_material(db: Session, user: CurrentUser, data: MaterialCreate) -> Material:
     _managers_only(user)
-    m = Material(**data.model_dump(mode="python"))
+    fields = data.model_dump(mode="python")
+    if fields.get("cv_units_per_item") is None:
+        fields.pop("cv_units_per_item", None)  # column default 1
+    m = Material(**fields)
     m.name = m.name.strip()
     try:
         MaterialRepository(db, user.org_id).add(m, actor_id=user.id)
@@ -115,7 +118,7 @@ def update_material(
         if used:
             raise Conflict("Unit can't change once stock has moved", code="UNIT_LOCKED")
     for k, v in fields.items():
-        if v is None and k in {"name", "category", "unit"}:
+        if v is None and k in {"name", "category", "unit", "cv_units_per_item"}:
             continue
         setattr(m, k, v.strip() if k == "name" else v)
     m.updated_by = user.id
@@ -403,8 +406,9 @@ def _avg_cost(db: Session, project_id: uuid.UUID, material_id: uuid.UUID) -> Dec
 
 
 def create_transaction(
-    db: Session, user: CurrentUser, project_id: uuid.UUID, data: TxnCreate
+    db: Session, user: CurrentUser, project_id: uuid.UUID, data: TxnCreate, *, commit: bool = True
 ) -> list[TxnOut]:
+    """``commit=False``: flush only, the caller commits (e.g. confirming a camera suggestion)."""
     _managers_only(user)
     project = get_project(db, user, project_id, write=True)
     material = MaterialRepository(db, user.org_id).get_or_404(data.material_id)
@@ -484,7 +488,10 @@ def create_transaction(
                 )
             )
         db.add_all(created)
-        db.commit()
+        if commit:
+            db.commit()
+        else:
+            db.flush()
     except (Conflict, DomainError):
         db.rollback()
         raise

@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { StationKiosk } from "@/features/cv/station-kiosk";
-
-export const metadata: Metadata = { title: "Attendance station" };
-
-/** Runs on the site laptop. Talks only to the local CV station service, not to the backend. */
+/** Old URL: the attendance station moved to /station/attendance (D-061). */
 export default function StationPage() {
-  return <StationKiosk />;
+  redirect("/station/attendance");
 }

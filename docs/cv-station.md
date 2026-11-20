@@ -1,7 +1,8 @@
 # CV Station — how Ayaan's face-attendance model is wired into Module 2
 
 **Status:** working end-to-end on the dev machine (2026-11-18) with the real `buffalo_l` model.
-**Code:** `services/cv-station/` · Ayaan's repo pinned as a git submodule at `services/cv-station/vendor/face-attendance` (commit `3e575af`, untouched).
+**Code:** `services/cv-station/` · Ayaan's code lives in this repo at `ml/face-attendance/` (copied from his repo at commit `3e575af`, D-060; was a git submodule until Phase 8).
+Safety gear + materials (Hadi's models, Phase 8): [`cv-site-monitoring.md`](cv-site-monitoring.md).
 
 ## 1. What Ayaan's repo is
 
@@ -26,12 +27,12 @@ A Python **library**, not a service (his `specs.md` v1.4, "HTTP API not built ye
 | Largest face only (A1) | Several faces → reject with "one person at a time" (his D20) | Kept his rule; screen tells the worker. |
 | One frame is enough | N consecutive matching frames within T s (his D23) | Kept (N=3, T=5 s from `/config`). |
 | Liveness (SHOULD) | Not built | Events carry `liveness: not_checked`. |
-| Laptop screen feedback | `live_test.py` OpenCV window (dev tool) | Web page `/station` uses the laptop webcam in the browser and posts frames to the local station. |
+| Laptop screen feedback | `live_test.py` OpenCV window (dev tool) | Web page `/station/attendance` (old `/station` redirects) uses the laptop webcam in the browser and posts frames to the local station. |
 
 ## 3. Runtime
 
 ```
- laptop webcam ─► browser /station page ──frames (JPEG, ~2–4/s)──► CV station :8200 (local)
+ laptop webcam ─► browser /station/attendance ─frames (JPEG, ~2–4/s)──► CV station :8200 (local)
                        ▲  "✓ Ali Khan — checked in 08:02"          │ Ayaan's FaceAttendanceService
                        └───────────── result JSON ─────────────────┤ (buffalo_l, templates.db, sessions.db)
                                                                    │ outbox.db (SQLite, retries, 7 days)
@@ -48,11 +49,11 @@ A Python **library**, not a service (his `specs.md` v1.4, "HTTP API not built ye
 ## 4. Run it
 
 ```bash
-make station-setup        # once: submodule, venv, deps (fixes the OpenCV clash per Ayaan's SETUP.md), buffalo_l (~275 MB)
+make station-setup        # once: venv, deps (fixes the OpenCV clash per Ayaan's SETUP.md), buffalo_l (~275 MB), CPU torch
 # web app → Settings → CV devices → Add device → copy key into services/cv-station/.env (IMARAH_CV_API_KEY)
 make station              # :8200
-# open http://localhost:3000/station on the laptop, allow the camera, pick ENTRY or EXIT
-make dummy-ppe n=10       # fake safety-gear violations through the real API (until the PPE model exists)
+# open http://localhost:3000/station/attendance on the laptop, allow the camera, pick ENTRY or EXIT
+make dummy-ppe n=10       # fake safety-gear violations through the real API (no person needed)
 ```
 
 ## 5. Verified (2026-11-18)
@@ -67,7 +68,7 @@ Test faces were cut from InsightFace's bundled sample image (`t1.jpg`), not team
 
 ## 6. For Ayaan
 
-- Nothing in your repo needs to change for this to work. The submodule is pinned; bump it when you push.
+- Your code now lives here in `ml/face-attendance/` (D-060: one repo, no submodules). Work on it in this repo (branch → PR); your old repo is no longer read. Your tests run with `make test`.
 - Nice to have: a `pyproject.toml` (so we can `pip install` instead of `sys.path`), and your calibrated thresholds — we'll put them in org settings.
 - If you want to own the station service itself, it is ~400 lines in `services/cv-station/station/`; the contract it uses is `cv-spec-for-ayaan.md` §6 v1.1.
-- PPE: `scripts/dummy_ppe.py` shows exactly what the safety pipeline must POST.
+- Your engine also names the person in safety-gear violations (`station/safety.py`, cv-spec S7).

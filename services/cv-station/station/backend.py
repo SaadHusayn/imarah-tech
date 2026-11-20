@@ -53,5 +53,27 @@ class Backend:
     def attendance_events(self, events: list[dict[str, Any]]) -> httpx.Response:
         return self._client.post("/attendance-events", json={"events": events})
 
+    def post_event(self, path: str, payload: str, snapshot: bytes | None) -> httpx.Response:
+        files = {"snapshot": ("snapshot.jpg", snapshot, "image/jpeg")} if snapshot else None
+        return self._client.post(path, data={"event": payload}, files=files)
+
+    def material_zones(self, project_id: str, camera_id: str) -> list[dict[str, Any]]:
+        r = self._client.get(
+            f"/projects/{project_id}/material-zones", params={"camera_id": camera_id}
+        )
+        return self._check(r).json()  # type: ignore[no-any-return]
+
+    def put_material_zones(
+        self, project_id: str, camera_id: str, zones: list[dict[str, Any]]
+    ) -> list[dict[str, Any]]:
+        r = self._client.put(
+            f"/projects/{project_id}/material-zones",
+            params={"camera_id": camera_id},
+            json={"zones": zones},
+        )
+        if r.status_code in (400, 404, 422):
+            raise ValueError(r.json().get("error", {}).get("message") or r.text)
+        return self._check(r).json()  # type: ignore[no-any-return]
+
     def close(self) -> None:
         self._client.close()
