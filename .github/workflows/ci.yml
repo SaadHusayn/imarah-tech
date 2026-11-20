@@ -79,6 +79,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Lint only: the station's tests need Ayaan's submodule + ONNX runtime, run locally (make test).
+      # Lint only: the station's tests need ONNX runtime + torch, run locally (make test).
       - run: pip install "ruff>=0.8"
       - run: ruff check . && ruff format --check .
+      # Hadi's decision rules are plain Python (no model code): cheap to run here.
+      - run: python ../../ml/site-monitoring/test_logic.py

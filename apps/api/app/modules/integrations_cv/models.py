@@ -55,7 +55,7 @@ class CvCamera(UUIDPk, TenantScoped, Timestamps, Base):
     __tablename__ = "cv_cameras"
     __table_args__ = (
         UniqueConstraint("device_id", "camera_id", name="uq_cv_cameras_device_camera"),
-        CheckConstraint("role IN ('attendance', 'safety')", name="role_valid"),
+        CheckConstraint("role IN ('attendance', 'safety', 'materials')", name="role_valid"),
     )
 
     device_id: Mapped[uuid.UUID] = mapped_column(
@@ -130,5 +130,58 @@ class CvClosedDay(TenantScoped, Base):
     )
     work_date: Mapped[date] = mapped_column(Date, primary_key=True)
     closed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class CvMaterialZone(UUIDPk, TenantScoped, Timestamps, Base):
+    """A storage area drawn on a materials camera's picture (D-063). Box = 0-1 fractions."""
+
+    __tablename__ = "cv_material_zones"
+    __table_args__ = (
+        UniqueConstraint("project_id", "camera_id", "zone_key", name="uq_cv_material_zones_key"),
+    )
+
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+    )
+    camera_id: Mapped[str] = mapped_column(Text, nullable=False)
+    zone_key: Mapped[str] = mapped_column(Text, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    box: Mapped[list[float]] = mapped_column(JSONB, nullable=False)
+    material_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("materials.id", ondelete="SET NULL"), nullable=True
+    )
+    # latest state reported by the camera
+    status: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sees: Mapped[str | None] = mapped_column(Text, nullable=True)
+    status_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class CvMaterialObservation(UUIDPk, TenantScoped, Base):
+    """One report from a materials camera: counts per label, zone states, items that went used."""
+
+    __tablename__ = "cv_material_observations"
+    __table_args__ = (
+        Index("ix_cv_material_obs_project_camera_at", "project_id", "camera_id", "observed_at"),
+    )
+
+    event_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, unique=True)
+    device_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("cv_devices.id", ondelete="CASCADE"), nullable=False
+    )
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+    )
+    camera_id: Mapped[str] = mapped_column(Text, nullable=False)
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    mode: Mapped[str] = mapped_column(Text, nullable=False)
+    counts: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
+    zones: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
+    used: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
+    snapshot_file_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("files.id", ondelete="SET NULL"), nullable=True
+    )
+    received_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

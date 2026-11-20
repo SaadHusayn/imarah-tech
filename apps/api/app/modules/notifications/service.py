@@ -23,6 +23,7 @@ from app.modules.users.models import User
 from app.modules.workforce.models import Worker
 
 if TYPE_CHECKING:
+    from app.modules.materials.models import MaterialSuggestion
     from app.modules.safety.models import SafetyViolation
 
 
@@ -193,4 +194,29 @@ def notify_violation(db: Session, v: "SafetyViolation") -> int:
         entity_type="safety_violation",
         entity_id=v.id,
         dedupe_key=f"new_violation:{v.id}",
+    )
+
+
+def notify_material_suggestion(db: Session, s: "MaterialSuggestion", material_name: str) -> int:
+    """Materials camera thinks stock was used (D-062): ask OA + project SMs to confirm.
+    Caller commits."""
+    project = db.get(Project, s.project_id)
+    if project is None:
+        return 0
+    what = (
+        f"{s.items_count} × {s.label}"
+        if s.kind == "items" and s.items_count
+        else f"zone {s.zone_key} emptied"
+    )
+    return notify(
+        db,
+        s.organization_id,
+        recipients(db, s.organization_id, project_ids=[s.project_id]),
+        type_=NotificationType.MATERIAL_SUGGESTION,
+        title=f"Camera at {project.code}: {material_name} used? Confirm consumption",
+        body=f"{what} · camera {s.camera_id}.",
+        link=f"/projects/{s.project_id}/materials",
+        entity_type="material_suggestion",
+        entity_id=s.id,
+        dedupe_key=f"material_suggestion:{s.id}",
     )

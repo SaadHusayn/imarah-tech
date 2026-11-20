@@ -34,10 +34,12 @@ api: ## Run API with reload on :8000
 web: ## Run Next.js dev server on :3000
 	cd $(WEB) && npm run dev
 
-test: ## Run API + web tests
+test: ## Run API + web + station + model-logic tests
 	cd $(API) && .venv/bin/pytest
 	cd $(WEB) && npm run test --if-present
 	@if [ -x $(ST)/.venv/bin/pytest ]; then cd $(ST) && .venv/bin/pytest -q; fi
+	python3 ml/site-monitoring/test_logic.py
+	@if [ -x $(ST)/.venv/bin/pytest ]; then cd ml/face-attendance && ../../$(ST)/.venv/bin/pytest -q; fi
 
 lint: ## Lint + type-check everything
 	cd $(API) && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy app
@@ -53,15 +55,17 @@ mock-cv: ## Run the mock CV backend on :8100 (for the CV service developer)
 superadmin: ## Create/reset platform super admin from .env
 	cd $(API) && .venv/bin/python -m scripts.create_superadmin
 
-station-setup: ## CV station: fetch Ayaan's code, venv, deps, buffalo_l model (~275 MB)
-	git submodule update --init $(ST)/vendor/face-attendance
+station-setup: ## CV station: venv, deps (face + CPU torch for Hadi's models), buffalo_l (~275 MB)
 	cd $(ST) && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 	# insightface pulls full opencv 5.x over the pinned headless 4.x (Ayaan's SETUP.md step 2)
 	cd $(ST) && .venv/bin/pip uninstall -y opencv-python opencv-python-headless && .venv/bin/pip install opencv-python-headless==4.14.0.94 pytest==9.1.1
 	cd $(ST) && .venv/bin/python -c "from insightface.app import FaceAnalysis; FaceAnalysis(name='buffalo_l', root='models/insightface', providers=['CPUExecutionProvider'], allowed_modules=['detection','recognition'])"
+	# Hadi's safety-gear + materials models (ml/site-monitoring): CPU torch, then the rest, ultralytics last
+	cd $(ST) && .venv/bin/pip install --timeout 60 --retries 10 torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+	cd $(ST) && .venv/bin/pip install --timeout 60 --retries 10 -r requirements-site.txt && .venv/bin/pip install --no-deps ultralytics==8.4.216
 	@test -f $(ST)/.env || cp $(ST)/.env.example $(ST)/.env
 
-station: ## Run the CV attendance station on :8200 (open http://localhost:3000/station)
+station: ## Run the CV station on :8200 (open http://localhost:3000/station/attendance | /safety | /materials)
 	cd $(ST) && .venv/bin/uvicorn station.app:app --host 127.0.0.1 --port 8200
 
 dummy-ppe: ## Send dummy PPE violations through the real API: make dummy-ppe n=10

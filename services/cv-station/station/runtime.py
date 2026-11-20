@@ -18,6 +18,8 @@ from station import __version__
 from station.backend import AuthError, Backend
 from station.config import Settings
 from station.outbox import Outbox
+from station.site_models import build_slots
+from station.uploads import UploadQueue
 from station.vendor import (
     AttendanceStore,
     EnrollmentStore,
@@ -71,6 +73,9 @@ class Station:
         self.enrollment = EnrollmentStore(s.data_dir / "templates.db")
         self.attendance = AttendanceStore(s.data_dir / "sessions.db", cooldown_seconds=30)
         self.outbox = Outbox(s.data_dir / "outbox.db")
+        self.uploads = UploadQueue(s.data_dir / "uploads.db")
+        self.ppe_slot, self.materials_slot = build_slots(s.site_engine)
+        self.project_cfg: dict[str, Any] = {}
         self.state = StationState()
         self.members: dict[str, Member] = {}
         self.failures: dict[str, str] = {}
@@ -81,6 +86,11 @@ class Station:
         self._stop = threading.Event()
         self._first_sync = threading.Event()
         self._threads: list[threading.Thread] = []
+        from station.materials import MaterialsMonitor
+        from station.safety import SafetyMonitor
+
+        self.safety = SafetyMonitor(self)
+        self.materials = MaterialsMonitor(self)
 
     # ---- configuration -------------------------------------------------------------
     def _build_service(self, cfg: dict[str, Any]) -> None:
@@ -121,6 +131,7 @@ class Station:
         with self._lock:
             if project["settings"] != self.state.settings or self._service is None:
                 self._build_service(project)
+        self.project_cfg = project
         self.state.project_id = project["project_id"]
         self.state.project_name = project["name"]
         self.state.timezone = project["timezone"]
@@ -251,18 +262,39 @@ class Station:
         recent = [t for t in self.fps_window if now - t <= timedelta(seconds=10)]
         return round(len(recent) / 10, 2)
 
+    def cameras(self) -> list[dict[str, Any]]:
+        now = datetime.now(UTC)
+        cams = [
+            {
+                "camera_id": self.s.camera_id,
+                "role": "attendance",
+                "status": "online" if self.fps() > 0 else "offline",
+                "fps": self.fps(),
+            }
+        ]
+        for role, slot, mon in (
+            ("safety", self.ppe_slot, self.safety),
+            ("materials", self.materials_slot, self.materials),
+        ):
+            if slot.state == "idle":
+                continue  # page never opened: not a camera of this station
+            fps = mon.fps(now)
+            cams.append(
+                {
+                    "camera_id": mon.camera_id,
+                    "role": role,
+                    "status": "online" if fps > 0 else "offline",
+                    "fps": fps,
+                    "error": slot.error[:500] if slot.error else None,
+                }
+            )
+        return cams
+
     def heartbeat(self) -> None:
         payload = {
             "sent_at": datetime.now(UTC).isoformat(),
             "service_version": f"station-{__version__}/{self.model}",
-            "cameras": [
-                {
-                    "camera_id": self.s.camera_id,
-                    "role": "attendance",
-                    "status": "online" if self.fps() > 0 else "offline",
-                    "fps": self.fps(),
-                }
-            ],
+            "cameras": self.cameras(),
             "gallery": {
                 "project_id": self.state.project_id,
                 "enrolled": len(self.enrollment.worker_ids()),
@@ -273,7 +305,7 @@ class Station:
             "enrollment_failures": [
                 {"worker_id": w, "reason": r} for w, r in self.failures.items()
             ],
-            "outbox_pending": self.outbox.pending(),
+            "outbox_pending": self.outbox.pending() + self.uploads.pending(),
         }
         self.backend.heartbeat(payload)
 
@@ -297,6 +329,21 @@ class Station:
             "outbox_pending": self.outbox.pending(),
             "recent": list(self.recent),
             "fps": self.fps(),
+            "required_ppe": self.safety.required(),
+            "materials": self.materials.materials(),
+            "safety": {
+                **self.ppe_slot.status(),
+                "camera_id": self.safety.camera_id,
+                "pending_uploads": self.uploads.pending("safety"),
+                "recent": list(self.safety.recent),
+            },
+            "materials_station": {
+                **self.materials_slot.status(),
+                "camera_id": self.materials.camera_id,
+                "pending_uploads": self.uploads.pending("materials"),
+                "recent": list(self.materials.recent),
+                "last_seconds": self.materials.last_seconds,
+            },
         }
 
     # ---- background loops ------------------------------------------------------------------
@@ -334,7 +381,9 @@ class Station:
                 sent = 0
                 try:
                     sent = self.outbox.flush(self.backend)
+                    sent += self.uploads.flush(self.backend)
                     self.outbox.purge_old()
+                    self.uploads.purge_old()
                 except AuthError:
                     self.state.auth_error = True
                 except Exception as exc:

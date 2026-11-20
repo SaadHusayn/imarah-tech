@@ -126,3 +126,48 @@ export function useSetPlans(projectId: string) {
     onSuccess: (view) => qc.setQueryData(materialKeys.stock(projectId), view),
   });
 }
+
+// ---- materials camera (D-062) ---------------------------------------------------------------
+export type CameraView = S["CameraView"];
+export type Suggestion = S["SuggestionOut"];
+export type SuggestionConfirm = S["SuggestionConfirm"];
+
+export function useMaterialsCamera(projectId: string, enabled = true) {
+  return useQuery({
+    queryKey: ["materials", "camera", projectId],
+    queryFn: async () =>
+      unwrap(await api.GET("/api/v1/projects/{project_id}/materials-camera", { params: { path: { project_id: projectId } } })),
+    enabled,
+    refetchInterval: 30_000,
+  });
+}
+
+export function useSuggestions(projectId: string, status: "pending" | "confirmed" | "dismissed", enabled = true) {
+  return useQuery({
+    queryKey: ["materials", "suggestions", projectId, status],
+    queryFn: async () =>
+      unwrap(
+        await api.GET("/api/v1/projects/{project_id}/material-suggestions", {
+          params: { path: { project_id: projectId }, query: { status, page_size: 50 } },
+        }),
+      ),
+    enabled,
+    refetchInterval: 30_000,
+  });
+}
+
+export function useDecideSuggestion(projectId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, confirm }: { id: string; confirm?: SuggestionConfirm }) => {
+      const params = { path: { project_id: projectId, suggestion_id: id } };
+      return confirm
+        ? unwrap(await api.POST("/api/v1/projects/{project_id}/material-suggestions/{suggestion_id}/confirm", { params, body: confirm }))
+        : unwrap(await api.POST("/api/v1/projects/{project_id}/material-suggestions/{suggestion_id}/dismiss", { params }));
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["materials"] });
+      void qc.invalidateQueries({ queryKey: ["notifications"] });
+    },
+  });
+}

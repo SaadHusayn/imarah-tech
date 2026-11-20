@@ -976,6 +976,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/materials-camera": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Camera View */
+        get: operations["camera_view_api_v1_projects__project_id__materials_camera_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/material-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Suggestions */
+        get: operations["list_suggestions_api_v1_projects__project_id__material_suggestions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/material-suggestions/{suggestion_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Suggestion */
+        post: operations["confirm_suggestion_api_v1_projects__project_id__material_suggestions__suggestion_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/material-suggestions/{suggestion_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss Suggestion */
+        post: operations["dismiss_suggestion_api_v1_projects__project_id__material_suggestions__suggestion_id__dismiss_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/insurance-policies": {
         parameters: {
             query?: never;
@@ -1439,6 +1507,41 @@ export interface paths {
         put?: never;
         /** Cv Safety Event */
         post: operations["cv_safety_event_api_v1_integrations_cv_safety_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/cv/projects/{project_id}/material-zones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cv Material Zones */
+        get: operations["cv_material_zones_api_v1_integrations_cv_projects__project_id__material_zones_get"];
+        /** Cv Put Material Zones */
+        put: operations["cv_put_material_zones_api_v1_integrations_cv_projects__project_id__material_zones_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/cv/material-observations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cv Material Observation */
+        post: operations["cv_material_observation_api_v1_integrations_cv_material_observations_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2043,6 +2146,13 @@ export interface components {
             /** File */
             file: string;
         };
+        /** Body_cv_material_observation_api_v1_integrations_cv_material_observations_post */
+        Body_cv_material_observation_api_v1_integrations_cv_material_observations_post: {
+            /** Event */
+            event: string;
+            /** Snapshot */
+            snapshot?: string | null;
+        };
         /** Body_cv_safety_event_api_v1_integrations_cv_safety_events_post */
         Body_cv_safety_event_api_v1_integrations_cv_safety_events_post: {
             /** Event */
@@ -2082,6 +2192,27 @@ export interface components {
             /** File */
             file: string;
         };
+        /** CameraMaterialRow */
+        CameraMaterialRow: {
+            /** Material Id */
+            material_id: string | null;
+            /** Material Name */
+            material_name: string | null;
+            /** Label */
+            label: string;
+            unit: components["schemas"]["MaterialUnit"] | null;
+            /** Camera Present */
+            camera_present: number;
+            /** Camera Used */
+            camera_used: number;
+            /**
+             * Camera Qty
+             * @description present items x units per item
+             */
+            camera_qty: string | null;
+            /** Ledger Balance */
+            ledger_balance: string | null;
+        };
         /** CameraOut */
         CameraOut: {
             /** Camera Id */
@@ -2090,7 +2221,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "attendance" | "safety";
+            role: "attendance" | "safety" | "materials";
             /** Online */
             online: boolean;
             /** Fps */
@@ -2102,6 +2233,38 @@ export interface components {
              * Format: date-time
              */
             last_seen_at: string;
+        };
+        /** CameraView */
+        CameraView: {
+            /** Cameras */
+            cameras: string[];
+            /** Observed At */
+            observed_at: string | null;
+            /** Snapshot Url */
+            snapshot_url: string | null;
+            /** Rows */
+            rows: components["schemas"]["CameraMaterialRow"][];
+            /** Zones */
+            zones: components["schemas"]["CameraZoneRow"][];
+            /** Pending Suggestions */
+            pending_suggestions: number;
+        };
+        /** CameraZoneRow */
+        CameraZoneRow: {
+            /** Camera Id */
+            camera_id: string;
+            /** Zone Key */
+            zone_key: string;
+            /** Name */
+            name: string;
+            /** Material Name */
+            material_name: string | null;
+            /** Status */
+            status: string | null;
+            /** Sees */
+            sees: string | null;
+            /** Status At */
+            status_at: string | null;
         };
         /** ChangePasswordIn */
         ChangePasswordIn: {
@@ -2363,6 +2526,25 @@ export interface components {
             /** Projects */
             projects: components["schemas"]["CvProjectConfig"][];
         };
+        /**
+         * CvMaterialRef
+         * @description v1.2: catalogue materials the materials camera can map detections to (D-063).
+         */
+        CvMaterialRef: {
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Name */
+            name: string;
+            /** Unit */
+            unit: string;
+            /** Cv Label */
+            cv_label: string | null;
+            /** Units Per Item */
+            units_per_item: string;
+        };
         /** CvProjectConfig */
         CvProjectConfig: {
             /**
@@ -2377,6 +2559,8 @@ export interface components {
             /** Required Ppe */
             required_ppe: ("helmet" | "vest" | "boots" | "gloves" | "mask" | "harness")[];
             settings: components["schemas"]["CvProjectSettings"];
+            /** Materials */
+            materials?: components["schemas"]["CvMaterialRef"][];
         };
         /** CvProjectSettings */
         CvProjectSettings: {
@@ -2809,7 +2993,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "attendance" | "safety";
+            role: "attendance" | "safety" | "materials";
             /**
              * Status
              * @enum {string}
@@ -3189,6 +3373,31 @@ export interface components {
             default_unit_price?: number | string | null;
             /** Reorder Level */
             reorder_level?: number | string | null;
+            /**
+             * Cv Label
+             * @description Materials camera label, e.g. 'cement bags'
+             */
+            cv_label?: string | null;
+            /** Cv Units Per Item */
+            cv_units_per_item?: number | string | null;
+        };
+        /** MaterialObservationOut */
+        MaterialObservationOut: {
+            /**
+             * Event Id
+             * Format: uuid
+             */
+            event_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "accepted" | "duplicate";
+            /**
+             * Suggestions
+             * @default 0
+             */
+            suggestions?: number;
         };
         /** MaterialOut */
         MaterialOut: {
@@ -3205,6 +3414,10 @@ export interface components {
             default_unit_price: string | null;
             /** Reorder Level */
             reorder_level: string | null;
+            /** Cv Label */
+            cv_label: string | null;
+            /** Cv Units Per Item */
+            cv_units_per_item: string;
         };
         /**
          * MaterialTxnType
@@ -3226,6 +3439,13 @@ export interface components {
             default_unit_price?: number | string | null;
             /** Reorder Level */
             reorder_level?: number | string | null;
+            /**
+             * Cv Label
+             * @description Materials camera label, e.g. 'cement bags'
+             */
+            cv_label?: string | null;
+            /** Cv Units Per Item */
+            cv_units_per_item?: number | string | null;
         };
         /** MaterialUsed */
         MaterialUsed: {
@@ -3239,6 +3459,47 @@ export interface components {
             unit: components["schemas"]["MaterialUnit"];
             /** Quantity */
             quantity: string;
+        };
+        /** MaterialZone */
+        MaterialZone: {
+            /** Zone Key */
+            zone_key: string;
+            /** Name */
+            name: string;
+            /**
+             * Box
+             * @description x1, y1, x2, y2 as 0-1
+             */
+            box: number[];
+            /** Material Id */
+            material_id?: string | null;
+        };
+        /** MaterialZoneOut */
+        MaterialZoneOut: {
+            /** Zone Key */
+            zone_key: string;
+            /** Name */
+            name: string;
+            /**
+             * Box
+             * @description x1, y1, x2, y2 as 0-1
+             */
+            box: number[];
+            /** Material Id */
+            material_id?: string | null;
+            /** Material Name */
+            material_name?: string | null;
+            /** Status */
+            status?: string | null;
+            /** Sees */
+            sees?: string | null;
+            /** Status At */
+            status_at?: string | null;
+        };
+        /** MaterialZonesPut */
+        MaterialZonesPut: {
+            /** Zones */
+            zones: components["schemas"]["MaterialZone"][];
         };
         /** MaterialsReport */
         MaterialsReport: {
@@ -3494,7 +3755,7 @@ export interface components {
          * NotificationType
          * @enum {string}
          */
-        NotificationType: "insurance_expiring" | "insurance_expired" | "low_stock" | "new_violation" | "overdue_task" | "missing_dpr" | "camera_offline";
+        NotificationType: "insurance_expiring" | "insurance_expired" | "low_stock" | "new_violation" | "overdue_task" | "missing_dpr" | "camera_offline" | "material_suggestion";
         /** OrgOut */
         OrgOut: {
             /**
@@ -3682,6 +3943,17 @@ export interface components {
         Page_ProjectOut_: {
             /** Items */
             items: components["schemas"]["ProjectOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** Page[SuggestionOut] */
+        Page_SuggestionOut_: {
+            /** Items */
+            items: components["schemas"]["SuggestionOut"][];
             /** Total */
             total: number;
             /** Page */
@@ -4857,6 +5129,71 @@ export interface components {
             low_stock_count: number;
             /** Rows */
             rows: components["schemas"]["StockRow"][];
+        };
+        /** SuggestionConfirm */
+        SuggestionConfirm: {
+            /** Quantity */
+            quantity: number | string;
+            /**
+             * Txn Date
+             * Format: date
+             */
+            txn_date: string;
+            /** Task Id */
+            task_id?: string | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** SuggestionOut */
+        SuggestionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Material Name */
+            material_name: string;
+            unit: components["schemas"]["MaterialUnit"];
+            /** Camera Id */
+            camera_id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "items" | "zone";
+            /** Label */
+            label: string;
+            /** Zone Key */
+            zone_key: string | null;
+            /** Zone Name */
+            zone_name: string | null;
+            /** Items Count */
+            items_count: number | null;
+            /** Suggested Qty */
+            suggested_qty: string | null;
+            /**
+             * Observed At
+             * Format: date-time
+             */
+            observed_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "confirmed" | "dismissed";
+            /** Decided By Name */
+            decided_by_name: string | null;
+            /** Decided At */
+            decided_at: string | null;
+            /** Transaction Id */
+            transaction_id: string | null;
+            /** Snapshot Url */
+            snapshot_url: string | null;
         };
         /** SupplierCreate */
         SupplierCreate: {
@@ -8476,6 +8813,140 @@ export interface operations {
             };
         };
     };
+    camera_view_api_v1_projects__project_id__materials_camera_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_suggestions_api_v1_projects__project_id__material_suggestions_get: {
+        parameters: {
+            query?: {
+                status?: ("pending" | "confirmed" | "dismissed") | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_SuggestionOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_suggestion_api_v1_projects__project_id__material_suggestions__suggestion_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+                suggestion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestionConfirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_suggestion_api_v1_projects__project_id__material_suggestions__suggestion_id__dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+                suggestion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_policies_api_v1_insurance_policies_get: {
         parameters: {
             query?: {
@@ -9704,6 +10175,115 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SafetyEventOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_material_zones_api_v1_integrations_cv_projects__project_id__material_zones_get: {
+        parameters: {
+            query: {
+                camera_id: string;
+            };
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialZoneOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_put_material_zones_api_v1_integrations_cv_projects__project_id__material_zones_put: {
+        parameters: {
+            query: {
+                camera_id: string;
+            };
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaterialZonesPut"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialZoneOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cv_material_observation_api_v1_integrations_cv_material_observations_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-api-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_cv_material_observation_api_v1_integrations_cv_material_observations_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialObservationOut"];
                 };
             };
             /** @description Validation Error */

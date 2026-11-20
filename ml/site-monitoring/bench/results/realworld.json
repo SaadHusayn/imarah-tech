@@ -1,0 +1,696 @@
+[
+ {
+  "image": "cement bag__2.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {
+   "cement bag": 4,
+   "brick": 43
+  },
+  "owlv2": {
+   "cement bag": 1,
+   "brick": 5
+  },
+  "combined": {
+   "cement bag": 3,
+   "brick": 35
+  },
+  "trained_ms": 448,
+  "owlv2_ms": 1842
+ },
+ {
+  "image": "cement bag__3.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {},
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 69,
+  "owlv2_ms": 359
+ },
+ {
+  "image": "cement bag__5.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {
+   "brick": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 69,
+  "owlv2_ms": 339
+ },
+ {
+  "image": "cement bag__7.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {
+   "cement bag": 1
+  },
+  "owlv2": {
+   "cement bag": 2
+  },
+  "combined": {
+   "cement bag": 1
+  },
+  "trained_ms": 40,
+  "owlv2_ms": 827
+ },
+ {
+  "image": "cement bag__8.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {
+   "cement bag": 1
+  },
+  "owlv2": {
+   "cement bag": 3
+  },
+  "combined": {
+   "cement bag": 3
+  },
+  "trained_ms": 35,
+  "owlv2_ms": 848
+ },
+ {
+  "image": "cement_0.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {},
+  "owlv2": {
+   "cement bag": 1
+  },
+  "combined": {
+   "cement bag": 1
+  },
+  "trained_ms": 28,
+  "owlv2_ms": 363
+ },
+ {
+  "image": "cement_1.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {
+   "rebar": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 36,
+  "owlv2_ms": 324
+ },
+ {
+  "image": "cement_2.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {
+   "cement bag": 1
+  },
+  "owlv2": {
+   "cement bag": 2
+  },
+  "combined": {
+   "cement bag": 2
+  },
+  "trained_ms": 33,
+  "owlv2_ms": 363
+ },
+ {
+  "image": "bag_0.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {},
+  "owlv2": {
+   "cement bag": 1
+  },
+  "combined": {
+   "cement bag": 1
+  },
+  "trained_ms": 40,
+  "owlv2_ms": 847
+ },
+ {
+  "image": "pile_0.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {},
+  "owlv2": {
+   "cement bag": 2
+  },
+  "combined": {
+   "cement bag": 2
+  },
+  "trained_ms": 23,
+  "owlv2_ms": 273
+ },
+ {
+  "image": "sacks_0.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {},
+  "owlv2": {
+   "cement bag": 1
+  },
+  "combined": {
+   "cement bag": 1
+  },
+  "trained_ms": 35,
+  "owlv2_ms": 808
+ },
+ {
+  "image": "sacks_1.jpg",
+  "expected": "cement bag",
+  "accept": [
+   "cement bag"
+  ],
+  "trained": {
+   "brick": 2,
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {
+   "brick": 1
+  },
+  "trained_ms": 88,
+  "owlv2_ms": 1894
+ },
+ {
+  "image": "brick__3.jpg",
+  "expected": "brick",
+  "accept": [
+   "brick"
+  ],
+  "trained": {
+   "brick": 88
+  },
+  "owlv2": {},
+  "combined": {
+   "brick": 84
+  },
+  "trained_ms": 31,
+  "owlv2_ms": 364
+ },
+ {
+  "image": "bricks_0.jpg",
+  "expected": "brick",
+  "accept": [
+   "brick"
+  ],
+  "trained": {
+   "brick": 342,
+   "sand": 1
+  },
+  "owlv2": {
+   "cement bag": 2
+  },
+  "combined": {
+   "cement bag": 2,
+   "brick": 299
+  },
+  "trained_ms": 29,
+  "owlv2_ms": 368
+ },
+ {
+  "image": "bricks_1.jpg",
+  "expected": "brick",
+  "accept": [
+   "brick"
+  ],
+  "trained": {
+   "brick": 135
+  },
+  "owlv2": {
+   "cement bag": 1
+  },
+  "combined": {
+   "cement bag": 1,
+   "brick": 116
+  },
+  "trained_ms": 29,
+  "owlv2_ms": 358
+ },
+ {
+  "image": "red_0.jpg",
+  "expected": "brick",
+  "accept": [
+   "brick"
+  ],
+  "trained": {
+   "brick": 608,
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {
+   "brick": 307
+  },
+  "trained_ms": 30,
+  "owlv2_ms": 367
+ },
+ {
+  "image": "red_1.jpg",
+  "expected": "brick",
+  "accept": [
+   "brick"
+  ],
+  "trained": {
+   "brick": 113
+  },
+  "owlv2": {},
+  "combined": {
+   "brick": 43
+  },
+  "trained_ms": 24,
+  "owlv2_ms": 279
+ },
+ {
+  "image": "red_2.jpg",
+  "expected": "brick",
+  "accept": [
+   "brick"
+  ],
+  "trained": {
+   "brick": 304
+  },
+  "owlv2": {},
+  "combined": {
+   "brick": 191
+  },
+  "trained_ms": 27,
+  "owlv2_ms": 381
+ },
+ {
+  "image": "pile_1.jpg",
+  "expected": "brick",
+  "accept": [
+   "brick"
+  ],
+  "trained": {
+   "brick": 64
+  },
+  "owlv2": {
+   "brick": 1
+  },
+  "combined": {
+   "brick": 55
+  },
+  "trained_ms": 29,
+  "owlv2_ms": 373
+ },
+ {
+  "image": "rebar__1.jpg",
+  "expected": "rebar",
+  "accept": [
+   "rebar"
+  ],
+  "trained": {},
+  "owlv2": {
+   "cement bag": 1,
+   "rebar": 6
+  },
+  "combined": {
+   "cement bag": 1,
+   "rebar": 6
+  },
+  "trained_ms": 34,
+  "owlv2_ms": 371
+ },
+ {
+  "image": "rebar__2.jpg",
+  "expected": "rebar",
+  "accept": [
+   "rebar"
+  ],
+  "trained": {
+   "rebar": 1
+  },
+  "owlv2": {
+   "cement bag": 1,
+   "rebar": 1
+  },
+  "combined": {
+   "cement bag": 1,
+   "rebar": 1
+  },
+  "trained_ms": 29,
+  "owlv2_ms": 358
+ },
+ {
+  "image": "rebar__4.jpg",
+  "expected": "rebar",
+  "accept": [
+   "rebar"
+  ],
+  "trained": {},
+  "owlv2": {
+   "rebar": 6
+  },
+  "combined": {
+   "rebar": 6
+  },
+  "trained_ms": 27,
+  "owlv2_ms": 368
+ },
+ {
+  "image": "rebar__7.jpg",
+  "expected": "rebar",
+  "accept": [
+   "rebar"
+  ],
+  "trained": {
+   "sand": 1
+  },
+  "owlv2": {
+   "rebar": 11
+  },
+  "combined": {
+   "rebar": 11
+  },
+  "trained_ms": 81,
+  "owlv2_ms": 868
+ },
+ {
+  "image": "rebar_0.jpg",
+  "expected": "rebar",
+  "accept": [
+   "rebar"
+  ],
+  "trained": {
+   "gravel": 2
+  },
+  "owlv2": {
+   "rebar": 2
+  },
+  "combined": {
+   "rebar": 1,
+   "gravel": 1
+  },
+  "trained_ms": 72,
+  "owlv2_ms": 378
+ },
+ {
+  "image": "gravel__2.jpg",
+  "expected": "sand or gravel pile",
+  "accept": [
+   "gravel",
+   "sand"
+  ],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {
+   "gravel": 1
+  },
+  "combined": {
+   "gravel": 1
+  },
+  "trained_ms": 26,
+  "owlv2_ms": 334
+ },
+ {
+  "image": "gravel__3.jpg",
+  "expected": "sand or gravel pile",
+  "accept": [
+   "gravel",
+   "sand"
+  ],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {
+   "gravel": 1
+  },
+  "trained_ms": 28,
+  "owlv2_ms": 366
+ },
+ {
+  "image": "gravel__4.jpg",
+  "expected": "sand or gravel pile",
+  "accept": [
+   "gravel",
+   "sand"
+  ],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 25,
+  "owlv2_ms": 323
+ },
+ {
+  "image": "brick__1.jpg",
+  "expected": "sand or gravel pile",
+  "accept": [
+   "gravel",
+   "sand"
+  ],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {
+   "sand": 1
+  },
+  "combined": {
+   "sand": 1,
+   "gravel": 1
+  },
+  "trained_ms": 64,
+  "owlv2_ms": 293
+ },
+ {
+  "image": "sand_0.jpg",
+  "expected": "sand or gravel pile",
+  "accept": [
+   "gravel",
+   "sand"
+  ],
+  "trained": {
+   "sand": 2
+  },
+  "owlv2": {},
+  "combined": {
+   "sand": 2
+  },
+  "trained_ms": 25,
+  "owlv2_ms": 328
+ },
+ {
+  "image": "sand_1.jpg",
+  "expected": "sand or gravel pile",
+  "accept": [
+   "gravel",
+   "sand"
+  ],
+  "trained": {
+   "sand": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 33,
+  "owlv2_ms": 374
+ },
+ {
+  "image": "nothing__0.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "gravel": 2
+  },
+  "owlv2": {
+   "gravel": 1
+  },
+  "combined": {
+   "gravel": 1
+  },
+  "trained_ms": 28,
+  "owlv2_ms": 364
+ },
+ {
+  "image": "nothing__1.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 45,
+  "owlv2_ms": 1915
+ },
+ {
+  "image": "nothing__2.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {},
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 31,
+  "owlv2_ms": 359
+ },
+ {
+  "image": "nothing__3.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 27,
+  "owlv2_ms": 372
+ },
+ {
+  "image": "nothing__4.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {},
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 29,
+  "owlv2_ms": 371
+ },
+ {
+  "image": "nothing__5.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "sand": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 26,
+  "owlv2_ms": 374
+ },
+ {
+  "image": "nothing__6.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "sand": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 26,
+  "owlv2_ms": 374
+ },
+ {
+  "image": "empty_0.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {},
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 41,
+  "owlv2_ms": 405
+ },
+ {
+  "image": "empty_1.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "sand": 2
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 33,
+  "owlv2_ms": 391
+ },
+ {
+  "image": "empty_2.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "sand": 2
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 37,
+  "owlv2_ms": 390
+ },
+ {
+  "image": "bare_0.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {},
+  "owlv2": {
+   "gravel": 1
+  },
+  "combined": {},
+  "trained_ms": 30,
+  "owlv2_ms": 341
+ },
+ {
+  "image": "bare_1.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {
+   "gravel": 1
+  },
+  "combined": {
+   "gravel": 1
+  },
+  "trained_ms": 30,
+  "owlv2_ms": 367
+ },
+ {
+  "image": "bare_2.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {
+   "gravel": 1
+  },
+  "trained_ms": 29,
+  "owlv2_ms": 277
+ },
+ {
+  "image": "asphalt_0.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {},
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 26,
+  "owlv2_ms": 391
+ },
+ {
+  "image": "asphalt_1.jpg",
+  "expected": "nothing",
+  "accept": [],
+  "trained": {
+   "gravel": 1
+  },
+  "owlv2": {},
+  "combined": {},
+  "trained_ms": 39,
+  "owlv2_ms": 373
+ }
+]

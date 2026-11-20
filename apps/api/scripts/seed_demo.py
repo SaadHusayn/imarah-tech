@@ -14,7 +14,8 @@ Creates: org "Demo Builders" · 1 org admin, 2 site managers, 2 contractor login
 (partly paid) + 1 draft payroll run · insurance (group cover, one expiring, one expired) ·
 10 materials / 3 suppliers / 30 stock transactions · milestones + tasks with progress
 history · 5 daily reports · 8 violations (manual + CV with snapshots) · 2 incidents ·
-1 CV device. All names are fictional.
+1 CV device · a materials-camera zone + 1 suggested consumption to confirm. All names are
+fictional.
 """
 
 import argparse
@@ -340,6 +341,21 @@ class Seeder:
             }  # fmt: skip
             self.call("POST", "/integrations/cv/safety-events", who="", headers=dict(hdr),
                       data={"event": json.dumps(ev)}, files={"snapshot": ("s.jpg", snapshot_jpg(missing), "image/jpeg")})  # fmt: skip
+        # Materials camera (Phase 8): a cement-store zone and one consumption waiting for the SM
+        cam = "station-01-materials"
+        self.call("PUT", f"/integrations/cv/projects/{self.pa['id']}/material-zones", who="", headers=dict(hdr),
+                  params={"camera_id": cam},
+                  json={"zones": [{"zone_key": "Z1", "name": "Cement store", "box": [0.05, 0.3, 0.55, 0.95],
+                                   "material_id": self.mats[0]["id"]}]})  # fmt: skip
+        obs = {
+            "event_id": str(uuid.uuid4()), "project_id": self.pa["id"], "camera_id": cam,
+            "observed_at": (now - timedelta(minutes=40)).isoformat(), "mode": "accurate",
+            "counts": [{"label": "cement bags", "present": 16, "used": 4}],
+            "zones": [{"zone_key": "Z1", "sees": "cement bags", "status": "present", "label": "cement bags"}],
+            "used": [{"kind": "items", "label": "cement bags", "count": 4, "zone_key": "Z1", "item_ids": [3, 7, 8, 12]}],
+        }  # fmt: skip
+        self.call("POST", "/integrations/cv/material-observations", who="", headers=dict(hdr),
+                  data={"event": json.dumps(obs)}, files={"snapshot": ("m.jpg", materials_jpg(), "image/jpeg")})  # fmt: skip
 
     def plan_and_progress(self) -> None:
         a0 = date.fromisoformat(self.pa["start_date"])
@@ -417,9 +433,16 @@ class Seeder:
             ("Binding wire", "steel", "kg", 390, 50), ("Waterproofing", "other", "litre", 950, 40),
         ]  # fmt: skip
         mats = []
+        cv_labels = {
+            "OPC Cement": "cement bags",
+            "Bricks (A class)": "bricks",
+            "Rebar 12 mm": "steel rebar",
+        }
         for name, category, unit, price, reorder in cat:
             mats.append(self.call("POST", "/materials", json={"name": name, "category": category, "unit": unit,
-                                  "default_unit_price": str(price), "reorder_level": str(reorder)}, expect=(201,)))  # fmt: skip
+                                  "default_unit_price": str(price), "reorder_level": str(reorder),
+                                  "cv_label": cv_labels.get(name)}, expect=(201,)))  # fmt: skip
+        self.mats = mats
         a, b = self.pa["id"], self.pb["id"]
         T = self.tasks
         txns: list[tuple[str, dict[str, Any]]] = []
@@ -615,6 +638,27 @@ def snapshot_jpg(missing: list[str]) -> bytes:
     g.text(
         (310, 60), "DEMO · " + ", ".join(m.replace("_", " ") for m in missing), fill=(255, 255, 255)
     )
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=80)
+    return buf.getvalue()
+
+
+def materials_jpg() -> bytes:
+    img = Image.new("RGB", (960, 540), (128, 124, 116))
+    g = ImageDraw.Draw(img)
+    g.rectangle((48, 162, 528, 513), outline=(40, 180, 230), width=3)
+    g.text((56, 168), "Z1 Cement store", fill=(40, 180, 230))
+    for k in range(16):
+        x, y = 70 + (k % 6) * 74, 220 + (k // 6) * 90
+        g.rounded_rectangle(
+            (x, y, x + 64, y + 40), radius=8, fill=(214, 206, 188), outline=(60, 180, 60), width=3
+        )
+    for k in range(4):
+        x = 640 + k * 70
+        g.rounded_rectangle(
+            (x, 420, x + 60, 456), radius=8, fill=(214, 206, 188), outline=(220, 38, 38), width=3
+        )
+    g.text((20, 20), "DEMO · materials camera", fill=(255, 255, 255))
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=80)
     return buf.getvalue()

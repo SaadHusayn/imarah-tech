@@ -20,6 +20,16 @@ class MaterialCreate(BaseModel):
     unit: MaterialUnit
     default_unit_price: Decimal | None = Field(None, ge=0, max_digits=14, decimal_places=2)
     reorder_level: Decimal | None = Field(None, ge=0, max_digits=14, decimal_places=3)
+    cv_label: str | None = Field(
+        None, max_length=60, description="Materials camera label, e.g. 'cement bags'"
+    )
+    cv_units_per_item: Decimal | None = Field(None, gt=0, max_digits=14, decimal_places=3)
+
+    @field_validator("cv_label")
+    @classmethod
+    def norm_label(cls, v: str | None) -> str | None:
+        v = blank_to_none(v)
+        return " ".join(v.lower().split()) if v else None
 
 
 class MaterialUpdate(BaseModel):
@@ -30,6 +40,16 @@ class MaterialUpdate(BaseModel):
     unit: MaterialUnit | None = None
     default_unit_price: Decimal | None = Field(None, ge=0, max_digits=14, decimal_places=2)
     reorder_level: Decimal | None = Field(None, ge=0, max_digits=14, decimal_places=3)
+    cv_label: str | None = Field(
+        None, max_length=60, description="Materials camera label, e.g. 'cement bags'"
+    )
+    cv_units_per_item: Decimal | None = Field(None, gt=0, max_digits=14, decimal_places=3)
+
+    @field_validator("cv_label")
+    @classmethod
+    def norm_label(cls, v: str | None) -> str | None:
+        v = blank_to_none(v)
+        return " ".join(v.lower().split()) if v else None
 
 
 class MaterialOut(BaseModel):
@@ -41,6 +61,8 @@ class MaterialOut(BaseModel):
     unit: MaterialUnit
     default_unit_price: Decimal | None
     reorder_level: Decimal | None
+    cv_label: str | None
+    cv_units_per_item: Decimal
 
 
 class _SupplierFields(BaseModel):
@@ -175,3 +197,63 @@ class TxnOut(BaseModel):
     photo_file_id: uuid.UUID | None
     created_at: datetime
     created_by: uuid.UUID | None
+
+
+# ---- materials camera (D-062, D-063) ------------------------------------------------------
+class SuggestionOut(BaseModel):
+    id: uuid.UUID
+    material_id: uuid.UUID
+    material_name: str
+    unit: MaterialUnit
+    camera_id: str
+    kind: Literal["items", "zone"]
+    label: str
+    zone_key: str | None
+    zone_name: str | None
+    items_count: int | None
+    suggested_qty: Decimal | None
+    observed_at: datetime
+    status: Literal["pending", "confirmed", "dismissed"]
+    decided_by_name: str | None
+    decided_at: datetime | None
+    transaction_id: uuid.UUID | None
+    snapshot_url: str | None
+
+
+class SuggestionConfirm(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    quantity: Decimal = Qty
+    txn_date: date
+    task_id: uuid.UUID | None = None
+    note: str | None = Field(None, max_length=500)
+
+
+class CameraMaterialRow(BaseModel):
+    material_id: uuid.UUID | None
+    material_name: str | None
+    label: str
+    unit: MaterialUnit | None
+    camera_present: int
+    camera_used: int
+    camera_qty: Decimal | None = Field(description="present items x units per item")
+    ledger_balance: Decimal | None
+
+
+class CameraZoneRow(BaseModel):
+    camera_id: str
+    zone_key: str
+    name: str
+    material_name: str | None
+    status: str | None
+    sees: str | None
+    status_at: datetime | None
+
+
+class CameraView(BaseModel):
+    cameras: list[str]
+    observed_at: datetime | None
+    snapshot_url: str | None
+    rows: list[CameraMaterialRow]
+    zones: list[CameraZoneRow]
+    pending_suggestions: int

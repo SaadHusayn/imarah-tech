@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     sface_detector: Path = ROOT / "models" / "face_detection_yunet_2023mar.onnx"
     sface_recognizer: Path = ROOT / "models" / "face_recognition_sface_2021dec.onnx"
 
+    # Hadi's safety-gear + materials models (ml/site-monitoring); "fake" = no torch (tests)
+    site_engine: Literal["real", "fake"] = "real"
+
     data_dir: Path = ROOT / "data"
     allowed_origins: str = "http://localhost:3000"
     sync_interval_seconds: int = 300

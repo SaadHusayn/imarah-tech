@@ -77,7 +77,7 @@ export default function CvDevicesPage() {
     <>
       <PageHeader
         title="CV devices"
-        description="Site laptops running the face-attendance station. Each gets its own API key."
+        description="Site laptops running the CV station (attendance, safety gear, materials). Each gets its own API key."
         actions={
           <Button onClick={() => setDialog({ open: true })}>
             <Plus /> Add device
