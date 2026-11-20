@@ -25,6 +25,7 @@
 | 5 | [CV integration](phase-05-cv-integration.md) | Day 5–6 (22–23 Nov) | 2, 4 | CVI-*, ATT-05…07 |
 | 6 | [Dashboards, reports, notifications](phase-06-dashboards-reports.md) | Day 6 (23 Nov) | 2–5 | DSH-*, RPT-*, NTF-01 |
 | 7 | [Hardening, deploy, demo](phase-07-deploy-demo.md) | Day 7 (24 Nov) | all | NFR-*, deployment |
+| 8 | [Site monitoring: safety gear + materials cameras, one repo](phase-08-site-monitoring.md) | after 7 | 3, 4, 5 | SAF-*, MAT-*, CVI-* (Hadi's models) |
 
 Phases 3 and 4 can overlap with 2 if blocked.
 
