@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.common.enums import Role
 from app.core.config import get_settings
 from app.core.db import get_db
+from app.core.ratelimit import client_ip, limiter
 from app.core.storage import Storage, get_storage
 from app.modules.auth import service
 from app.modules.auth.deps import CurrentUser, get_current_user_allow_pending
@@ -104,6 +105,7 @@ def signup(
     db: Session = Depends(get_db),
     storage: Storage = Depends(get_storage),
 ) -> TokenOut:
+    limiter.check(f"signup:ip:{client_ip(request)}", 10, 3600)
     user, tokens = service.signup(
         db,
         full_name=data.full_name,
@@ -124,6 +126,9 @@ def login(
     db: Session = Depends(get_db),
     storage: Storage = Depends(get_storage),
 ) -> TokenOut:
+    # Brute-force guard: per address and per account (credential stuffing across IPs).
+    limiter.check(f"login:ip:{client_ip(request)}", 30, 300)
+    limiter.check(f"login:email:{str(data.email).lower()}", 10, 300)
     user, tokens = service.login(
         db, email=str(data.email), password=data.password, client=_client(request)
     )
@@ -138,6 +143,7 @@ def refresh(
     db: Session = Depends(get_db),
     storage: Storage = Depends(get_storage),
 ) -> TokenOut:
+    limiter.check(f"refresh:ip:{client_ip(request)}", 120, 300)
     raw = request.cookies.get(get_settings().refresh_cookie_name)
     # On failure the error handler builds the 401; the stale cookie is harmless (revoked)
     # and the web client clears its session.
@@ -163,6 +169,7 @@ def change_password(
     db: Session = Depends(get_db),
     storage: Storage = Depends(get_storage),
 ) -> TokenOut:
+    limiter.check(f"password:user:{current.id}", 10, 300)
     user, tokens = service.change_password(
         db,
         user_id=current.id,

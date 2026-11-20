@@ -36,7 +36,7 @@ jobs:
           cache: pip
           cache-dependency-path: apps/api/pyproject.toml
       - name: Install
-        run: pip install -e ".[dev]"
+        run: pip install -c constraints.txt -e ".[dev]"
       - name: DB extensions
         run: |
           sudo apt-get install -y -q postgresql-client
@@ -46,8 +46,8 @@ jobs:
         run: ruff check . && ruff format --check .
       - name: Type-check
         run: mypy app
-      - name: Test
-        run: pytest
+      - name: Test (coverage gate, NFR-11)
+        run: pytest --cov=app --cov-report=term-missing:skip-covered --cov-fail-under=80
 
   web:
     runs-on: ubuntu-latest
@@ -68,3 +68,17 @@ jobs:
       - run: npm run build
         env:
           API_URL: http://localhost:8000
+
+  cv-station:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/cv-station
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Lint only: the station's tests need Ayaan's submodule + ONNX runtime, run locally (make test).
+      - run: pip install "ruff>=0.8"
+      - run: ruff check . && ruff format --check .

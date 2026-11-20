@@ -8,7 +8,9 @@ from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import Unauthorized
 from app.core.pagination import Page, PageParams, page_params
+from app.core.storage import Storage, get_storage
 from app.modules.auth.deps import CurrentUser, require_org_user
+from app.modules.files.retention import purge_expired_snapshots
 from app.modules.notifications import scans, service
 from app.modules.notifications.schemas import NotificationOut, ScanResult, UnreadCount
 
@@ -56,9 +58,21 @@ def mark_all_read(
     return UnreadCount(unread=0)
 
 
-@jobs_router.post("/notifications-scan/run", response_model=ScanResult)
-def run_scan(x_job_token: str | None = Header(None), db: Session = Depends(get_db)) -> ScanResult:
+def _job_token(x_job_token: str | None = Header(None)) -> None:
     secret = get_settings().internal_jobs_secret
     if not x_job_token or not secret or not hmac.compare_digest(x_job_token, secret):
         raise Unauthorized("Invalid job token")
+
+
+@jobs_router.post("/notifications-scan/run", response_model=ScanResult)
+def run_scan(_: None = Depends(_job_token), db: Session = Depends(get_db)) -> ScanResult:
     return scans.run_all(db)
+
+
+@jobs_router.post("/snapshot-retention/run")
+def run_retention(
+    _: None = Depends(_job_token),
+    db: Session = Depends(get_db),
+    storage: Storage = Depends(get_storage),
+) -> dict[str, int]:
+    return {"purged": purge_expired_snapshots(db, storage)}

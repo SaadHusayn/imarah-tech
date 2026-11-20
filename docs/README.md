@@ -9,7 +9,7 @@ Living documentation for the pre-coding and implementation phases.
 3. **Requirements** — SRS-lite: actors, use cases, functional / non-functional requirements. 🟡 draft
 4. **Design** — architecture, data model (ERD), API contract. 🟡 draft
 5. **Planning** — phases, milestones, task breakdown, Definition of Done. 🟡 draft ← *review*
-6. **Implementation** — only after phases 1–5 are signed off. 🟢 in progress (Phases 0–6 done)
+6. **Implementation** — only after phases 1–5 are signed off. 🟢 in progress (Phases 0–7 done; hosting deferred — see deployment.md)
 7. **Deployment & evaluation.**
 
 ## Index
@@ -25,6 +25,8 @@ Living documentation for the pre-coding and implementation phases.
 | [03-architecture.md](03-architecture.md) | Containers, repo layout, auth, tenancy, jobs, deploy | Draft v0.1 |
 | [04-data-model.md](04-data-model.md) | ERD, tables, constraints | Draft v0.1 |
 | [05-api-contract.md](05-api-contract.md) | REST endpoint catalogue + conventions | Draft v0.1 |
+| [deployment.md](deployment.md) | How we will host it: Vercel + Render + Supabase, env vars, cron, limits, backups, local fallback | Plan (not deployed) |
+| [demo-script.md](demo-script.md) | 15-minute demo flow, logins, prep checklist, likely questions | Ready to rehearse |
 | [decisions/](decisions/) | Decision log + ADRs | Active |
-| [phases/](phases/README.md) | Phase plan (0–7) with tasks + Definition of Done | Phase 0–6 ✅ · Phase 7 next |
+| [phases/](phases/README.md) | Phase plan (0–7) with tasks + Definition of Done | Phase 0–7 ✅ · deploy when ready |
 | [cv-fixtures/](cv-fixtures/README.md) | Mock CV backend usage, fixtures, example requests | Ready for Ayaan |

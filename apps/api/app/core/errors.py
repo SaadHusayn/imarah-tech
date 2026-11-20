@@ -3,12 +3,15 @@
 Body shape (see docs/05-api-contract.md): {"error": {"code", "message", "details"}}
 """
 
+import logging
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
+
+log = logging.getLogger("imarah")
 
 
 class AppError(Exception):
@@ -58,6 +61,18 @@ class Conflict(AppError):
     code = "CONFLICT"
 
 
+class RateLimited(AppError):
+    status_code = 429
+    code = "RATE_LIMITED"
+
+    def __init__(self, retry_after: int) -> None:
+        super().__init__(
+            "Too many requests. Please wait a moment and try again.",
+            details={"retry_after_seconds": retry_after},
+        )
+        self.retry_after = retry_after
+
+
 def error_body(code: str, message: str, details: dict[str, Any] | None = None) -> dict[str, Any]:
     return {"error": {"code": code, "message": message, "details": details or {}}}
 
@@ -65,8 +80,20 @@ def error_body(code: str, message: str, details: dict[str, Any] | None = None) -
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:
+        headers = {"Retry-After": str(exc.retry_after)} if isinstance(exc, RateLimited) else None
         return JSONResponse(
-            status_code=exc.status_code, content=error_body(exc.code, exc.message, exc.details)
+            status_code=exc.status_code,
+            content=error_body(exc.code, exc.message, exc.details),
+            headers=headers,
+        )
+
+    @app.exception_handler(Exception)
+    async def _unhandled(request: Request, exc: Exception) -> JSONResponse:
+        # Never leak internals; the request id ties the user's report to the log line.
+        log.exception("unhandled error on %s %s", request.method, request.url.path)
+        return JSONResponse(
+            status_code=500,
+            content=error_body("INTERNAL_ERROR", "Something went wrong. Please try again."),
         )
 
     @app.exception_handler(RequestValidationError)
