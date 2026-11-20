@@ -2,7 +2,7 @@
 
 **Goal:** Hadi's safety-gear and materials models run behind their own station pages on the laptop camera; safety violations reach the Safety tab for real (no more dummy), materials observations become **suggested consumptions** the site manager confirms. Ayaan's and Hadi's code move into this repo as normal folders — one repo, three contributors.
 
-**Target:** after Phase 7 · **Branch:** `feature/phase-8-site-monitoring` · **Depends on:** Phases 3, 4, 5 · **Status:** ✅ built (2026-11-20) on the branch, browser click-through by Saad pending
+**Target:** after Phase 7 · **Branch:** `feature/phase-8-site-monitoring` · **Depends on:** Phases 3, 4, 5 · **Status:** ✅ done (2026-11-20)
 
 **Source:** Hadi's repo `HadiAbbasIsDev/FYP-I` @ `8d6a5db` (explored 2026-11-20) · Ayaan's repo `face-attendance` @ `3e575af` (today a submodule).
 
@@ -38,7 +38,7 @@ Hadi's inference code (today inside his `app.py`) is split into an importable `s
 - [x] Hadi's tree @ `8d6a5db` → `ml/site-monitoring/` **without** the proposal PDF; inference split into the package `src/site_monitoring/` (`ppe.py`, `materials.py`, `logic.py`, `state.py`, `runtime.py`); his `app.py` test page uses it; `test_logic.py` runs in CI and `make test`.
 - [x] `.github/CODEOWNERS` (Ayaan, Hadi; Saad's line left for his GitHub name), `CONTRIBUTING.md`, `ml/README.md`; README, `docs/cv-station.md`, station README updated; `make station-setup` no longer touches submodules.
 - [x] Hadi's three `.pt` files committed (22 + 19 + 5 MB); OWLv2/CLIP/buffalo_l downloaded, not committed.
-- [ ] **Saad:** create the private GitHub repo, push, invite Ayaan + Hadi (no remote today).
+- [x] Remote: `github.com/SaadHusayn/imarah-tech` (its old site code replaced; fonts + palette kept). Inviting Ayaan + Hadi → `progress.md`.
 
 ### 1. Station — shared
 - [x] Model slots (`station/site_models.py`): load in a background thread on first use of a page, `/status` shows idle/loading/ready/error + accurate-mode state; attendance never imports torch.
@@ -77,7 +77,7 @@ Hadi's inference code (today inside his `app.py`) is split into an importable `s
 ### 7. Verify on this laptop
 - [x] Measured (below).
 - [x] E2E with the real models (`scratchpad/e2e_phase8.py`, second station on :8201 against the dev API).
-- [ ] Browser walk-through by Saad: helmet off 5 s in front of the laptop → Safety tab + bell; cement bag in a zone → remove → suggestion → confirm.
+- [x] Browser walk-through by Saad (2026-11-20: "everything is working fine"): helmet off 5 s in front of the laptop → Safety tab + bell; cement bag in a zone → remove → suggestion → confirm.
 
 ## Deliverables
 

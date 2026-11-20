@@ -275,7 +275,7 @@ export function SafetyStation() {
             ) : (
               <p className="text-amber-700 dark:text-amber-400">
                 No helmet or vest is required for this project, so nothing is
-                reported. Turn them on in Project → Settings → Required PPE,
+                reported. Turn them on in Project → Settings → Required safety gear,
                 then press Sync.
               </p>
             )}

@@ -1,25 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, News_Cycle } from "next/font/google";
 
 import { Providers } from "@/components/providers";
 
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Same families as the imarah.tech site: Inter for the interface, News Cycle for display headings.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const newsCycle = News_Cycle({ variable: "--font-news-cycle", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Imarah.Tech", template: "%s · Imarah.Tech" },
   description: "Construction site management — workforce, attendance, payroll, materials, progress and safety.",
   applicationName: "Imarah.Tech",
   appleWebApp: { capable: true, title: "Imarah", statusBarStyle: "default" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f2ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#11222c" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${newsCycle.variable} h-full antialiased`}
     >
       <body className="bg-background text-foreground min-h-full">
         <Providers>{children}</Providers>
