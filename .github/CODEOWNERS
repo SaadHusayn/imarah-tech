@@ -1,0 +1,8 @@
+# Who reviews what (D-060: one repo, three contributors).
+# GitHub requests a review from the owner when a PR touches their folder.
+# Saad: add your GitHub username as the default owner once the repo is on GitHub, e.g.
+#   *  <your-github-username>
+# (the line must start with * and the name with @ — left commented until then)
+
+/ml/face-attendance/   @ayanmoeen321-gif
+/ml/site-monitoring/   @HadiAbbasIsDev

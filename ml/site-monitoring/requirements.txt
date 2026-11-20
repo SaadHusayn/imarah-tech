@@ -1,0 +1,5 @@
+ultralytics
+transformers
+fastapi
+uvicorn
+python-multipart

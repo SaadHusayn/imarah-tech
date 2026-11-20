@@ -1,0 +1,86 @@
+[
+ {
+  "image": "ppe__0.jpg",
+  "people": 4,
+  "compliant": 2,
+  "violations": 2,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__1.jpg",
+  "people": 1,
+  "compliant": 0,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__2.jpg",
+  "people": 1,
+  "compliant": 0,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__3.jpg",
+  "people": 1,
+  "compliant": 0,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__4.jpg",
+  "people": 1,
+  "compliant": 0,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__5.jpg",
+  "people": 2,
+  "compliant": 0,
+  "violations": 2,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__6.jpg",
+  "people": 2,
+  "compliant": 0,
+  "violations": 2,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__7.jpg",
+  "people": 1,
+  "compliant": 0,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__8.jpg",
+  "people": 2,
+  "compliant": 1,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__9.jpg",
+  "people": 2,
+  "compliant": 1,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__10.jpg",
+  "people": 2,
+  "compliant": 1,
+  "violations": 1,
+  "too_far": 0
+ },
+ {
+  "image": "ppe__11.jpg",
+  "people": 2,
+  "compliant": 2,
+  "violations": 0,
+  "too_far": 0
+ }
+]
