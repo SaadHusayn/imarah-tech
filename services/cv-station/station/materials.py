@@ -192,6 +192,7 @@ class MaterialsMonitor:
             "seconds": self.last_seconds,
             "labels": self.labels(),
             "items": res["items"],
+            "detections": res.get("detections", []),
             "zones": [
                 {
                     **r,

@@ -48,6 +48,9 @@ Events go through a SQLite upload queue (`uploads.db`, retries with backoff, 7 d
   `cement bags`) + the names of materials tied to zones; nothing set → Hadi's defaults.
 - **Accurate / Fast** (D-064): accurate = trained YOLO11s + OWLv2 + CLIP; fast = YOLO11s + CLIP. Accurate frames need 2
   agreeing scans before a state change, fast 3. Auto-scan, or "Scan now".
+- **What the page draws:** numbered items (green present / red used), and every raw detection of the latest scan that
+  is not a numbered item yet — amber dashed *confirming* inside a zone, grey dashed *outside zones, not counted*. Without
+  the raw boxes nothing was visible until an item had been confirmed (2 accurate scans) or when it sat outside every zone.
 - **Tracking state** (item ids, zone history) is kept in `data/materials.db`, so a restart keeps counting (D-066).
   "Start a fresh count" forgets it.
 - **Used → suggestion** (D-062): an item that was present and is now *used* (taken out of the zone or gone) is reported

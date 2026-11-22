@@ -170,6 +170,8 @@ class MaterialsModel:
         for it in items:
             by_material.setdefault(it["label"], {"present": 0, "used": 0})[it["status"]] += 1
         return {"items": items, "zones": out,
+                # everything the detectors found this frame, tracked or not (for drawing while an item is being confirmed)
+                "detections": [{"label": d["label"], "box": d["box"], "conf": d["conf"]} for d in dets],
                 "counts": {"items_present": sum(it["status"] == "present" for it in items),
                            "items_used": sum(it["status"] == "used" for it in items),
                            "by_material": by_material,

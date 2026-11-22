@@ -53,6 +53,7 @@ type MatResult = {
   seconds: number | null;
   labels: string[];
   items: Item[];
+  detections: { label: string; box: Box; conf: number }[];
   zones: {
     zone_key: string;
     sees: string;
@@ -413,6 +414,42 @@ export function MaterialsStation() {
                   </div>
                 ))
               : null}
+            {!editing && result
+              ? untracked(result, zones).map((d, i) => (
+                  <div
+                    key={`d${i}`}
+                    className={cn(
+                      "pointer-events-none absolute border-2 border-dashed",
+                      d.inZone ? "border-amber-400" : "border-zinc-400",
+                    )}
+                    style={pos([
+                      d.box[0] / result.frame.w,
+                      d.box[1] / result.frame.h,
+                      d.box[2] / result.frame.w,
+                      d.box[3] / result.frame.h,
+                    ])}
+                  >
+                    <span
+                      className={cn(
+                        "absolute -top-5 left-[-2px] px-1 text-xs whitespace-nowrap",
+                        d.inZone ? "bg-amber-400 text-black" : "bg-zinc-600 text-white",
+                      )}
+                    >
+                      {d.label} {Math.round(d.conf * 100)}% ·{" "}
+                      {d.inZone ? "confirming" : "outside zones, not counted"}
+                    </span>
+                  </div>
+                ))
+              : null}
+            {busy && !editing ? (
+              <span className="absolute top-2 right-2 flex items-center gap-1.5 rounded bg-black/70 px-2 py-1 text-xs text-white">
+                <Loader2 className="size-3 animate-spin" /> Scanning…
+              </span>
+            ) : result && !editing ? (
+              <span className="absolute top-2 right-2 rounded bg-black/60 px-2 py-1 text-xs text-white">
+                Last scan {new Date(result.at).toLocaleTimeString()} · {result.detections.length} found
+              </span>
+            ) : null}
             {drag ? (
               <div
                 className="pointer-events-none absolute border-2 border-sky-300 bg-sky-300/20"
@@ -445,6 +482,31 @@ export function MaterialsStation() {
             ) : null}
           </div>
 
+          {!editing ? (
+            <div className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block size-3 border-2 border-emerald-400" /> counted (numbered)
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block size-3 border-2 border-dashed border-amber-400" /> seen, confirming (needs{" "}
+                {mode === "accurate" ? 2 : 3} scans in a row)
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block size-3 border-2 border-red-500" /> used
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block size-3 border-2 border-dashed border-zinc-400" /> outside every zone — not
+                stock
+              </span>
+            </div>
+          ) : null}
+          {!editing && materials.length > 0 && !materials.some((m) => m.cv_label) ? (
+            <p className="rounded-lg border border-amber-300 p-3 text-sm">
+              No material has a <b>camera label</b> yet, so the camera looks for its defaults and can&apos;t link what it
+              sees to your stock. In the web app open Materials → edit e.g. OPC Cement → Camera label{" "}
+              <code>cement bags</code>, then press Sync here — or tie a zone to a material in Edit zones.
+            </p>
+          ) : null}
           {editing ? (
             <div className="grid gap-2 rounded-lg border p-3">
               {draft.length ? (
@@ -627,6 +689,27 @@ export function MaterialsStation() {
       <canvas ref={canvasRef} className="hidden" />
     </div>
   );
+}
+
+function iou(a: number[], b: number[]) {
+  const inter =
+    Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+    Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter;
+  return union > 0 ? inter / union : 0;
+}
+
+/** Detections not (yet) matched to a numbered item: being confirmed, or outside every zone. */
+function untracked(r: MatResult, zones: Zone[]) {
+  return (r.detections ?? [])
+    .filter((d) => !r.items.some((it) => iou(it.box, d.box) > 0.5))
+    .map((d) => {
+      const cx = (d.box[0] + d.box[2]) / 2 / r.frame.w;
+      const cy = (d.box[1] + d.box[3]) / 2 / r.frame.h;
+      const inZone =
+        zones.length === 0 || zones.some((z) => z.box[0] <= cx && cx <= z.box[2] && z.box[1] <= cy && cy <= z.box[3]);
+      return { ...d, inZone };
+    });
 }
 
 function pos([x1, y1, x2, y2]: Box | number[]) {
