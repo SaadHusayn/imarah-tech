@@ -89,7 +89,7 @@ class ModelNotReady(RuntimeError):
 def _ppe() -> Any:
     from site_monitoring.ppe import PpeModel
 
-    return PpeModel()
+    return PpeModel(vest_conf=0.15)
 
 
 def _materials() -> Any:
